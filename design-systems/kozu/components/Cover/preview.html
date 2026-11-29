@@ -12,7 +12,7 @@
   .band { fill: var(--sunk); }
   .band.r { rx: var(--radius-node); }
   .tint { fill: var(--tint); }
-  .acc { fill: var(--accent); }
+  .pnl.acc { stroke: var(--accent); }
   .ink { fill: var(--ink); }
   .ln { stroke: var(--rule); stroke-width: 3; fill: none; }
   .text { position: absolute; left: 48px; bottom: 40px; max-width: 440px; }
@@ -24,7 +24,7 @@
 <div class="cover">
   <svg class="art" viewBox="0 0 480 288" aria-hidden="true">
     <!--
-      blocks: surface panels with rule 3px (152×200, radius-panel), sunk bands (124×28, radius-node), tint panel (152×120), accent slash, ink title bar (12×56)
+      blocks: surface panels with rule 3px (152×200, radius-panel), sunk bands (124×28, radius-node), tint panel (152×120), accent frame on the focus panel (no decorative slash), ink title bar (12×56)
       arrangement: two framed panels in a flow with one taller panel bleeding off the top right, like a slide's diagram seen from above
       pattern: "角丸の黒枠パネルを細い矢印でつなぐ" → the flow itself: 2 open-headed arrows between panels, bands at each panel's foot
       steps/radii: gap-flow 20 → 24, panel radius-panel 20, band radius-node 14, stroke 3
@@ -33,12 +33,11 @@
     <rect class="pnl r" x="24" y="64" width="152" height="200"/>
     <rect class="band r" x="38" y="222" width="124" height="28"/>
     <path class="ln" d="M184 164 H216 M206 155 L217 164 L206 173"/>
-    <rect class="pnl r" x="228" y="64" width="152" height="200"/>
+    <rect class="pnl r acc" x="228" y="64" width="152" height="200"/>
     <rect class="tint" x="244" y="96" width="120" height="64" rx="14"/>
     <rect class="band r" x="242" y="222" width="124" height="28"/>
     <path class="ln" d="M388 164 H420 M410 155 L421 164 L410 173"/>
     <rect class="pnl r" x="432" y="-20" width="152" height="284"/>
-    <polygon class="acc" points="430,0 470,0 380,90"/>
   </svg>
   <div class="text">
     <h1 class="name">Kozu</h1>

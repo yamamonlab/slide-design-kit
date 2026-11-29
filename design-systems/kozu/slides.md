@@ -160,7 +160,7 @@ Kozu のデッキは、Slides の `format` つきのデッキ（共有の `proje
 
 ```html
 <section id="div-x" class="div">
-<!-- 右に線画の SVG（700×700、left:1092px top:190px、線と点は #8A8985、塗りの点と白抜きの点を交互に） -->
+<!-- 右に縮図の SVG（幅700、left:1092px、上下の中央。線は #8A8985、この章で扱う段だけ枠 #A8245A・工程ボックスの面 #F6E8EE） -->
 <div class="crumb"><div class="crl"></div><div class="crd"></div><p class="crt">資料名</p></div>
 <p class="dno">01</p>
 <p class="dt">章の題</p>
@@ -170,7 +170,9 @@ Kozu のデッキは、Slides の `format` つきのデッキ（共有の `proje
 
 ## 表紙 — 1枚目
 
-地は `surface`。右上に accent 系3色の細い三角形（SVG）、左上に資料の種類の小見出し、`ct`（96px・900）2行のうち1語だけ `em`、`csub`（40px・700）、日付と出典・作成者などを `cmeta` 2行。
+縮図の作り方は README「形」の縮図を参照。見本では要旨（2枚目）の3つのパネルを形だけにし、表紙では「点をつける」の段、章扉01では3つすべて、章扉02では読み違えやすい2つの段を強調している。
+
+地は `surface`。右上に縮図（SVG、幅600。焦点の段1つだけ枠 `accent`・工程ボックスの面 `accent-bg`）、左上に資料の種類の小見出し、`ct`（96px・900）2行のうち1語だけ `em`、`csub`（40px・700）、日付と出典・作成者などを `cmeta` 2行。
 
 ## deck.css
 
