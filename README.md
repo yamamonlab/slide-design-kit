@@ -18,8 +18,6 @@ Biz-Terrace.ai の勉強会で配るために公開しています。
 | [地震だ、と思ったら](samples/jishin/)<br>![](samples/jishin/preview.jpg) | [ピクトグラムスライド](design-systems/hyoshiki/) | 行動・手順・注意を記号で伝える資料 |
 | [冬の二十四節気](samples/sekki/)<br>![](samples/sekki/preview.jpg) | [和の伝統色スライド](design-systems/washoku/) | 暦・季節・和の題材 |
 
-PDF と PPTX は [Releases](https://github.com/yamamonlab/slide-design-kit/releases) にあります。
-
 ### デザインシステム
 
 | フォルダ | 役割 |

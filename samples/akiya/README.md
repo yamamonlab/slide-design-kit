@@ -17,8 +17,6 @@
 - `source/slides/*.html`：1枚ずつのスライド
 - `preview.jpg`：全スライドの一覧画像
 
-PDF と PPTX は、リポジトリの [Releases](https://github.com/yamamonlab/slide-design-kit/releases) にあります。
-
 ## 出典
 
 - 総務省「令和5年住宅・土地統計調査」確報集計（2024年9月公表）、付表、過去各回（1978〜2023年）
