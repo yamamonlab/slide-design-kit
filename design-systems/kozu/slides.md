@@ -45,7 +45,7 @@
 
 ## 提案の資料で使う形 — 見本：[備品の貸し出しを、予約表に移す](../../samples/kashidashi/)
 
-提案（決めてもらう資料）は、結論 → 今の課題 → 案の比較 → 推す案の中身 → 今とこれから → 進め方 → 費用と測る数字 → 心配な点と手当て → お願い、の順に組む。下の形を上から使う。どの枚も `<section class="lg">` にする（「大きい段」を見る）。
+提案（決めてもらう資料）も、構成図スライドでは図で語る。今の流れと、これからの流れを、同じ配置の構成図2枚で見せるのが軸になる。順番は 結論 → 今の流れ（構成図）→ 案の比較（分岐）→ 推す案の画面 → これからの流れ（構成図）→ 進め方（パネルの流れ）→ 費用と測る数字 → 心配な点と手当て → お願い。構成図の枚を除き、`<section class="lg">` にする（「大きい段」を見る）。
 
 ### 大きい段（`lg`）
 
@@ -93,48 +93,23 @@
 <div class="pnl ask"><p class="pt" style="font-weight:700;color:#1A1A1A;">お願い：来月から3か月の試行を、承認してください</p></div>
 ```
 
-### 今の課題（動きの図＋数字の札）— 3枚目
+### 今の流れ（構成図に、数字の注記）— 3枚目
 
-左に、人や物の動きを手順の行（`stp`：絵＋語）で。困っている段だけ `stp acc`。右に、その量を数字の札（`kpi`）で縦に3つ。数字は素材にあるものだけ。見込みや目標の札は `kpi dash`。
-
-```html
-<div class="row grow">
-<div class="pnl" style="flex:0 0 980px;align-items:stretch;">
-<p class="ph">借りる人の動き</p>
-<div class="mid l">
-<div class="rowc" style="gap:14px;">
-<div class="stp" style="flex:1;"><svg class="pic s" aria-hidden="true" viewBox="0 0 64 64"><g fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="12" width="36" height="24" rx="3"/><path d="M26 36 V44 M38 36 V44 M18 44 H46 M6 54 H58"/></g></svg><p class="stt">席で、使う日を決める</p></div>
-</div>
-<div class="colc" style="gap:0;"><svg aria-label="下へ" width="28" height="32" viewBox="0 0 28 32"><line x1="14" y1="2" x2="14" y2="26" stroke="#2A2A2A" stroke-width="3"/><polyline points="5,17 14,27 23,17" fill="none" stroke="#2A2A2A" stroke-width="3"/></svg></div>
-<div class="rowc" style="gap:14px;">
-<div class="stp" style="flex:1;"><svg class="pic s" aria-hidden="true" viewBox="0 0 64 64"><g fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="34" cy="12" r="6"/><path d="M34 20 L28 36 L36 44 L34 58 M28 36 L20 56 M30 26 L20 32 M34 24 L44 32"/></g></svg><p class="stt">3階の棚まで歩く</p></div>
-<div class="stp" style="flex:1;"><svg class="pic s" aria-hidden="true" viewBox="0 0 64 64"><g fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12 H46 a6 6 0 0 1 6 6 V54 H18 a6 6 0 0 1 -6 -6 Z"/><path d="M22 24 H42 M22 34 H42 M22 44 H34"/></g></svg><p class="stt">台帳を開いて見る</p></div>
-</div>
-<div class="colc" style="gap:0;"><svg aria-label="下へ" width="28" height="32" viewBox="0 0 28 32"><line x1="14" y1="2" x2="14" y2="26" stroke="#2A2A2A" stroke-width="3"/><polyline points="5,17 14,27 23,17" fill="none" stroke="#2A2A2A" stroke-width="3"/></svg></div>
-<div class="rowc" style="gap:14px;">
-<div class="stp" style="flex:1;"><svg class="pic s" aria-hidden="true" viewBox="0 0 64 64"><g fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="22"/><path d="M21 33 L29 41 L44 24"/></g></svg><p class="stt">空きなら、書いて借りる</p></div>
-<div class="stp acc" style="flex:1;"><svg class="pic s" aria-hidden="true" viewBox="0 0 64 64"><g fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="22"/><path d="M22 22 L42 42 M42 22 L22 42"/></g></svg><p class="stt">埋まっていたら、出直す</p></div>
-</div>
-</div>
-<div class="chip"><p class="cx">台帳は棚の横に1冊だけ。席からは見えない</p></div>
-</div>
-<div class="grow" style="display:flex;flex-direction:column;gap:20px;">
-<div class="kpi"><p class="kpk">貸し出し（1か月）</p><p class="kpv">120<span class="u">件</span></p></div>
-<div class="kpi"><p class="kpk">そのうち、出直した回数</p><p class="kpv">30<span class="u">件</span></p><p class="kpn">4件に1件は、行っても借りられなかった</p></div>
-<div class="kpi"><p class="kpk">返し忘れ（1か月）</p><p class="kpv">8<span class="u">件</span></p></div>
-</div>
-</div>
-```
-
-### 案の比較（比較表）— 4枚目
-
-案を行に、見る点を列に（列は4つまで）。推す案の行は `cmr pick`、選ばない今のやり方は `cmr off`。マスは ○・△・× と短い語（6字まで）。表の下に記号の意味を1行。
+提案でも、今の困りごとは「人・物・場所がどう動いているか」の構成図で見せる。困っている量（件数・時間）は、表や札に分けず、その動きのすぐ横に注記で置く。仕組みの要の注記（`acall`）は1つだけで、困りごとの数字を書く。書き方は下の「構成図」と同じ（`lg` は付けない）。
 
 ```html
-<div class="cmp"><div class="cmh"><p>案</p><p>席から空きが分かる</p><p>追加の費用</p><p>始めるまで</p><p>返す日の知らせ</p></div><div class="cmr off"><div><p class="cmn">紙の台帳のまま</p><p class="cms">今のやり方</p></div><p class="cmc"><b>×</b>分からない</p><p class="cmc"><b>○</b>かからない</p><p class="cmc"><b>○</b>すぐ</p><p class="cmc"><b>×</b>ない</p></div><div class="cmr pick"><div><p class="cmn">共有の予約表</p><p class="cms">社内で使っている表計算</p></div><p class="cmc"><b>○</b>分かる</p><p class="cmc"><b>○</b>かからない</p><p class="cmc"><b>○</b>1か月</p><p class="cmc"><b>△</b>手で送る</p></div><div class="cmr "><div><p class="cmn">専用の予約システム</p><p class="cms">新しく契約する</p></div><p class="cmc"><b>○</b>分かる</p><p class="cmc"><b>×</b>かかる（未見積）</p><p class="cmc"><b>×</b>半年ほど</p><p class="cmc"><b>○</b>自動で届く</p></div></div><p class="cap" style="text-align:left;">○＝良い　△＝一部できる　×＝できない・時間や費用がかかる</p>
+<div class="arch"><div class="zone ext" style="left:0px;top:0;width:460px;height:660px;"></div><p class="zh" style="left:20px;top:14px;width:420px;">各課の席</p><div class="zone " style="left:520px;top:0;width:1208px;height:660px;"></div><p class="zh" style="left:540px;top:14px;width:1168px;">3階　備品の棚の前</p><svg style="position:absolute;left:0;top:0;" width="1728" height="660" viewBox="0 0 1728 660"><g fill="none" stroke="#2A2A2A" stroke-width="3"><path d="M420 330 H560 V140 H636"/><polyline points="624,131 636,140 624,149"/><path d="M960 140 H1328"/><polyline points="1316,131 1328,140 1316,149"/><path d="M700 210 V560 H230 V412"/><polyline points="221,424 230,412 239,424"/><path d="M1340 550 H900 V222"/><polyline points="891,234 900,222 909,234"/></g></svg><div class="an ext" style="left:40px;top:260px;width:380px;"><p class="atag">人</p><p class="anm">借りる人</p><p class="asb">使う日を決める</p></div><div class="an store" style="left:640px;top:70px;width:320px;"><p class="atag">紙</p><p class="anm">貸し出し台帳</p><p class="asb">棚の横に1冊だけ</p></div><div class="an store" style="left:1340px;top:70px;width:340px;"><p class="atag">置き場</p><p class="anm">備品の棚</p><p class="asb">24点</p></div><div class="an " style="left:1340px;top:480px;width:340px;"><p class="atag">担当</p><p class="anm">総務課</p><p class="asb">月末に台帳を確かめる</p></div><p class="anote" style="left:40px;top:180px;width:380px;">台帳は、席からは見えない</p><p class="alab" style="left:572px;top:292px;width:110px;">見に行く</p><p class="alab" style="left:1110px;top:100px;width:110px;">空きなら</p><p class="alab" style="left:716px;top:316px;width:90px;">埋まり</p><p class="alab" style="left:572px;top:520px;width:90px;">出直す</p><p class="alab" style="left:1080px;top:510px;width:140px;">月末に見る</p><p class="anote" style="left:716px;top:222px;width:170px;">貸し出し<br>月120件</p><p class="anote" style="left:1080px;top:564px;width:240px;">返し忘れ：月8件</p><p class="acall" style="left:924px;top:370px;width:450px;">出直し：月30件。<br>4件に1件は、行っても借りられない</p></div><p class="legend">灰の面＝紙の台帳と置き場　白い面＝担当　破線の枠＝各課の席（ここから台帳は見えない）</p>
 ```
 
-### 画面のイメージ — 5枚目
+### 案の比較（分岐）— 4枚目
+
+選ぶ基準（「席から、空きを見たい」）を墨の札にして、3つの案に分ける。案ごとのパネルに、同じ順で ○・× と短い語の工程ボックスを並べ、下端の帯に結論。選ばない今のやり方は破線、推す案は枠を accent。
+
+```html
+<div class="colc"><p class="num" style="font-size:36px;line-height:52px;padding:10px 48px;border-radius:16px;">席から、空きを見たい</p></div><svg aria-label="3つに分かれる線" width="1728" height="64" viewBox="0 0 1728 64"><path d="M864 0 V32 M281 32 H1447 M281 32 V64 M864 32 V64 M1447 32 V64" fill="none" stroke="#2A2A2A" stroke-width="3"/></svg><div class="row grow"><div class="pnl grow" style="border-style:dashed;background:#FBFAF8;"><p class="ph">紙の台帳のまま</p><div class="mid l"><div class="nd"><p class="nt" style="text-align:left;"><b style="font-weight:900;margin-right:14px;">×</b>席から空きが分からない</p></div><div class="nd"><p class="nt" style="text-align:left;"><b style="font-weight:900;margin-right:14px;">○</b>費用はかからない</p></div><div class="nd"><p class="nt" style="text-align:left;"><b style="font-weight:900;margin-right:14px;">○</b>このまま続けられる</p></div></div><div class="chip"><p class="cx">出直しは減らない</p></div></div><div class="pnl grow" style="border-color:#A8245A;"><p class="ph">共有の予約表</p><div class="mid l"><div class="nd"><p class="nt" style="text-align:left;"><b style="font-weight:900;margin-right:14px;">○</b>席から空きが分かる</p></div><div class="nd"><p class="nt" style="text-align:left;"><b style="font-weight:900;margin-right:14px;">○</b>費用はかからない</p></div><div class="nd"><p class="nt" style="text-align:left;"><b style="font-weight:900;margin-right:14px;">○</b>1か月で始められる</p></div></div><div class="chip"><p class="cx">来月から試せる</p></div></div><div class="pnl grow"><p class="ph">専用の予約システム</p><div class="mid l"><div class="nd"><p class="nt" style="text-align:left;"><b style="font-weight:900;margin-right:14px;">○</b>席から空きが分かる</p></div><div class="nd"><p class="nt" style="text-align:left;"><b style="font-weight:900;margin-right:14px;">×</b>費用がかかる（未見積）</p></div><div class="nd"><p class="nt" style="text-align:left;"><b style="font-weight:900;margin-right:14px;">×</b>始めるまで半年ほど</p></div></div><div class="chip"><p class="cx">今回は見送る</p></div></div></div><p class="cap" style="text-align:left;margin-top:12px;">○＝できる・よい　×＝できない・時間や費用がかかる</p>
+```
+
+### 推す案の中身（画面のイメージ）— 5枚目
 
 表計算やアプリの画面を、枠（`scr`）と格子（`grd`、マスは `gc`）で描く。見出しのマスは `gc h`、行の名前は `gc k`、埋まったマスは `gc on`、注目させる1〜2マスだけ `gc me`（マゼンタ）。右に、番号つきの注記（`call`）を3つまで。下に必ず「画面はイメージ」と書く。格子の列と行は `style` の `grid-template-columns`・`grid-template-rows` で決める。
 
@@ -153,25 +128,20 @@
 <p class="cap" style="text-align:left;">画面はイメージ。名前は架空</p>
 ```
 
-### 今 » これから（手順の対比）— 6枚目
+### これからの流れ（構成図）— 6枚目
 
-左は今（`pnl dash`、手順は `stp gray`、矢印は灰）、右はこれから（実線、要の手順だけ `stp acc`）。間に `<p class="chev">»</p>`。手順の数が減ること自体が主張になる。
-
-### 進め方（時期の帯＋その月にすること）— 7枚目
-
-上に時期の帯（`tlbar`、区間は同じ幅なら `grow`）、下に区間ごとのパネル。パネルの帯に「その時期に残るもの」。決める時期の工程ボックスを `nd acc`。
+推す案の仕組みを、3枚目と同じ配置の構成図で描く（人は左、物の置き場は右）。2枚を見比べると、どこが変わるかが分かる。新しく入る部品（ここでは予約表）を焦点（`focal`）にし、要の注記に「それで何がなくなるか」を書く。
 
 ```html
-<div class="tlbar" style="height:88px;">
-<div class="tb w first grow"><p class="tbt">1か月目</p></div>
-<div class="tb l grow"><p class="tbt">2か月目</p></div>
-<div class="tb d grow"><p class="tbt inv">3か月目</p></div>
-</div>
-<div class="row grow">
-<div class="pnl grow"><p class="ph">移す</p><div class="mid l"><div class="nd"><p class="nt">24点を予約表に書き写す</p></div><div class="nd"><p class="nt">使い方を全社に知らせる</p></div></div><div class="chip"><p class="cx">残るもの：予約表</p></div></div>
-<div class="pnl grow"><p class="ph">使う</p><div class="mid l"><div class="nd lil"><p class="nt">予約表だけで貸し出す</p></div><div class="nd"><p class="nt">出直しと返し忘れを数える</p></div></div><div class="chip"><p class="cx">残るもの：2か月分の件数</p></div></div>
-<div class="pnl grow"><p class="ph">決める</p><div class="mid l"><div class="nd"><p class="nt">件数を、今と比べる</p></div><div class="nd acc"><p class="nt">続けるか、戻すかを決める</p></div></div><div class="chip"><p class="cx">残るもの：部長会への報告</p></div></div>
-</div>
+<div class="arch"><div class="zone ext" style="left:0px;top:0;width:440px;height:660px;"></div><p class="zh" style="left:20px;top:14px;width:400px;">各課の席</p><div class="zone " style="left:500px;top:0;width:700px;height:660px;"></div><p class="zh" style="left:520px;top:14px;width:660px;">共有の予約表（社内の表計算）</p><div class="zone " style="left:1260px;top:0;width:468px;height:660px;"></div><p class="zh" style="left:1280px;top:14px;width:428px;">3階　備品の棚</p><svg style="position:absolute;left:0;top:0;" width="1728" height="660" viewBox="0 0 1728 660"><g fill="none" stroke="#2A2A2A" stroke-width="3"><path d="M400 115 H548"/><polyline points="536,106 548,115 536,124"/><path d="M560 175 H412"/><polyline points="424,166 412,175 424,184"/><path d="M1300 140 H1132"/><polyline points="1144,131 1132,140 1144,149"/><path d="M840 210 V428"/><polyline points="831,416 840,428 849,416"/><path d="M560 510 H300 V222"/><polyline points="291,234 300,222 309,234"/><path d="M120 210 V630 H1495 V222"/><polyline points="1486,234 1495,222 1504,234"/></g></svg><div class="an ext" style="left:40px;top:70px;width:360px;"><p class="atag">人</p><p class="anm">借りる人</p><p class="asb">席で予約する</p></div><div class="an store focal" style="left:560px;top:70px;width:560px;"><p class="atag">表計算</p><p class="anm">備品の予約表</p><p class="asb">空きと予約が一目で分かる</p></div><div class="an " style="left:560px;top:440px;width:560px;"><p class="atag">担当</p><p class="anm">総務課</p><p class="asb">返す日の朝に知らせる</p></div><div class="an store" style="left:1300px;top:70px;width:390px;"><p class="atag">置き場</p><p class="anm">備品の棚</p><p class="asb">2次元コードを貼る</p></div><p class="alab" style="left:504px;top:78px;width:56px;">予約</p><p class="alab" style="left:504px;top:184px;width:56px;">空き</p><p class="alab" style="left:1206px;top:100px;width:52px;">開く</p><p class="alab" style="left:760px;top:300px;width:72px;">返す日</p><p class="anote" style="left:1300px;top:230px;width:180px;">コードから<br>予約表を開ける</p><p class="alab" style="left:320px;top:474px;width:90px;">知らせ</p><p class="alab" style="left:860px;top:594px;width:140px;">借りに行く</p><p class="acall" style="left:880px;top:250px;width:400px;">席で空きが分かるので、<br>出直しがなくなる</p></div><p class="legend">灰の面＝表と置き場　マゼンタの枠＝この仕組みの要　破線の枠＝各課の席</p>
+```
+
+### 進め方（パネルの流れ）— 7枚目
+
+時期ごとのパネルを矢印でつなぎ、下端の帯に「その時期に残るもの」。決める時期の工程ボックスを `nd acc`。
+
+```html
+<div class="rowc grow" style="align-items:stretch;"><div class="pnl grow"><p class="num">1か月目</p><p class="ph">移す</p><div class="mid l"><div class="nd"><p class="nt">24点を予約表に書き写す</p></div><div class="nd"><p class="nt">使い方を全社に知らせる</p></div></div><div class="chip"><p class="cx">残るもの：予約表</p></div></div><div class="colc" style="justify-content:center;"><svg aria-label="次へ" width="56" height="28" viewBox="0 0 56 28"><line x1="2" y1="14" x2="50" y2="14" stroke="#2A2A2A" stroke-width="3"/><polyline points="40,5 51,14 40,23" fill="none" stroke="#2A2A2A" stroke-width="3"/></svg></div><div class="pnl grow"><p class="num">2か月目</p><p class="ph">使う</p><div class="mid l"><div class="nd lil"><p class="nt">予約表だけで貸し出す</p></div><div class="nd"><p class="nt">出直しと返し忘れを数える</p></div></div><div class="chip"><p class="cx">残るもの：2か月分の件数</p></div></div><div class="colc" style="justify-content:center;"><svg aria-label="次へ" width="56" height="28" viewBox="0 0 56 28"><line x1="2" y1="14" x2="50" y2="14" stroke="#2A2A2A" stroke-width="3"/><polyline points="40,5 51,14 40,23" fill="none" stroke="#2A2A2A" stroke-width="3"/></svg></div><div class="pnl grow"><p class="num">3か月目</p><p class="ph">決める</p><div class="mid l"><div class="nd"><p class="nt">件数を、今と比べる</p></div><div class="nd acc"><p class="nt">続けるか、戻すかを決める</p></div></div><div class="chip"><p class="cx">残るもの：部長会への報告</p></div></div></div>
 ```
 
 ### 費用と測る数字（数字の札＋比べる棒）— 8枚目
