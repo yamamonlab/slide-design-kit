@@ -30,6 +30,7 @@ section .st { flex:1; display:flex; flex-direction:column; padding-right:28px; }
 section .sn { position:relative; width:72px; height:72px; border-radius:36px; background:#1C1C1C; color:#F7F7F4; font-size:40px; line-height:72px; font-weight:900; text-align:center; }
 section .st .pic { margin:24px 0 12px 0; }
 section .st .lbl { font-size:42px; line-height:56px; }
+section .flow.six .st .lbl { font-size:38px; line-height:52px; } /* 手順が6つのときは <div class="flow six"> */
 section .st .dsc { font-size:30px; line-height:44px; }
 /* やる／やらない（○と×の対） */
 section .pair { position:absolute; left:120px; top:316px; width:1680px; display:flex; flex-direction:row; gap:60px; }

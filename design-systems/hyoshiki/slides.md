@@ -53,7 +53,7 @@
 </div>
 ```
 
-記号は、4つなら 300、5つなら 256、6つなら 220。行動名は7字まで。地震の 2枚目、持ち出しの 2枚目。
+記号は、4つなら 300、5つなら 256、6つなら 220。行動名は7字まで。6つのときは `<div class="flow six">` にする（行動名が 38px になる）。地震の 2枚目、持ち出しの 2枚目。
 
 ### やる／やらない — ○と×の対
 
@@ -119,7 +119,7 @@
 
 ```html
 <section id="cover">
-<svg aria-label="赤い円" style="position:absolute;left:0;top:0;" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="1500" cy="500" r="330" fill="#D7261E"/><rect x="0" y="880" width="1920" height="12" fill="#1C1C1C"/><g transform="translate(1250 340) scale(1.56)"><!-- 題材の記号を1つ --></g></svg>
+<svg aria-label="赤い円" style="position:absolute;left:0;top:0;" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="1500" cy="500" r="330" fill="#D7261E"/><rect x="0" y="880" width="1920" height="12" fill="#1C1C1C"/><g transform="translate(1250 250) scale(1.56)"><!-- 題材の記号を1つ（320×320 の箱で描いたもの。この位置で円の中心に来る） --></g></svg>
 <p class="k">社内の手順</p>
 <h1 class="ct">パソコンを<br>持ち出すとき</h1>
 <p class="cs">出る前、外で、戻ったら。申請から返却までの手順</p>
@@ -268,6 +268,7 @@ section .st { flex:1; display:flex; flex-direction:column; padding-right:28px; }
 section .sn { position:relative; width:72px; height:72px; border-radius:36px; background:#1C1C1C; color:#F7F7F4; font-size:40px; line-height:72px; font-weight:900; text-align:center; }
 section .st .pic { margin:24px 0 12px 0; }
 section .st .lbl { font-size:42px; line-height:56px; }
+section .flow.six .st .lbl { font-size:38px; line-height:52px; } /* 手順が6つのときは <div class="flow six"> */
 section .st .dsc { font-size:30px; line-height:44px; }
 /* やる／やらない（○と×の対） */
 section .pair { position:absolute; left:120px; top:316px; width:1680px; display:flex; flex-direction:row; gap:60px; }
