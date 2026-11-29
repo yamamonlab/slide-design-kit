@@ -17,8 +17,6 @@
 - `source/slides/*.html`：1枚ずつのスライド
 - `preview.jpg`：全スライドの一覧画像
 
-PDF と PPTX は、リポジトリの [Releases](https://github.com/yamamonlab/slide-design-kit/releases) にあります。
-
 ## 出典
 
 - 政府広報オンライン「発災時の行動」

@@ -17,8 +17,6 @@
 - `source/slides/*.html`：1枚ずつのスライド
 - `preview.jpg`：全スライドの一覧画像
 
-PDF と PPTX は、リポジトリの [Releases](https://github.com/yamamonlab/slide-design-kit/releases) にあります。
-
 ## 題材について
 
 - 題材の SNS「ナミマ」、部品名、数値はすべて架空。実在のサービス・会社とは関係ない。
