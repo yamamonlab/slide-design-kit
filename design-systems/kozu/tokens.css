@@ -1,4 +1,4 @@
-/* Kozu — generated from tokens.json */
+/* 構成図スライド — generated from tokens.json */
 :root, [data-theme="paper"] {
   --ground: #f7f6f2; /* スライドの地。温かみのある白。本文スライドと章扉に敷く。表紙だけ surface。 */
   --surface: #ffffff; /* パネル・工程ボックス・吹き出し・仕様カードの面。ground の上に rule の 3px 枠で置く。表紙の地。 */
@@ -26,7 +26,7 @@
   --margin-x: 96px; /* 左右の余白。本文領域は 1728px。 */
   --margin-top: 64px; /* 上の余白（タイトルの上端）。 */
   --margin-bottom: 96px; /* 下の余白。足元の出典とページ番号は下から 40px。 */
-  --radius-panel: 20px; /* パネルの角。Kozu の顔。 */
+  --radius-panel: 20px; /* パネルの角。構成図スライドの顔。 */
   --radius-node: 14px; /* 工程ボックス、下端の帯、吹き出し。 */
   --radius-avatar: 12px; /* アバター、時間の帯の外枠。 */
   --radius-full: 9999px; /* 番号の丸（ラベル型）。 */

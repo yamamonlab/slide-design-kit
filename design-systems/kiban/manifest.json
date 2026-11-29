@@ -1,6 +1,6 @@
 {
   "manifestVersion": 3,
-  "name": "Kiban スライド共通基盤",
+  "name": "スライド共通の土台",
   "namespace": "Kiban",
   "files": [
     "charts.md",

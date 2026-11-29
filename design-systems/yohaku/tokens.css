@@ -1,4 +1,4 @@
-/* 余白 — generated from tokens.json */
+/* 一言スライド — generated from tokens.json */
 :root, [data-theme="paper"] {
   --ground: #fafaf8; /* 紙。すべてのスライドの地。白に近いが純白ではない。 */
   --ink: #222222; /* 数字・言い切り・タイトル。ground で 15.2:1。 */

@@ -4,17 +4,19 @@
 
 Biz-Terrace.ai の勉強会で配るために公開しています。
 
+デザインシステムの名前は 2026-11-28 に日本語の名前へ変えました（旧称：Kozu・余白・密図・標識・和色・Kiban）。フォルダ名と URL は変わりません。
+
 ## 入っているもの
 
 ### 見本のスライド
 
 | 見本 | デザインシステム | 向いている資料 |
 |---|---|---|
-| [おすすめ欄は、どう決まるか](samples/osusume/)<br>![](samples/osusume/preview.jpg) | [Kozu](design-systems/kozu/) | 構成図・流れ・画面や会話のイメージが主役の解説 |
-| [空き家は、900万戸。](samples/akiya/)<br>![](samples/akiya/preview.jpg) | [余白](design-systems/yohaku/) | 大きな1文・1つの数字・写真で見せる短い発表 |
-| [電気は、何でつくられているか](samples/denki/)<br>![](samples/denki/preview.jpg) | [密図](design-systems/mitsuzu/) | たくさんの数字の関係を1枚で見せる分析・報告 |
-| [地震だ、と思ったら](samples/jishin/)<br>![](samples/jishin/preview.jpg) | [標識](design-systems/hyoshiki/) | 行動・手順・注意を記号で伝える資料 |
-| [冬の二十四節気](samples/sekki/)<br>![](samples/sekki/preview.jpg) | [和色](design-systems/washoku/) | 暦・季節・和の題材 |
+| [おすすめ欄は、どう決まるか](samples/osusume/)<br>![](samples/osusume/preview.jpg) | [構成図スライド](design-systems/kozu/) | 構成図・流れ・画面や会話のイメージが主役の解説 |
+| [空き家は、900万戸。](samples/akiya/)<br>![](samples/akiya/preview.jpg) | [一言スライド](design-systems/yohaku/) | 大きな1文・1つの数字・写真で見せる短い発表 |
+| [電気は、何でつくられているか](samples/denki/)<br>![](samples/denki/preview.jpg) | [データ図解スライド](design-systems/mitsuzu/) | たくさんの数字の関係を1枚で見せる分析・報告 |
+| [地震だ、と思ったら](samples/jishin/)<br>![](samples/jishin/preview.jpg) | [ピクトグラムスライド](design-systems/hyoshiki/) | 行動・手順・注意を記号で伝える資料 |
+| [冬の二十四節気](samples/sekki/)<br>![](samples/sekki/preview.jpg) | [和の伝統色スライド](design-systems/washoku/) | 暦・季節・和の題材 |
 
 PDF と PPTX は [Releases](https://github.com/yamamonlab/slide-design-kit/releases) にあります。
 
@@ -22,7 +24,7 @@ PDF と PPTX は [Releases](https://github.com/yamamonlab/slide-design-kit/relea
 
 | フォルダ | 役割 |
 |---|---|
-| [`design-systems/kiban/`](design-systems/kiban/) | **Kiban（共通の基盤）**。どの見た目でも変えない決まり（読みやすさ・文章・1枚の骨格・デッキの型）と、システムの選び方。ほかの5つはこれに従う |
+| [`design-systems/kiban/`](design-systems/kiban/) | **スライド共通の土台**。どの見た目でも変えない決まり（読みやすさ・文章・1枚の骨格・デッキの型）と、システムの選び方。ほかの5つはこれに従う |
 | [`design-systems/kozu/`](design-systems/kozu/) ほか5つ | 個別の見た目。それぞれ `README.md`（決まり）・`tokens.json` と `tokens.css`（色・文字・余白の値）・`components/`（部品の見本）・`slides.md`（スライドの書き方の見本）を持つ |
 
 ## 3分で始める
