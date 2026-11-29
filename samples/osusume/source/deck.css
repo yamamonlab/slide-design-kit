@@ -7,7 +7,7 @@ section {
 section .hd { display:flex; flex-direction:row; align-items:center; gap:20px; }
 section .bar { width:12px; height:56px; background:#1A1A1A; }
 section h2 { margin:0; font-size:48px; line-height:60px; font-weight:700; color:#1A1A1A; }
-section .lead { margin:16px 0 0 0; font-size:32px; line-height:48px; color:#2B2B2B; }
+section .lead { margin:14px 0 0 0; font-size:34px; line-height:50px; font-weight:700; color:#1A1A1A; }
 section .em { color:#A8245A; font-weight:700; }
 section .main { margin-top:36px; flex:1; display:flex; flex-direction:column; gap:24px; padding-bottom:112px; }
 section .row { display:flex; flex-direction:row; gap:20px; align-items:stretch; }
@@ -161,3 +161,77 @@ section .kv { align-self:stretch; flex:1; display:flex; flex-direction:row; alig
 section .kv:first-of-type { border-top:none; }
 section .kvk { margin:0; flex:0 0 120px; font-size:24px; line-height:34px; font-weight:700; color:#555552; }
 section .kvv { margin:0; flex:1; font-size:28px; line-height:42px; color:#1A1A1A; }
+
+/* ── 大きい段（lg）：箱が6つ以下の枚に付ける。文字を1段上げる ── */
+section.lg .ph { font-size:40px; line-height:54px; }
+section.lg .pt { font-size:32px; line-height:48px; }
+section.lg .ps, section.lg .psc, section.lg .dcc, section.lg .cap { font-size:28px; line-height:40px; }
+section.lg .num { font-size:28px; line-height:40px; padding:2px 24px; }
+section.lg .nd { padding:16px 22px; }
+section.lg .nt { font-size:32px; line-height:46px; }
+section.lg .nd .ndc { font-size:28px; line-height:38px; }
+section.lg .chip { padding:14px 22px; }
+section.lg .chip .cx { font-size:30px; line-height:42px; }
+section.lg .rhd p { font-size:28px; line-height:38px; }
+section.lg .rwt { font-size:36px; line-height:50px; }
+section.lg .rwx, section.lg .rwc p { font-size:32px; line-height:46px; }
+section.lg .kvk { font-size:28px; line-height:40px; flex-basis:220px; }
+section.lg .kvv { font-size:34px; line-height:48px; }
+section.lg .tln { font-size:30px; line-height:40px; }
+section.lg .tlt, section.lg .tbt { font-size:28px; line-height:36px; }
+section.lg .brl { font-size:30px; line-height:40px; }
+/* 主役を縦の中央に：パネルの中で、見出しと下端の帯のあいだを使い切る */
+section .mid { flex:1; align-self:stretch; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; }
+section .mid.l { align-items:stretch; }
+/* 絵（線の小さな絵。箱やパネルの中で、語と組で使う） */
+section .pic { width:128px; height:128px; flex:none; }
+section .pic.s { width:56px; height:56px; }
+/* 数字の札（計画・見込み・結果の数字を1つずつ） */
+section .kpi { flex:1; background:#FFFFFF; border:3px solid #2A2A2A; border-radius:20px; padding:22px 28px; display:flex; flex-direction:column; gap:4px; }
+section .kpi.dash { border-style:dashed; border-color:#8A8985; background:#FBFAF8; }
+section .kpk { margin:0; font-size:28px; line-height:40px; font-weight:700; color:#555552; }
+section .kpv { margin:0; font-size:96px; line-height:108px; font-weight:900; color:#1A1A1A; font-variant-numeric:tabular-nums; }
+section .kpv .u { font-size:44px; }
+section .kpn { margin:0; font-size:28px; line-height:40px; color:#2B2B2B; }
+/* 比較表（選択肢を行に、見る点を列に） */
+section .cmp { flex:1; display:flex; flex-direction:column; gap:14px; }
+section .cmh, section .cmr { display:grid; grid-template-columns:420px 1fr 1fr 1fr 1fr; column-gap:16px; align-items:center; }
+section .cmh { padding:0 31px; }
+section .cmh p { margin:0; font-size:28px; line-height:38px; font-weight:700; color:#555552; }
+section .cmr { flex:1; background:#FFFFFF; border:3px solid #2A2A2A; border-radius:20px; padding:12px 28px; }
+section .cmr.pick { border-color:#A8245A; }
+section .cmr.off { background:#FBFAF8; border-style:dashed; border-color:#8A8985; }
+section .cmn { margin:0; font-size:34px; line-height:46px; font-weight:700; color:#1A1A1A; }
+section .cms { margin:0; font-size:28px; line-height:38px; color:#555552; }
+section .cmc { margin:0; font-size:30px; line-height:42px; color:#1A1A1A; }
+section .cmc b { font-weight:900; font-size:38px; margin-right:12px; }
+/* 画面のイメージ（表計算やアプリの画面を、枠と格子で描く） */
+section .scr { background:#FFFFFF; border:3px solid #2A2A2A; border-radius:20px; overflow:hidden; display:flex; flex-direction:column; }
+section .scb { display:flex; flex-direction:row; align-items:center; gap:10px; padding:14px 22px; background:#EDECE8; border-bottom:3px solid #2A2A2A; }
+section .scd { width:16px; height:16px; border-radius:8px; border:3px solid #2A2A2A; }
+section .sct { margin:0 0 0 12px; font-size:28px; line-height:36px; font-weight:700; color:#1A1A1A; }
+section .grd { flex:1; display:grid; }
+section .gc { border-right:2px solid #C9C8C3; border-bottom:2px solid #C9C8C3; display:flex; align-items:center; padding:0 18px; font-size:28px; line-height:36px; color:#1A1A1A; }
+section .gc.h { background:#F7F6F2; font-weight:700; color:#555552; justify-content:center; }
+section .gc.k { font-weight:700; }
+section .gc.on { background:#EDECE8; justify-content:center; }
+section .gc.me { background:#A8245A; color:#FFFFFF; font-weight:700; justify-content:center; }
+/* 図の横に置く注記（番号つき） */
+section .call { display:flex; flex-direction:row; align-items:flex-start; gap:16px; }
+section .cno { margin:0; flex:none; width:48px; height:48px; border-radius:24px; background:#1A1A1A; color:#FFFFFF; font-size:28px; line-height:48px; font-weight:700; text-align:center; }
+section .ctx { margin:0; font-size:30px; line-height:44px; color:#1A1A1A; }
+section .ctx b { font-weight:700; }
+/* 手順の行（パネルの中に、番号・絵・語を横に） */
+section .stp { align-self:stretch; display:flex; flex-direction:row; align-items:center; gap:18px; background:#FFFFFF; border:3px solid #2A2A2A; border-radius:14px; padding:12px 20px; }
+section .stp.gray { background:#EDECE8; border-color:#8A8985; }
+section .stp.acc { border-color:#A8245A; }
+section .stt { margin:0; flex:1; font-size:32px; line-height:44px; font-weight:700; color:#1A1A1A; }
+section .stp.gray .stt { color:#555552; font-weight:400; }
+/* 比べる棒（今と目標を、同じ尺で） */
+section .cb { align-self:stretch; display:flex; flex-direction:column; gap:8px; }
+section .cbl { display:flex; flex-direction:row; justify-content:space-between; align-items:baseline; }
+section .cbk { margin:0; font-size:28px; line-height:40px; color:#2B2B2B; }
+section .cbv { margin:0; font-size:44px; line-height:52px; font-weight:900; color:#1A1A1A; font-variant-numeric:tabular-nums; }
+section .cbt { height:36px; background:#EDECE8; border-radius:10px; overflow:hidden; }
+section .cbf { height:36px; background:#1A1A1A; border-radius:10px; }
+section .cbf.goal { background:#A8245A; }

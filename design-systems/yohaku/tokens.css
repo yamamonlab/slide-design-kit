@@ -10,8 +10,8 @@
 }
 :root {
   --margin-x: 160px; /* 左右の余白。本文の左端はすべてここ。 */
-  --margin-top: 120px; /* 上の余白。tag の位置。 */
-  --footer-top: 936px; /* 出典とページ番号の行の位置。 */
+  --margin-top: 112px; /* 上の余白。tag の位置。 */
+  --footer-top: 944px; /* 出典とページ番号の行の位置。 */
   --gap-wide: 80px; /* 数字を3つ並べるときの間。 */
   --frame-pad: 28px; /* 写真の枠の内側。 */
   --radius-none: 0px; /* 角はすべて立てる。角丸は使わない。 */
@@ -22,7 +22,14 @@
   --text-cover-title: 300 104px/132px var(--font-sans); /* 表紙の言い切り。2行まで。 */
   --text-figure: 200 120px/120px var(--font-sans); /* 2番目の大きさの数字。帯や並びの上に置く。 */
   --text-unit: 300 64px/80px var(--font-sans); /* huge の単位。 */
-  --text-say: 300 40px/64px var(--font-sans); /* 言い切りの1文。数字の下に1〜2行。 */
-  --text-note: 400 28px/48px var(--font-sans); /* 言い換えや前提の注記。ink-mute。 */
-  --text-tag: 400 24px/32px var(--font-sans); /* 左上の小見出し（実質のタイトル）。何の数字かを書く。ink-mute、字間 0.06em。 */
+  --text-say: 400 48px/72px var(--font-sans); /* その枚で言いたい1文。数字や図の上か下に1〜2行。どの本文スライドにも1つ置く。 */
+  --text-line: 300 104px/152px var(--font-sans); /* 大きな1文だけの枚、問いかけの文。3行まで。強めたい語には下線（ink 4px）。 */
+  --text-keep: 300 96px/144px var(--font-sans); /* 持ち帰りの枠の中の1文。3行まで。 */
+  --text-pair-figure: 200 160px/160px var(--font-sans); /* 前と後の対比の数字。前は ink-mute、後は ink。 */
+  --text-photo-line: 300 64px/96px var(--font-sans); /* 大きな写真の下に置く1文。1行。 */
+  --text-last: 400 60px/92px var(--font-sans); /* 締めの呼びかけ。3行まで。 */
+  --text-label: 400 28px/40px var(--font-sans); /* 図の中のラベル。ink-mute。強調する対象だけ ink。 */
+  --text-source: 400 24px/32px var(--font-sans); /* 出典・ページ番号・写真の説明。24px はここだけ。 */
+  --text-note: 400 28px/44px var(--font-sans); /* 言い換えや前提の注記。ink-mute。 */
+  --text-tag: 400 28px/40px var(--font-sans); /* 左上の小見出し。何の話か・何の数字かを書く。ink-mute、字間 0.06em。 */
 }

@@ -1,0 +1,237 @@
+/* 構成図スライド：温白の地、黒バーの見出し、角丸の黒枠パネルを細い矢印でつなぐ構成図。最小文字24px */
+section {
+  background:#F7F6F2; color:#2B2B2B;
+  font-family:'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif; font-weight:400;
+  padding:64px 96px 0 96px; display:flex; flex-direction:column;
+}
+section .hd { display:flex; flex-direction:row; align-items:center; gap:20px; }
+section .bar { width:12px; height:56px; background:#1A1A1A; }
+section h2 { margin:0; font-size:48px; line-height:60px; font-weight:700; color:#1A1A1A; }
+section .lead { margin:14px 0 0 0; font-size:34px; line-height:50px; font-weight:700; color:#1A1A1A; }
+section .em { color:#A8245A; font-weight:700; }
+section .main { margin-top:36px; flex:1; display:flex; flex-direction:column; gap:24px; padding-bottom:112px; }
+section .row { display:flex; flex-direction:row; gap:20px; align-items:stretch; }
+section .rowc { display:flex; flex-direction:row; gap:20px; align-items:center; }
+section .colc { display:flex; flex-direction:column; align-items:center; gap:12px; }
+section .grow { flex:1; }
+section .sp { flex:1; }
+
+/* パネル */
+section .pnl { background:#FFFFFF; border:3px solid #2A2A2A; border-radius:20px; padding:24px 28px; display:flex; flex-direction:column; align-items:center; gap:14px; }
+section .pnl.dash { border-style:dashed; background:#FBFAF8; }
+section .pnl.ask { border-color:#A8245A; flex-direction:row; justify-content:center; gap:20px; padding:20px 28px; }
+section .ph { margin:0; font-size:36px; line-height:48px; font-weight:700; color:#1A1A1A; text-align:center; }
+section .pt { margin:0; font-size:28px; line-height:44px; color:#2B2B2B; text-align:center; }
+section .ps { margin:0; font-size:24px; line-height:38px; color:#555552; }
+section .psc { margin:0; font-size:24px; line-height:38px; color:#555552; text-align:center; }
+section .num { margin:0; font-size:24px; line-height:36px; font-weight:700; color:#FFFFFF; background:#1A1A1A; border-radius:999px; padding:2px 20px; }
+section .num.acc { background:#A8245A; }
+section .big { margin:0; font-size:88px; line-height:100px; font-weight:900; color:#1A1A1A; }
+
+/* 下端の帯（成果物・要点） */
+section .chip { display:flex; flex-direction:row; align-items:center; gap:14px; background:#EDECE8; border-radius:14px; padding:12px 20px; align-self:stretch; }
+section .chip .cx { margin:0; font-size:26px; line-height:38px; font-weight:700; color:#1A1A1A; }
+section .ico { width:32px; height:32px; color:#1A1A1A; }
+
+/* 工程ボックス */
+section .nd { align-self:stretch; background:#FFFFFF; border:3px solid #2A2A2A; border-radius:14px; padding:12px 20px; }
+section .nd.gray { background:#EDECE8; border-color:#8A8985; }
+section .nd.lil { background:#F3ECF6; }
+section .nd.acc { border-color:#A8245A; }
+section .nt { margin:0; font-size:28px; line-height:42px; color:#1A1A1A; text-align:center; font-weight:700; }
+section .nt.mute { color:#555552; font-weight:400; }
+
+/* チャット */
+section .msg { display:flex; flex-direction:row; align-items:flex-start; gap:16px; align-self:stretch; }
+section .av { width:56px; height:56px; border-radius:12px; border:3px solid #2A2A2A; background:#FFFFFF; display:flex; align-items:center; justify-content:center; }
+section .av.ai { background:#1A1A1A; border-color:#1A1A1A; }
+section .avt { margin:0; font-size:24px; line-height:30px; font-weight:900; color:#FFFFFF; }
+section .bub { flex:1; background:#FFFFFF; border:3px solid #2A2A2A; border-radius:14px; padding:10px 20px; }
+section .bub.ai { background:#F3ECF6; }
+section .bt { margin:0; font-size:26px; line-height:40px; color:#1A1A1A; }
+
+/* 注記 */
+section .cap { margin:0; font-size:24px; line-height:36px; color:#555552; text-align:center; }
+section .chev { margin:0; font-size:72px; line-height:72px; font-weight:900; color:#1A1A1A; }
+
+/* フッター */
+section .ft { position:absolute; left:96px; bottom:40px; width:1300px; margin:0; font-size:24px; line-height:30px; color:#555552; }
+section .pg { position:absolute; left:1664px; bottom:40px; width:160px; margin:0; text-align:right; font-size:24px; line-height:30px; color:#555552; }
+
+/* 表紙 */
+section.cover { background:#FFFFFF; padding:72px 120px 0 120px; }
+section .evt { margin:0; font-size:28px; line-height:40px; font-weight:700; color:#1A1A1A; }
+section .ct { margin:190px 0 0 0; font-size:96px; line-height:122px; font-weight:900; color:#1A1A1A; }
+section .csub { margin:28px 0 0 0; font-size:40px; line-height:58px; font-weight:700; color:#1A1A1A; }
+section .cmeta { margin:12px 0 0 0; font-size:28px; line-height:44px; color:#333330; }
+
+/* 章扉 */
+section.div { padding:64px 96px 0 96px; }
+section .crumb { display:flex; flex-direction:row; align-items:center; gap:16px; }
+section .crl { width:160px; height:0; border-top:3px solid #8A8985; }
+section .crd { width:14px; height:14px; border-radius:7px; background:#8A8985; }
+section .crt { margin:0; font-size:24px; line-height:32px; color:#555552; }
+section .dno { margin:300px 0 0 0; font-size:40px; line-height:52px; font-weight:900; color:#A8245A; }
+section .dt { margin:8px 0 0 0; font-size:64px; line-height:84px; font-weight:900; color:#1A1A1A; }
+section .dd { margin:20px 0 0 0; font-size:30px; line-height:46px; color:#333330; width:900px; }
+
+/* タイムライン */
+section .tlbar { display:flex; flex-direction:row; height:76px; border:3px solid #2A2A2A; border-radius:12px; overflow:hidden; }
+section .tb { display:flex; align-items:center; justify-content:center; border-left:3px solid #2A2A2A; }
+section .tb.first { border-left:none; }
+section .tb.w { background:#FFFFFF; }
+section .tb.l { background:#F3ECF6; }
+section .tb.d { background:#1A1A1A; }
+section .tb.g { background:#E4E3DE; }
+section .tbt { margin:0; font-size:24px; line-height:30px; font-weight:700; color:#1A1A1A; }
+section .tbt.inv { color:#FFFFFF; }
+section .tlab { display:flex; flex-direction:row; }
+section .tlc { display:flex; flex-direction:column; gap:2px; padding-left:6px; }
+section .tlt { margin:0; font-size:24px; line-height:32px; color:#555552; font-variant-numeric:tabular-nums; }
+section .tln { margin:0; font-size:26px; line-height:34px; font-weight:700; color:#1A1A1A; }
+section .brk { display:flex; flex-direction:column; align-items:center; gap:6px; }
+section .brl { margin:0; font-size:26px; line-height:36px; font-weight:700; color:#1A1A1A; text-align:center; }
+section .brb { align-self:stretch; height:14px; border:3px solid #2A2A2A; border-bottom:none; }
+
+/* 仕様カード */
+section .spec { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; }
+section .sc { background:#FFFFFF; border:3px solid #2A2A2A; border-radius:16px; padding:14px 22px; display:flex; flex-direction:column; gap:4px; }
+section .sk { display:flex; flex-direction:row; align-items:center; gap:10px; }
+section .skt { margin:0; font-size:24px; line-height:34px; font-weight:700; color:#555552; }
+section .sv { margin:0; font-size:26px; line-height:38px; color:#1A1A1A; }
+
+/* 予算バー */
+section .bud { align-self:stretch; display:flex; flex-direction:column; gap:6px; }
+section .budl { display:flex; flex-direction:row; justify-content:space-between; }
+section .budk { margin:0; font-size:24px; line-height:34px; color:#2B2B2B; }
+section .budv { margin:0; font-size:24px; line-height:34px; font-weight:700; color:#1A1A1A; }
+section .trk { height:20px; background:#EDECE8; border-radius:10px; overflow:hidden; }
+section .fil { height:20px; background:#1A1A1A; border-radius:10px; }
+
+/* 役割リスト */
+section .who { align-self:stretch; display:flex; flex-direction:row; align-items:center; gap:14px; }
+section .whot { margin:0; font-size:28px; line-height:40px; font-weight:700; color:#1A1A1A; }
+section .lst { align-self:stretch; margin:0; padding-left:36px; font-size:24px; line-height:38px; color:#2B2B2B; }
+
+/* 構成図（アーキテクチャ） */
+section .arch { position:relative; width:1728px; height:660px; }
+section .zone { position:absolute; box-sizing:border-box; border:3px solid #2A2A2A; border-radius:20px; background:#FFFFFF; }
+section .zone.ext { border:3px dashed #8A8985; background:#F7F6F2; }
+section .zh { position:absolute; margin:0; font-size:24px; line-height:32px; font-weight:700; color:#555552; }
+section .an { position:absolute; box-sizing:border-box; height:140px; border:3px solid #2A2A2A; border-radius:14px; background:#FFFFFF; padding:10px 16px; display:flex; flex-direction:column; gap:4px; }
+section .an.store { background:#EDECE8; }
+section .an.ai { background:#F3ECF6; }
+section .an.ext { border-style:dashed; border-color:#8A8985; }
+section .an.focal { border-color:#A8245A; }
+section .atag { margin:0; align-self:flex-start; font-size:24px; line-height:28px; font-weight:700; color:#FFFFFF; background:#1A1A1A; border-radius:8px; padding:0 10px; }
+section .anm { margin:0; font-size:28px; line-height:36px; font-weight:700; color:#1A1A1A; }
+section .asb { margin:0; font-size:24px; line-height:32px; color:#555552; }
+section .alab { position:absolute; margin:0; font-size:24px; line-height:30px; font-weight:700; color:#2B2B2B; }
+section .acall { position:absolute; margin:0; font-size:26px; line-height:36px; font-weight:700; color:#1A1A1A; }
+section .legend { margin:12px 0 0 0; font-size:24px; line-height:32px; color:#555552; }
+section .anote { position:absolute; margin:0; font-size:24px; line-height:32px; color:#555552; }
+section .vf { display:grid; grid-template-columns:1fr 1fr; gap:14px; align-self:stretch; }
+section .nd.list .nt { font-size:24px; line-height:34px; text-align:left; font-weight:700; }
+section .nd .ndc { margin:0; font-size:24px; line-height:32px; color:#555552; text-align:center; }
+section .sc.lg { padding:22px 28px; }
+section .sc.lg .skt { font-size:30px; line-height:44px; color:#1A1A1A; }
+section .sc.lg .sv { font-size:28px; line-height:46px; margin-top:8px; }
+section .lst.lg { font-size:26px; line-height:42px; }
+/* 段の地図（設計の考え方） */
+section .cols { display:flex; flex-direction:row; gap:12px; align-items:flex-start; }
+section .col { flex:0 0 372px; display:flex; flex-direction:column; align-items:stretch; gap:16px; }
+section .gap56 { flex:0 0 56px; }
+section .vl { align-self:center; width:3px; height:28px; background:#2A2A2A; margin:-16px 0 -16px 0; }
+section .dc { background:#FFFFFF; border:3px solid #2A2A2A; border-radius:14px; padding:16px 22px; display:flex; flex-direction:column; gap:6px; }
+section .dc.acc { border-color:#A8245A; }
+section .dct { margin:0; font-size:28px; line-height:38px; font-weight:700; color:#1A1A1A; }
+section .dcb { margin:0; font-size:24px; line-height:36px; color:#2B2B2B; }
+section .dcc { margin:0; font-size:24px; line-height:32px; color:#555552; }
+/* 論点の行（読むときの注意） */
+section .rhd { display:grid; grid-template-columns:400px 1fr 56px 1fr; column-gap:24px; padding:0 31px; }
+section .rhd p { margin:0; font-size:24px; line-height:32px; font-weight:700; color:#555552; }
+section .rw { display:grid; grid-template-columns:400px 1fr 56px 1fr; column-gap:24px; align-items:center; background:#FFFFFF; border:3px solid #2A2A2A; border-radius:20px; padding:20px 28px; }
+section .rwh { display:flex; flex-direction:column; gap:6px; }
+section .rwt { margin:0; font-size:32px; line-height:44px; font-weight:700; color:#1A1A1A; }
+section .rwx { margin:0; font-size:28px; line-height:42px; color:#2B2B2B; }
+section .rwc { background:#FFFFFF; border:3px solid #2A2A2A; border-radius:14px; padding:14px 20px; }
+section .rwc p { margin:0; font-size:28px; line-height:42px; font-weight:700; color:#1A1A1A; }
+/* 項目と値の行（注意事項） */
+section .kv { align-self:stretch; flex:1; display:flex; flex-direction:row; align-items:center; gap:24px; border-top:2px solid #C9C8C3; }
+section .kv:first-of-type { border-top:none; }
+section .kvk { margin:0; flex:0 0 120px; font-size:24px; line-height:34px; font-weight:700; color:#555552; }
+section .kvv { margin:0; flex:1; font-size:28px; line-height:42px; color:#1A1A1A; }
+
+/* ── 大きい段（lg）：箱が6つ以下の枚に付ける。文字を1段上げる ── */
+section.lg .ph { font-size:40px; line-height:54px; }
+section.lg .pt { font-size:32px; line-height:48px; }
+section.lg .ps, section.lg .psc, section.lg .dcc, section.lg .cap { font-size:28px; line-height:40px; }
+section.lg .num { font-size:28px; line-height:40px; padding:2px 24px; }
+section.lg .nd { padding:16px 22px; }
+section.lg .nt { font-size:32px; line-height:46px; }
+section.lg .nd .ndc { font-size:28px; line-height:38px; }
+section.lg .chip { padding:14px 22px; }
+section.lg .chip .cx { font-size:30px; line-height:42px; }
+section.lg .rhd p { font-size:28px; line-height:38px; }
+section.lg .rwt { font-size:36px; line-height:50px; }
+section.lg .rwx, section.lg .rwc p { font-size:32px; line-height:46px; }
+section.lg .kvk { font-size:28px; line-height:40px; flex-basis:220px; }
+section.lg .kvv { font-size:34px; line-height:48px; }
+section.lg .tln { font-size:30px; line-height:40px; }
+section.lg .tlt, section.lg .tbt { font-size:28px; line-height:36px; }
+section.lg .brl { font-size:30px; line-height:40px; }
+/* 主役を縦の中央に：パネルの中で、見出しと下端の帯のあいだを使い切る */
+section .mid { flex:1; align-self:stretch; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; }
+section .mid.l { align-items:stretch; }
+/* 絵（線の小さな絵。箱やパネルの中で、語と組で使う） */
+section .pic { width:128px; height:128px; flex:none; }
+section .pic.s { width:56px; height:56px; }
+/* 数字の札（計画・見込み・結果の数字を1つずつ） */
+section .kpi { flex:1; background:#FFFFFF; border:3px solid #2A2A2A; border-radius:20px; padding:22px 28px; display:flex; flex-direction:column; gap:4px; }
+section .kpi.dash { border-style:dashed; border-color:#8A8985; background:#FBFAF8; }
+section .kpk { margin:0; font-size:28px; line-height:40px; font-weight:700; color:#555552; }
+section .kpv { margin:0; font-size:96px; line-height:108px; font-weight:900; color:#1A1A1A; font-variant-numeric:tabular-nums; }
+section .kpv .u { font-size:44px; }
+section .kpn { margin:0; font-size:28px; line-height:40px; color:#2B2B2B; }
+/* 比較表（選択肢を行に、見る点を列に） */
+section .cmp { flex:1; display:flex; flex-direction:column; gap:14px; }
+section .cmh, section .cmr { display:grid; grid-template-columns:420px 1fr 1fr 1fr 1fr; column-gap:16px; align-items:center; }
+section .cmh { padding:0 31px; }
+section .cmh p { margin:0; font-size:28px; line-height:38px; font-weight:700; color:#555552; }
+section .cmr { flex:1; background:#FFFFFF; border:3px solid #2A2A2A; border-radius:20px; padding:12px 28px; }
+section .cmr.pick { border-color:#A8245A; }
+section .cmr.off { background:#FBFAF8; border-style:dashed; border-color:#8A8985; }
+section .cmn { margin:0; font-size:34px; line-height:46px; font-weight:700; color:#1A1A1A; }
+section .cms { margin:0; font-size:28px; line-height:38px; color:#555552; }
+section .cmc { margin:0; font-size:30px; line-height:42px; color:#1A1A1A; }
+section .cmc b { font-weight:900; font-size:38px; margin-right:12px; }
+/* 画面のイメージ（表計算やアプリの画面を、枠と格子で描く） */
+section .scr { background:#FFFFFF; border:3px solid #2A2A2A; border-radius:20px; overflow:hidden; display:flex; flex-direction:column; }
+section .scb { display:flex; flex-direction:row; align-items:center; gap:10px; padding:14px 22px; background:#EDECE8; border-bottom:3px solid #2A2A2A; }
+section .scd { width:16px; height:16px; border-radius:8px; border:3px solid #2A2A2A; }
+section .sct { margin:0 0 0 12px; font-size:28px; line-height:36px; font-weight:700; color:#1A1A1A; }
+section .grd { flex:1; display:grid; }
+section .gc { border-right:2px solid #C9C8C3; border-bottom:2px solid #C9C8C3; display:flex; align-items:center; padding:0 18px; font-size:28px; line-height:36px; color:#1A1A1A; }
+section .gc.h { background:#F7F6F2; font-weight:700; color:#555552; justify-content:center; }
+section .gc.k { font-weight:700; }
+section .gc.on { background:#EDECE8; justify-content:center; }
+section .gc.me { background:#A8245A; color:#FFFFFF; font-weight:700; justify-content:center; }
+/* 図の横に置く注記（番号つき） */
+section .call { display:flex; flex-direction:row; align-items:flex-start; gap:16px; }
+section .cno { margin:0; flex:none; width:48px; height:48px; border-radius:24px; background:#1A1A1A; color:#FFFFFF; font-size:28px; line-height:48px; font-weight:700; text-align:center; }
+section .ctx { margin:0; font-size:30px; line-height:44px; color:#1A1A1A; }
+section .ctx b { font-weight:700; }
+/* 手順の行（パネルの中に、番号・絵・語を横に） */
+section .stp { align-self:stretch; display:flex; flex-direction:row; align-items:center; gap:18px; background:#FFFFFF; border:3px solid #2A2A2A; border-radius:14px; padding:12px 20px; }
+section .stp.gray { background:#EDECE8; border-color:#8A8985; }
+section .stp.acc { border-color:#A8245A; }
+section .stt { margin:0; flex:1; font-size:32px; line-height:44px; font-weight:700; color:#1A1A1A; }
+section .stp.gray .stt { color:#555552; font-weight:400; }
+/* 比べる棒（今と目標を、同じ尺で） */
+section .cb { align-self:stretch; display:flex; flex-direction:column; gap:8px; }
+section .cbl { display:flex; flex-direction:row; justify-content:space-between; align-items:baseline; }
+section .cbk { margin:0; font-size:28px; line-height:40px; color:#2B2B2B; }
+section .cbv { margin:0; font-size:44px; line-height:52px; font-weight:900; color:#1A1A1A; font-variant-numeric:tabular-nums; }
+section .cbt { height:36px; background:#EDECE8; border-radius:10px; overflow:hidden; }
+section .cbf { height:36px; background:#1A1A1A; border-radius:10px; }
+section .cbf.goal { background:#A8245A; }

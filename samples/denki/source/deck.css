@@ -1,24 +1,58 @@
-/* 密な図解：細い線と小さな文字で、関係を1枚に詰める。注記を図の中に書く。最小文字24px */
-section { background:#EEF0F2; color:#16202B; font-family:'Noto Sans JP','Noto Sans CJK JP',sans-serif; font-weight:400; padding:0; position:relative; }
-section .k { position:absolute; left:96px; top:64px; width:1700px; margin:0; font-size:24px; line-height:32px; font-weight:700; color:#4E5966; letter-spacing:0.08em; }
-section h2 { position:absolute; left:96px; top:100px; width:1700px; margin:0; font-size:48px; line-height:60px; font-weight:700; color:#16202B; }
-section .ld { position:absolute; left:96px; top:168px; width:1728px; margin:0; font-size:28px; line-height:42px; color:#16202B; }
-section .src { position:absolute; left:96px; top:1000px; width:1560px; margin:0; font-size:24px; line-height:32px; color:#4E5966; }
-section .pg { position:absolute; left:1664px; top:1000px; width:160px; margin:0; text-align:right; font-size:24px; line-height:32px; color:#4E5966; }
-section .lb { position:absolute; margin:0; font-size:24px; line-height:30px; color:#16202B; }
+/* データ図解スライド：細い線と図の中の注記で、数字の関係を1枚に詰める。図の中の文字は28px以上、24pxは出典・ページ・軸の目盛りだけ */
+section { background:#EEF0F2; color:#16202B; font-family:'Noto Sans JP','Noto Sans CJK JP',sans-serif; font-weight:400; padding:0; position:relative; overflow:hidden; }
+section .ly { position:absolute; left:0; top:0; width:1920px; height:1080px; }
+section .k { position:absolute; left:96px; top:60px; width:1728px; margin:0; font-size:24px; line-height:32px; font-weight:700; color:#4E5966; letter-spacing:0.08em; }
+section h2 { position:absolute; left:96px; top:96px; width:1728px; margin:0; font-size:48px; line-height:60px; font-weight:700; color:#16202B; }
+section .ld { position:absolute; left:96px; top:166px; width:1728px; margin:0; font-size:36px; line-height:50px; font-weight:700; color:#16202B; }
+section .src { position:absolute; left:96px; top:1004px; width:1560px; margin:0; font-size:24px; line-height:32px; color:#4E5966; }
+section .pg { position:absolute; left:1664px; top:1004px; width:160px; margin:0; text-align:right; font-size:24px; line-height:32px; color:#4E5966; }
+/* 図のラベル・軸の目盛り */
+section .lb { position:absolute; margin:0; font-size:28px; line-height:36px; color:#16202B; }
 section .lb b { font-weight:700; }
+section .lb .m { color:#4E5966; }
+section .ax { position:absolute; margin:0; font-size:24px; line-height:30px; color:#4E5966; text-align:center; font-variant-numeric:tabular-nums; }
+section .vl { position:absolute; margin:0; font-size:36px; line-height:44px; font-weight:900; color:#16202B; text-align:center; font-variant-numeric:tabular-nums; white-space:nowrap; }
 section .cc { position:absolute; margin:0; text-align:center; color:#16202B; }
-section .side { position:absolute; display:flex; flex-direction:column; gap:12px; }
-section .grp { margin:0; font-size:28px; line-height:36px; font-weight:700; color:#16202B; border-top:2px solid #16202B; padding-top:8px; }
-section .rn { margin:0; font-size:24px; line-height:34px; color:#16202B; }
-section .row { display:flex; flex-direction:row; align-items:center; gap:12px; }
+/* 図の中の注記（点線の箱。対象へ点線を引く）と、差の札（墨の地に白抜き） */
+section .nt { position:absolute; margin:0; font-size:28px; line-height:38px; color:#16202B; background:#EEF0F2; border:2px dotted #16202B; padding:6px 14px; }
+section .nt b { font-weight:700; }
+section .df { position:absolute; margin:0; font-size:30px; line-height:46px; font-weight:700; color:#EEF0F2; background:#16202B; padding:0 16px; text-align:center; white-space:nowrap; font-variant-numeric:tabular-nums; }
+/* 表紙 */
 section .ttl { position:absolute; left:96px; top:250px; width:900px; margin:0; font-size:88px; line-height:112px; font-weight:900; color:#16202B; }
-section .sub { position:absolute; left:96px; top:640px; width:820px; margin:0; font-size:32px; line-height:48px; color:#16202B; }
-section .cols { position:absolute; left:96px; top:260px; width:1728px; display:flex; flex-direction:row; gap:48px; }
-section .cl { flex:1; border-top:4px solid #16202B; padding-top:16px; display:flex; flex-direction:column; gap:8px; }
+section .sub { position:absolute; left:96px; top:640px; width:860px; margin:0; font-size:32px; line-height:48px; color:#16202B; }
+/* 要点の列 */
+section .cols { position:absolute; left:96px; top:244px; width:1728px; display:flex; flex-direction:row; gap:48px; }
+section .cl { flex:1; border-top:4px solid #16202B; padding-top:12px; display:flex; flex-direction:column; gap:6px; }
 section .cl .t { margin:0; font-size:28px; line-height:36px; font-weight:700; color:#16202B; }
-section .cl .v { margin:0; font-size:96px; line-height:104px; font-weight:900; color:#16202B; font-variant-numeric:tabular-nums; }
-section .cl .d { margin:0; font-size:24px; line-height:36px; color:#16202B; border-top:2px dotted #C5CBD2; padding-top:8px; }
-section .kv { flex:1; display:flex; flex-direction:row; align-items:center; gap:24px; border-top:2px solid #C5CBD2; padding:16px 0; }
-section .kvk { margin:0; flex:0 0 280px; font-size:24px; line-height:36px; font-weight:700; color:#4E5966; }
-section .kvv { margin:0; flex:1; font-size:28px; line-height:42px; color:#16202B; }
+section .cl .v { margin:0; font-size:96px; line-height:100px; font-weight:900; color:#16202B; font-variant-numeric:tabular-nums; }
+section .cl .d { margin:0; font-size:28px; line-height:38px; color:#16202B; border-top:2px dotted #7C838A; padding-top:6px; }
+/* 構造のつながり（箱と矢印）と、論点の帯 */
+section .chain { position:absolute; left:96px; width:1728px; display:flex; flex-direction:row; align-items:stretch; gap:0; }
+section .bx { flex:1; border:2px solid #16202B; padding:20px 24px 22px; display:flex; flex-direction:column; gap:2px; }
+section .bx .t { margin:0; font-size:28px; line-height:36px; font-weight:700; color:#4E5966; }
+section .bx .v { margin:0; font-size:64px; line-height:80px; font-weight:900; color:#16202B; font-variant-numeric:tabular-nums; }
+section .bx .d { margin:0; font-size:28px; line-height:38px; color:#16202B; }
+section .aw { flex:0 0 72px; display:flex; align-items:center; justify-content:center; }
+section .band { position:absolute; left:96px; width:1728px; box-sizing:border-box; margin:0; background:#16202B; color:#EEF0F2; font-size:32px; line-height:44px; font-weight:700; padding:14px 28px; }
+/* 数字のタイル（今後の注目点） */
+section .tiles { position:absolute; left:96px; top:244px; width:1728px; display:grid; grid-template-columns:repeat(3, 1fr); gap:30px 48px; }
+section .tl { border-top:4px solid #16202B; padding-top:10px; display:flex; flex-direction:column; gap:4px; }
+section .tl svg { display:block; }
+section .tl .t { margin:0; font-size:28px; line-height:36px; font-weight:700; color:#16202B; }
+section .tl .v { margin:0; font-size:92px; line-height:100px; font-weight:900; color:#16202B; font-variant-numeric:tabular-nums; white-space:nowrap; }
+section .tl .v span { font-size:32px; font-weight:700; }
+section .tl .d { margin:0; font-size:28px; line-height:38px; color:#16202B; }
+section .tl .d b { font-weight:700; }
+/* 表（実績と見通し、計画と実績、選択肢の比較） */
+section .tb { position:absolute; left:96px; top:244px; width:1728px; display:grid; }
+section .tb p { margin:0; font-size:32px; line-height:42px; color:#16202B; padding:24px 20px 24px 0; border-top:2px solid #C5CBD2; font-variant-numeric:tabular-nums; }
+section .tb .h { font-size:28px; line-height:36px; font-weight:700; color:#4E5966; border-top:4px solid #16202B; padding:12px 20px 12px 0; }
+section .tb .g { font-weight:700; color:#4E5966; font-size:28px; }
+section .tb .n { font-weight:700; }
+section .tb .s { border-top:2px solid #16202B; }
+section .tb .x { display:inline-block; background:#16202B; color:#EEF0F2; font-weight:700; padding:0 14px; }
+/* 項目と値の行（注意・出典） */
+section .side { position:absolute; display:flex; flex-direction:column; gap:12px; }
+section .kv { flex:1; display:flex; flex-direction:row; align-items:center; gap:24px; border-top:2px solid #C5CBD2; padding:12px 0; }
+section .kvk { margin:0; flex:0 0 300px; font-size:28px; line-height:38px; font-weight:700; color:#4E5966; }
+section .kvv { margin:0; flex:1; font-size:30px; line-height:44px; color:#16202B; }

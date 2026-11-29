@@ -23,12 +23,17 @@
   --stroke: 2px; /* 引き出し線・軸・ドーナツの枠。 */
   --stroke-fine: 1.5px; /* 色の面の縁。淡い色を地から区別する。 */
   --stroke-group: 10px; /* 外側の帯（まとまり）。 */
+  --stroke-note: 2.5px; /* 注記の点線（丸い点、間隔 7px）と、対象の側に置く白抜きの丸（r6）。 */
+  --stroke-arrow: 4px; /* 差の矢印と、結果の柱（白抜き）の枠。 */
   --font-sans: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
   --text-cover-title: 900 88px/112px var(--font-sans); /* 表紙。3行まで。 */
-  --text-title: 700 48px/60px var(--font-sans); /* 論点の名詞句。 */
-  --text-lead: 400 28px/42px var(--font-sans); /* 結論を1文。 */
+  --text-title: 700 48px/60px var(--font-sans); /* 論点の名詞句。順に読むと目次になる。 */
+  --text-lead: 700 36px/50px var(--font-sans); /* その枚で言いたい1文。タイトルの次に大きい。順に読むと話の筋になる。 */
   --text-figure: 900 96px/104px var(--font-sans); /* 要点の列の数字。tabular-nums。 */
-  --text-group: 700 28px/36px var(--font-sans); /* 側の注記の見出し。上に ink 2px の線。 */
-  --text-label: 400 24px/30px var(--font-sans); /* 図の中のラベル、引き出し線の先。分類名は 700。 */
+  --text-group: 700 28px/36px var(--font-sans); /* 図の題（パネルの見出し）、表の見出し、タイルの項目名。 */
+  --text-label: 400 28px/36px var(--font-sans); /* 図の中のラベル、引き出し線の先、注記の本文。分類名と注記の数字は 700。 */
   --text-kicker: 700 24px/32px var(--font-sans); /* タイトルの上の小見出し。ink-mute、字間 0.08em。 */
+  --text-value: 900 36px/44px var(--font-sans); /* 棒・点・柱の値。tabular-nums。 */
+  --text-diff: 700 30px/46px var(--font-sans); /* 差の札。ink の地に ground の文字。1枚に2つまで。 */
+  --text-foot: 400 24px/32px var(--font-sans); /* 出典・ページ・軸の目盛り。24px はここだけ。ink-mute。 */
 }

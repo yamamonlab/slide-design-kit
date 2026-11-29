@@ -1,0 +1,72 @@
+/* 和の伝統色スライド：灰白の紙、明朝の見出し、藍を主に、色は伝統色の名で呼ぶ。最小文字24px（出典と頁だけ） */
+section { background:#EEEDE8; color:#2A2928; font-family:'Noto Sans JP','Noto Sans CJK JP',sans-serif; font-weight:400; padding:0; position:relative; overflow:hidden; }
+section .k { position:absolute; left:160px; top:88px; width:1400px; margin:0; font-size:28px; line-height:36px; font-weight:700; color:#1E3A5C; letter-spacing:0.12em; }
+section h2 { position:absolute; left:160px; top:132px; width:1600px; margin:0; font-family:'Noto Serif JP','Noto Serif CJK JP',serif; font-size:60px; line-height:76px; font-weight:600; color:#2A2928; letter-spacing:0.04em; }
+section .ld { position:absolute; left:160px; top:226px; width:1600px; margin:0; font-family:'Noto Serif JP','Noto Serif CJK JP',serif; font-size:38px; line-height:54px; font-weight:700; color:#1E3A5C; }
+section .src { position:absolute; left:160px; top:990px; width:1440px; margin:0; font-size:24px; line-height:32px; color:#5E5C58; }
+section .pg { position:absolute; left:1600px; top:990px; width:160px; margin:0; text-align:right; font-size:24px; line-height:32px; color:#5E5C58; }
+section .nm { position:absolute; margin:0; text-align:center; font-size:28px; line-height:36px; color:#2A2928; }
+section .nm b { font-family:'Noto Serif JP','Noto Serif CJK JP',serif; font-size:40px; line-height:52px; font-weight:600; }
+section .sn { position:absolute; margin:0; text-align:center; font-family:'Noto Serif JP','Noto Serif CJK JP',serif; font-size:28px; line-height:34px; font-weight:600; color:#5E5C58; }
+section .ct { position:absolute; left:160px; top:470px; width:1400px; margin:0; font-family:'Noto Serif JP','Noto Serif CJK JP',serif; font-size:120px; line-height:150px; font-weight:600; color:#2A2928; letter-spacing:0.08em; }
+section .cs { position:absolute; left:160px; top:650px; width:1400px; margin:0; font-family:'Noto Serif JP','Noto Serif CJK JP',serif; font-size:40px; line-height:60px; font-weight:400; color:#2A2928; }
+section .band { position:absolute; left:160px; width:1600px; display:flex; flex-direction:row; }
+section .seg { box-sizing:border-box; height:160px; display:flex; align-items:center; justify-content:center; border-right:3px solid #EEEDE8; }
+section .seg p { margin:0; font-family:'Noto Serif JP','Noto Serif CJK JP',serif; font-size:44px; line-height:52px; font-weight:600; }
+section .seg .tt { writing-mode:vertical-rl; letter-spacing:0.12em; }
+section .lab { box-sizing:border-box; padding:14px 0 0 12px; border-left:3px solid #2A2928; }
+section .lab p { margin:0; font-size:28px; line-height:38px; color:#2A2928; font-variant-numeric:tabular-nums; }
+section .mo { position:absolute; margin:0; font-size:28px; line-height:36px; font-weight:700; color:#5E5C58; font-variant-numeric:tabular-nums; }
+section .chu { position:absolute; margin:0; text-align:center; font-size:28px; line-height:42px; color:#2A2928; }
+section .chu b { font-family:'Noto Serif JP','Noto Serif CJK JP',serif; font-size:36px; line-height:52px; font-weight:700; }
+section .chips { position:absolute; left:160px; top:330px; width:1600px; display:grid; grid-template-columns:repeat(4,1fr); gap:28px; }
+section .chip { display:flex; flex-direction:column; gap:6px; }
+section .sw { height:150px; }
+section .cn { margin:6px 0 0 0; font-family:'Noto Serif JP','Noto Serif CJK JP',serif; font-size:36px; line-height:46px; font-weight:600; color:#2A2928; }
+section .cv { margin:0; font-size:28px; line-height:38px; color:#5E5C58; }
+section .grid { position:absolute; left:160px; top:310px; width:1600px; display:grid; grid-template-columns:repeat(6,1fr); gap:16px; }
+section .cell { box-sizing:border-box; border-top:3px solid #2A2928; padding:10px 0 12px 0; }
+section .cell .n { margin:0; font-family:'Noto Serif JP','Noto Serif CJK JP',serif; font-size:40px; line-height:52px; font-weight:600; color:#2A2928; }
+section .cell .d { margin:0; font-size:28px; line-height:38px; color:#2A2928; font-variant-numeric:tabular-nums; }
+section .list { position:absolute; left:160px; top:330px; width:1600px; display:flex; flex-direction:column; }
+section .li { display:flex; flex-direction:row; align-items:baseline; gap:40px; border-top:2px solid #8C8A85; padding:22px 0; }
+section .li .a { margin:0; flex:0 0 360px; font-family:'Noto Serif JP','Noto Serif CJK JP',serif; font-size:56px; line-height:68px; font-weight:600; color:#2A2928; }
+section .li .b { margin:0; flex:0 0 420px; font-size:36px; line-height:48px; font-weight:700; color:#2A2928; font-variant-numeric:tabular-nums; }
+section .li .c { margin:0; flex:1; font-size:28px; line-height:42px; color:#5E5C58; }
+section .kvs { position:absolute; left:160px; top:240px; width:1600px; height:700px; display:flex; flex-direction:column; }
+section .kv { flex:1; display:flex; flex-direction:row; align-items:center; gap:24px; border-top:2px solid #8C8A85; }
+section .kvk { margin:0; flex:0 0 300px; font-size:28px; line-height:38px; font-weight:700; color:#5E5C58; }
+section .kvv { margin:0; flex:1; font-size:30px; line-height:44px; color:#2A2928; }
+/* 和の題材の部品：縦書き・文様の帯・印・札・歳時の一覧・道行き・図版の枠・品書き */
+section .tate { position:absolute; margin:0; writing-mode:vertical-rl; font-family:'Noto Serif JP','Noto Serif CJK JP',serif; font-weight:600; color:#2A2928; letter-spacing:0.1em; }
+section .obi { position:absolute; display:block; }
+section .in { position:absolute; margin:0; width:76px; height:76px; box-sizing:border-box; border:4px solid #C96A86; color:#C96A86; font-family:'Noto Serif JP','Noto Serif CJK JP',serif; font-size:48px; line-height:68px; font-weight:700; text-align:center; }
+section .fudas { position:absolute; left:160px; width:1600px; display:flex; flex-direction:row; gap:41px; }
+section .fuda { flex:1; box-sizing:border-box; height:620px; border:2px solid #2A2928; position:relative; }
+section .fuda svg { display:block; }
+section .fl { margin:26px 0 0 36px; font-size:28px; line-height:36px; font-weight:700; color:#1E3A5C; letter-spacing:0.12em; }
+section .fb { position:absolute; right:44px; top:112px; height:360px; margin:0; writing-mode:vertical-rl; font-family:'Noto Serif JP','Noto Serif CJK JP',serif; font-size:54px; line-height:88px; font-weight:600; letter-spacing:0.08em; }
+section .fn { position:absolute; left:36px; right:28px; bottom:28px; margin:0; padding-top:20px; border-top:2px solid #8C8A85; font-size:28px; line-height:42px; }
+section .saiji { position:absolute; left:160px; width:1600px; display:flex; flex-direction:row; gap:41px; }
+section .hi { flex:1; box-sizing:border-box; border-top:4px solid #2A2928; }
+section .hd { margin:0; padding:12px 0 10px 0; font-size:32px; line-height:76px; font-weight:700; color:#2A2928; }
+section .hd b { font-family:'Noto Serif JP','Noto Serif CJK JP',serif; font-size:68px; font-weight:600; }
+section .hd span { float:right; font-size:28px; color:#1E3A5C; letter-spacing:0.12em; }
+section .ko { margin:0; padding:14px 0; border-top:2px solid #8C8A85; font-family:'Noto Serif JP','Noto Serif CJK JP',serif; font-size:34px; line-height:46px; font-weight:600; }
+section .ko svg { vertical-align:middle; }
+section .ko i { display:inline-block; width:110px; font-family:'Noto Sans JP','Noto Sans CJK JP',sans-serif; font-style:normal; font-size:30px; font-weight:700; font-variant-numeric:tabular-nums; color:#1E3A5C; }
+section .maru { margin:0; flex:0 0 88px; width:88px; height:88px; box-sizing:border-box; border:4px solid #2A2928; border-radius:50%; text-align:center; font-family:'Noto Serif JP','Noto Serif CJK JP',serif; font-size:44px; line-height:78px; font-weight:700; }
+section .eki { position:absolute; margin:0; width:80px; text-align:center; font-family:'Noto Serif JP','Noto Serif CJK JP',serif; font-size:44px; line-height:64px; font-weight:700; color:#2A2928; }
+section .zuhans { position:absolute; left:160px; width:1600px; display:flex; flex-direction:row; gap:50px; }
+section .zuhan { flex:1; }
+section .waku { position:relative; box-sizing:border-box; height:474px; padding:10px; border:2px solid #2A2928; outline:2px solid #2A2928; outline-offset:-10px; }
+section .waku svg { display:block; margin:0 0 0 0; }
+section .waku .na { position:absolute; right:26px; top:26px; margin:0; writing-mode:vertical-rl; font-family:'Noto Serif JP','Noto Serif CJK JP',serif; font-size:52px; line-height:64px; font-weight:600; letter-spacing:0.12em; }
+section .zc { margin:14px 0 0 0; font-size:28px; line-height:52px; color:#2A2928; }
+section .zc b { font-family:'Noto Serif JP','Noto Serif CJK JP',serif; font-size:44px; font-weight:600; font-variant-numeric:tabular-nums; }
+section .shina { position:absolute; display:flex; flex-direction:row-reverse; }
+section .hin { position:relative; width:202px; height:620px; box-sizing:border-box; border-left:2px solid #8C8A85; }
+section .hin p { position:absolute; margin:0; writing-mode:vertical-rl; }
+section .hin .na { right:34px; top:10px; font-family:'Noto Serif JP','Noto Serif CJK JP',serif; font-size:50px; line-height:64px; font-weight:600; letter-spacing:0.08em; }
+section .hin .se { right:112px; top:10px; font-size:28px; line-height:40px; color:#5E5C58; }
+section .hin .ne { left:30px; bottom:10px; font-family:'Noto Serif JP','Noto Serif CJK JP',serif; font-size:36px; line-height:48px; font-weight:600; color:#1E3A5C; }
