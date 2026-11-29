@@ -1,4 +1,4 @@
-/* Kiban スライド共通基盤 — generated from tokens.json */
+/* スライド共通の土台 — generated from tokens.json */
 :root, [data-theme="base"] {
   --ground: #fafaf8; /* 【枠】スライドの地。ブランドは必ず自分の値に置き換える。純白は地に使わない。 */
   --surface: #ffffff; /* 【枠】箱・カード・図のノードの面。ground の上に置く。 */

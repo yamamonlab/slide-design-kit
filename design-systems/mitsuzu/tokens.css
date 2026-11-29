@@ -1,4 +1,4 @@
-/* 密図 — generated from tokens.json */
+/* データ図解スライド — generated from tokens.json */
 :root, [data-theme="paper"] {
   --ground: #eef0f2; /* 地。青みの薄い灰。 */
   --ink: #16202b; /* 文字・線・枠。ground で 14.4:1。 */

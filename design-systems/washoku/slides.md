@@ -1,6 +1,6 @@
 # Slides 形式で写して使う見本
 
-和色 のデッキは、見出しに Noto Serif JP、本文に Noto Sans JP を読み込む（deck.json の faces に2つ）。
+和の伝統色スライドのデッキは、見出しに Noto Serif JP、本文に Noto Sans JP を読み込む（deck.json の faces に2つ）。
 
 見本の実物：[冬の二十四節気](../../samples/sekki/)。下の各見本の後ろに、そのデッキの何枚目かを書く。値はすべて hex を直書き（Slides の中では `var()` を使えない）。
 

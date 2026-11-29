@@ -1,6 +1,6 @@
 # Slides 形式で写して使う見本
 
-Kozu のデッキは、Slides の `format` つきのデッキ（共有の `project/deck.css` とクラス）で組む。下の「deck.css」をそのままデッキの `project/deck.css` に置き、各スライドは見本のマークアップを写して中身を入れ替える。値はすべて `tokens.json` の hex（Slides の中では `var()` を使えないため直書き）。
+構成図スライドのデッキは、Slides の `format` つきのデッキ（共有の `project/deck.css` とクラス）で組む。下の「deck.css」をそのままデッキの `project/deck.css` に置き、各スライドは見本のマークアップを写して中身を入れ替える。値はすべて `tokens.json` の hex（Slides の中では `var()` を使えないため直書き）。
 
 見本の実物：[おすすめ欄は、どう決まるか](../../samples/osusume/)（解説・勉強会型）。下の各見本の後ろに、そのデッキの何枚目かを書く。見本デッキにない形は「見本デッキになし」と書く。
 
@@ -176,7 +176,7 @@ Kozu のデッキは、Slides の `format` つきのデッキ（共有の `proje
 ## deck.css
 
 ```css
-/* Kozu：温白の地、黒バーの見出し、角丸の黒枠パネルを細い矢印でつなぐ構成図。最小文字24px */
+/* 構成図スライド：温白の地、黒バーの見出し、角丸の黒枠パネルを細い矢印でつなぐ構成図。最小文字24px */
 section {
   background:#F7F6F2; color:#2B2B2B;
   font-family:'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif; font-weight:400;

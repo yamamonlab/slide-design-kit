@@ -1,6 +1,6 @@
 # Slides 形式で写して使う見本
 
-余白 のデッキは、Slides の format つきのデッキで組む。スライドは `position:absolute` で置く（左 160px、上 120px の格子）。
+一言スライドのデッキは、Slides の format つきのデッキで組む。スライドは `position:absolute` で置く（左 160px、上 120px の格子）。
 
 見本の実物：[空き家は、900万戸。](../../samples/akiya/)。下の各見本の後ろに、そのデッキの何枚目かを書く。値はすべて hex を直書き（Slides の中では `var()` を使えない）。
 
