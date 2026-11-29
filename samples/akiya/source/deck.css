@@ -1,23 +1,54 @@
-/* 余白と白：白い紙に細い文字。写真を余白の中に1枚だけ置く。空き家＝線だけの四角、住宅＝淡い灰の面。最小文字24px */
+/* 一言スライド：白い紙に細い文字。1枚で1つだけ言う。空き＝線だけの四角、全体＝淡い灰の面。本文は28px以上、24pxは出典と足元だけ */
 section { background:#FAFAF8; color:#222222; font-family:'Noto Sans JP','Noto Sans CJK JP',sans-serif; font-weight:300; padding:0; position:relative; }
-section .tag { position:absolute; left:160px; top:120px; width:1300px; margin:0; font-size:24px; line-height:32px; font-weight:400; color:#62625D; letter-spacing:0.06em; }
-section .src { position:absolute; left:160px; top:936px; width:1300px; margin:0; font-size:24px; line-height:32px; font-weight:400; color:#62625D; }
-section .pg { position:absolute; left:1600px; top:936px; width:160px; margin:0; text-align:right; font-size:24px; line-height:32px; font-weight:400; color:#62625D; }
+/* 足元と小見出し */
+section .tag { position:absolute; left:160px; top:112px; width:1500px; margin:0; font-size:28px; line-height:40px; font-weight:400; color:#62625D; letter-spacing:0.06em; }
+section .src { position:absolute; left:160px; top:944px; width:1380px; margin:0; font-size:24px; line-height:32px; font-weight:400; color:#62625D; }
+section .pg { position:absolute; left:1600px; top:944px; width:160px; margin:0; text-align:right; font-size:24px; line-height:32px; font-weight:400; color:#62625D; }
+/* 文 */
 section .ttl { position:absolute; left:160px; top:560px; width:800px; margin:0; font-size:104px; line-height:132px; font-weight:300; color:#222222; letter-spacing:0.02em; }
+section .line1 { position:absolute; left:160px; width:1600px; margin:0; font-size:104px; line-height:152px; font-weight:300; color:#222222; letter-spacing:0.02em; }
+section .say { position:absolute; left:160px; width:1500px; margin:0; font-size:48px; line-height:72px; font-weight:400; color:#222222; }
+section .note { position:absolute; left:160px; width:1500px; margin:0; font-size:28px; line-height:44px; font-weight:400; color:#62625D; }
+section .lbl { position:absolute; margin:0; font-size:28px; line-height:40px; font-weight:400; color:#62625D; }
+section .lbl.k { color:#222222; }
+section .u { border-bottom:4px solid #222222; padding-bottom:2px; }
+/* 数字 */
+section .num { position:absolute; left:160px; top:250px; display:flex; flex-direction:row; align-items:flex-end; }
 section .huge { margin:0; font-size:280px; line-height:280px; font-weight:200; color:#222222; letter-spacing:-0.02em; }
+section .huge.xl { font-size:400px; line-height:400px; }
 section .unit { margin:0 0 30px 16px; font-size:64px; line-height:80px; font-weight:300; color:#222222; }
-section .num { position:absolute; left:160px; top:330px; display:flex; flex-direction:row; align-items:flex-end; }
-section .say { position:absolute; left:160px; width:1440px; margin:0; font-size:40px; line-height:64px; font-weight:300; color:#222222; }
-section .note { position:absolute; left:160px; width:1440px; margin:0; font-size:28px; line-height:48px; font-weight:400; color:#62625D; }
-section .lbl { position:absolute; margin:0; font-size:24px; line-height:32px; font-weight:400; color:#62625D; }
+section .huge.xl + .unit { margin-bottom:52px; font-size:80px; line-height:96px; }
+section .fig { margin:0; font-size:160px; line-height:160px; font-weight:200; color:#222222; letter-spacing:-0.01em; }
+section .fig.was { color:#62625D; }
+section .fig + .unit { margin:0 0 14px 12px; font-size:56px; line-height:72px; }
+section .fig.was + .unit { color:#62625D; }
 section .big2 { position:absolute; margin:0; font-size:120px; line-height:120px; font-weight:200; color:#222222; }
+section .big3 { position:absolute; margin:0; font-size:64px; line-height:72px; font-weight:300; color:#222222; }
+/* 四角と帯 */
 section .empty { position:absolute; box-sizing:border-box; border:2px solid #222222; background:#FAFAF8; }
-section .full { position:absolute; background:#E4E4DF; }
-section .photo { position:absolute; box-sizing:border-box; background:#E9E9E5; display:flex; flex-direction:column; justify-content:flex-end; padding:28px; }
-section .photo p { margin:0; font-size:24px; line-height:34px; font-weight:400; color:#62625D; }
-section .cap { position:absolute; margin:0; font-size:24px; line-height:32px; font-weight:400; color:#62625D; }
-section .trio { position:absolute; left:160px; top:300px; width:1600px; display:flex; flex-direction:row; gap:80px; }
-section .one { flex:1; border-top:2px solid #222222; padding-top:20px; }
-section .one .v { margin:0; font-size:120px; line-height:130px; font-weight:200; color:#222222; }
-section .one .k { margin:8px 0 0 0; font-size:28px; line-height:44px; font-weight:400; color:#222222; }
+section .empty.strong { border-width:4px; }
+section .empty.past { border-color:#8F8F8A; }
+section .full { position:absolute; box-sizing:border-box; background:#E4E4DF; }
+section .full.bd { border:2px solid #222222; }
+/* 問いかけの空欄 */
+section .blank { position:absolute; box-sizing:border-box; border:2px solid #222222; display:flex; align-items:center; justify-content:center; }
+section .blank p { margin:0; font-size:160px; line-height:160px; font-weight:200; color:#222222; }
+/* 持ち帰りの枠 */
+section .keep { position:absolute; left:160px; top:210px; width:1600px; height:600px; box-sizing:border-box; border:4px solid #222222; padding:0 80px; display:flex; flex-direction:column; justify-content:center; }
+section .keep p { margin:0; font-size:96px; line-height:144px; font-weight:300; color:#222222; letter-spacing:0.02em; }
+/* 写真 */
 section .pic { position:absolute; display:block; object-fit:cover; margin:0; }
+section .photo { position:absolute; box-sizing:border-box; background:#E9E9E5; display:flex; flex-direction:column; justify-content:flex-end; padding:28px; }
+section .photo p { margin:0; font-size:28px; line-height:40px; font-weight:400; color:#62625D; }
+section .cap { position:absolute; margin:0; font-size:24px; line-height:32px; font-weight:400; color:#62625D; }
+section .line2 { position:absolute; margin:0; font-size:64px; line-height:96px; font-weight:300; color:#222222; letter-spacing:0.02em; }
+/* 数字を3つ */
+section .trio { position:absolute; left:160px; top:280px; width:1600px; display:flex; flex-direction:row; gap:80px; }
+section .one { flex:1; border-top:2px solid #222222; padding-top:24px; }
+section .one.dim { border-top-color:#8F8F8A; }
+section .one .v { margin:0; font-size:136px; line-height:150px; font-weight:200; color:#222222; }
+section .one.dim .v { color:#62625D; }
+section .one .k { margin:12px 0 0 0; font-size:32px; line-height:48px; font-weight:400; color:#222222; }
+/* 締め */
+section .last { position:absolute; margin:0; font-size:60px; line-height:92px; font-weight:400; color:#222222; }
+section .thx { position:absolute; margin:0; font-size:40px; line-height:56px; font-weight:300; color:#222222; border-top:2px solid #222222; padding-top:28px; }
