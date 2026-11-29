@@ -61,4 +61,4 @@ PDF と PPTX は [Releases](https://github.com/yamamonlab/slide-design-kit/relea
 
 ## 開発者向け
 
-- `scripts/build-tokens-css.py`：`tokens.json` から `tokens.css` を作る（Python 3 の標準ライブラリだけで動く）。
+- `scripts/build-tokens-css.py`：`tokens.json` から `tokens.css` を作る（Python 3 の標準ライブラリだけで動く）。`tokens.json` を変えたら作り直し、`python3 scripts/build-tokens-css.py --check design-systems/*` で全システムの一致を確かめる。
