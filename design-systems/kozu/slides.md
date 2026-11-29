@@ -7,7 +7,7 @@
 ## 寸法
 
 - キャンバス 1920×1080、余白 左右 96px・上 64px、本文領域の幅 1728px。
-- タイトル（48px）＋リード文（32px・1行）で上から約 230px。図の領域は高さ約 750px（下 96px は足元のために空ける）。
+- タイトル（48px）＋リード文（34px・太字・1行、50字まで）で上から約 230px。図の領域は高さ約 750px（下 96px は足元のために空ける）。
 - 3パネル＋矢印2本：パネル幅 512px（512×3＋56×2＋20×4＝1728）。
 - 時間の帯：1分＝1728÷（全体の分数）px。120分なら 14.4px（15分＝216px）。
 - 文字は折り返し位置を選べない（和文は文字の途中で折れる）。行の長さは 文字数×文字サイズ が箱の内幅に収まるように書く。
@@ -17,7 +17,7 @@
 ```html
 <section id="xxx">
 <div class="hd"><div class="bar"></div><h2>論点の名詞句</h2></div>
-<p class="lead">結論を1〜2文。<span class="em">結論の語</span>だけ強調。</p>
+<p class="lead">その枚で言いたい1文。<span class="em">結論の語</span>だけ強調。</p>
 <div class="main">
   <!-- 図 -->
 </div>
@@ -42,6 +42,162 @@
 </div>
 <div class="pnl ask"><x-icon name="CheckCircle" class="ico" style="color:#A8245A;width:40px;height:40px;"></x-icon><p class="pt" style="font-weight:700;color:#1A1A1A;">お願い：…</p></div>
 ```
+
+## 提案の資料で使う形 — 見本：[備品の貸し出しを、予約表に移す](../../samples/kashidashi/)
+
+提案（決めてもらう資料）は、結論 → 今の課題 → 案の比較 → 推す案の中身 → 今とこれから → 進め方 → 費用と測る数字 → 心配な点と手当て → お願い、の順に組む。下の形を上から使う。どの枚も `<section class="lg">` にする（「大きい段」を見る）。
+
+### 大きい段（`lg`）
+
+1枚の箱（パネル・工程ボックス・行）が6つ以下なら、`<section id="…" class="lg">` にする。文字が1段大きくなる（本文 32px、補足 28px）。5〜10枚の提案や報告は、ほとんどの枚がこれに当たる。箱が7つ以上の細かい図（構成図、段の地図）だけ、`lg` を付けない。
+
+### 主役を縦の中央に（`mid`）と、絵（`pic`）
+
+パネルは 上から 札か見出し → **主役（`mid`）** → 下端の帯。主役を `<div class="mid">` で包むと、見出しと帯のあいだの高さを使い切り、中身が縦の中央に来る。パネルの中ほどが空かない。工程ボックスを幅いっぱいに積むときは `mid l`。
+
+主役には、絵（`pic`）＋見出し（`ph`）＋説明2行（`pt`）か、工程ボックスの積み重ねか、数字を置く。絵は下の11個から選び、マークアップをそのまま写す（線の太さと大きさをそろえるため、自分で描き足さない。合う絵がなければ絵なしでよい）。小さく使うときは `class="pic s"`。`x-icon` は使える名前が決まっていないので、絵はこの `pic` を使う。
+
+```html
+<!-- 人 -->
+<svg class="pic" aria-hidden="true" viewBox="0 0 64 64"><g fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="20" r="10"/><path d="M12 56 C12 42 22 36 32 36 C42 36 52 42 52 56"/></g></svg>
+<!-- 席・PC -->
+<svg class="pic" aria-hidden="true" viewBox="0 0 64 64"><g fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="12" width="36" height="24" rx="3"/><path d="M26 36 V44 M38 36 V44 M18 44 H46 M6 54 H58"/></g></svg>
+<!-- 棚・置き場 -->
+<svg class="pic" aria-hidden="true" viewBox="0 0 64 64"><g fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="8" width="44" height="48" rx="3"/><path d="M10 24 H54 M10 40 H54"/><rect x="18" y="13" width="10" height="11"/><rect x="34" y="29" width="12" height="11"/></g></svg>
+<!-- 紙の帳面・書類 -->
+<svg class="pic" aria-hidden="true" viewBox="0 0 64 64"><g fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12 H46 a6 6 0 0 1 6 6 V54 H18 a6 6 0 0 1 -6 -6 Z"/><path d="M22 24 H42 M22 34 H42 M22 44 H34"/></g></svg>
+<!-- 表・一覧 -->
+<svg class="pic" aria-hidden="true" viewBox="0 0 64 64"><g fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="12" width="48" height="40" rx="3"/><path d="M8 24 H56 M8 38 H56 M24 12 V52 M40 12 V52"/></g></svg>
+<!-- 歩く・移動 -->
+<svg class="pic" aria-hidden="true" viewBox="0 0 64 64"><g fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="34" cy="12" r="6"/><path d="M34 20 L28 36 L36 44 L34 58 M28 36 L20 56 M30 26 L20 32 M34 24 L44 32"/></g></svg>
+<!-- できない・だめ -->
+<svg class="pic" aria-hidden="true" viewBox="0 0 64 64"><g fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="22"/><path d="M22 22 L42 42 M42 22 L22 42"/></g></svg>
+<!-- できる・よい -->
+<svg class="pic" aria-hidden="true" viewBox="0 0 64 64"><g fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="22"/><path d="M21 33 L29 41 L44 24"/></g></svg>
+<!-- 知らせ -->
+<svg class="pic" aria-hidden="true" viewBox="0 0 64 64"><g fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M16 44 C20 40 20 34 20 28 a12 12 0 0 1 24 0 C44 34 44 40 48 44 Z"/><path d="M27 50 a5 5 0 0 0 10 0"/></g></svg>
+<!-- 日付・予定 -->
+<svg class="pic" aria-hidden="true" viewBox="0 0 64 64"><g fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="14" width="44" height="40" rx="3"/><path d="M10 26 H54 M22 8 V18 M42 8 V18"/></g></svg>
+<!-- 物・荷物 -->
+<svg class="pic" aria-hidden="true" viewBox="0 0 64 64"><g fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 22 L32 12 L54 22 V46 L32 56 L10 46 Z"/><path d="M10 22 L32 32 L54 22 M32 32 V56"/></g></svg>
+```
+
+### 結論（何を・どこで・いつまで＋お願い）— 2枚目・10枚目
+
+```html
+<div class="row grow">
+<div class="pnl grow"><p class="num">何を</p><div class="mid"><svg class="pic" aria-hidden="true" viewBox="0 0 64 64"><g fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="12" width="48" height="40" rx="3"/><path d="M8 24 H56 M8 38 H56 M24 12 V52 M40 12 V52"/></g></svg><p class="ph">共有の予約表</p><p class="pt">席から空きを見て、<br>その場で予約する</p></div><div class="chip"><p class="cx">紙の台帳はやめる</p></div></div>
+<div class="pnl grow"><p class="num">どこで</p><div class="mid"><svg class="pic" aria-hidden="true" viewBox="0 0 64 64"><g fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="8" width="44" height="48" rx="3"/><path d="M10 24 H54 M10 40 H54"/><rect x="18" y="13" width="10" height="11"/><rect x="34" y="29" width="12" height="11"/></g></svg><p class="ph">総務課の備品 24点</p><p class="pt">プロジェクター、<br>カメラ、台車など</p></div><div class="chip"><p class="cx">ほかの課の備品は対象外</p></div></div>
+<div class="pnl grow"><p class="num">いつまで</p><div class="mid"><svg class="pic" aria-hidden="true" viewBox="0 0 64 64"><g fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="14" width="44" height="40" rx="3"/><path d="M10 26 H54 M22 8 V18 M42 8 V18"/></g></svg><p class="ph">3か月</p><p class="pt">3か月目に、<br>続けるかを決める</p></div><div class="chip"><p class="cx">合わなければ台帳に戻す</p></div></div>
+</div>
+<div class="pnl ask"><p class="pt" style="font-weight:700;color:#1A1A1A;">お願い：来月から3か月の試行を、承認してください</p></div>
+```
+
+### 今の課題（動きの図＋数字の札）— 3枚目
+
+左に、人や物の動きを手順の行（`stp`：絵＋語）で。困っている段だけ `stp acc`。右に、その量を数字の札（`kpi`）で縦に3つ。数字は素材にあるものだけ。見込みや目標の札は `kpi dash`。
+
+```html
+<div class="row grow">
+<div class="pnl" style="flex:0 0 980px;align-items:stretch;">
+<p class="ph">借りる人の動き</p>
+<div class="mid l">
+<div class="rowc" style="gap:14px;">
+<div class="stp" style="flex:1;"><svg class="pic s" aria-hidden="true" viewBox="0 0 64 64"><g fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="12" width="36" height="24" rx="3"/><path d="M26 36 V44 M38 36 V44 M18 44 H46 M6 54 H58"/></g></svg><p class="stt">席で、使う日を決める</p></div>
+</div>
+<div class="colc" style="gap:0;"><svg aria-label="下へ" width="28" height="32" viewBox="0 0 28 32"><line x1="14" y1="2" x2="14" y2="26" stroke="#2A2A2A" stroke-width="3"/><polyline points="5,17 14,27 23,17" fill="none" stroke="#2A2A2A" stroke-width="3"/></svg></div>
+<div class="rowc" style="gap:14px;">
+<div class="stp" style="flex:1;"><svg class="pic s" aria-hidden="true" viewBox="0 0 64 64"><g fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="34" cy="12" r="6"/><path d="M34 20 L28 36 L36 44 L34 58 M28 36 L20 56 M30 26 L20 32 M34 24 L44 32"/></g></svg><p class="stt">3階の棚まで歩く</p></div>
+<div class="stp" style="flex:1;"><svg class="pic s" aria-hidden="true" viewBox="0 0 64 64"><g fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12 H46 a6 6 0 0 1 6 6 V54 H18 a6 6 0 0 1 -6 -6 Z"/><path d="M22 24 H42 M22 34 H42 M22 44 H34"/></g></svg><p class="stt">台帳を開いて見る</p></div>
+</div>
+<div class="colc" style="gap:0;"><svg aria-label="下へ" width="28" height="32" viewBox="0 0 28 32"><line x1="14" y1="2" x2="14" y2="26" stroke="#2A2A2A" stroke-width="3"/><polyline points="5,17 14,27 23,17" fill="none" stroke="#2A2A2A" stroke-width="3"/></svg></div>
+<div class="rowc" style="gap:14px;">
+<div class="stp" style="flex:1;"><svg class="pic s" aria-hidden="true" viewBox="0 0 64 64"><g fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="22"/><path d="M21 33 L29 41 L44 24"/></g></svg><p class="stt">空きなら、書いて借りる</p></div>
+<div class="stp acc" style="flex:1;"><svg class="pic s" aria-hidden="true" viewBox="0 0 64 64"><g fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="22"/><path d="M22 22 L42 42 M42 22 L22 42"/></g></svg><p class="stt">埋まっていたら、出直す</p></div>
+</div>
+</div>
+<div class="chip"><p class="cx">台帳は棚の横に1冊だけ。席からは見えない</p></div>
+</div>
+<div class="grow" style="display:flex;flex-direction:column;gap:20px;">
+<div class="kpi"><p class="kpk">貸し出し（1か月）</p><p class="kpv">120<span class="u">件</span></p></div>
+<div class="kpi"><p class="kpk">そのうち、出直した回数</p><p class="kpv">30<span class="u">件</span></p><p class="kpn">4件に1件は、行っても借りられなかった</p></div>
+<div class="kpi"><p class="kpk">返し忘れ（1か月）</p><p class="kpv">8<span class="u">件</span></p></div>
+</div>
+</div>
+```
+
+### 案の比較（比較表）— 4枚目
+
+案を行に、見る点を列に（列は4つまで）。推す案の行は `cmr pick`、選ばない今のやり方は `cmr off`。マスは ○・△・× と短い語（6字まで）。表の下に記号の意味を1行。
+
+```html
+<div class="cmp"><div class="cmh"><p>案</p><p>席から空きが分かる</p><p>追加の費用</p><p>始めるまで</p><p>返す日の知らせ</p></div><div class="cmr off"><div><p class="cmn">紙の台帳のまま</p><p class="cms">今のやり方</p></div><p class="cmc"><b>×</b>分からない</p><p class="cmc"><b>○</b>かからない</p><p class="cmc"><b>○</b>すぐ</p><p class="cmc"><b>×</b>ない</p></div><div class="cmr pick"><div><p class="cmn">共有の予約表</p><p class="cms">社内で使っている表計算</p></div><p class="cmc"><b>○</b>分かる</p><p class="cmc"><b>○</b>かからない</p><p class="cmc"><b>○</b>1か月</p><p class="cmc"><b>△</b>手で送る</p></div><div class="cmr "><div><p class="cmn">専用の予約システム</p><p class="cms">新しく契約する</p></div><p class="cmc"><b>○</b>分かる</p><p class="cmc"><b>×</b>かかる（未見積）</p><p class="cmc"><b>×</b>半年ほど</p><p class="cmc"><b>○</b>自動で届く</p></div></div><p class="cap" style="text-align:left;">○＝良い　△＝一部できる　×＝できない・時間や費用がかかる</p>
+```
+
+### 画面のイメージ — 5枚目
+
+表計算やアプリの画面を、枠（`scr`）と格子（`grd`、マスは `gc`）で描く。見出しのマスは `gc h`、行の名前は `gc k`、埋まったマスは `gc on`、注目させる1〜2マスだけ `gc me`（マゼンタ）。右に、番号つきの注記（`call`）を3つまで。下に必ず「画面はイメージ」と書く。格子の列と行は `style` の `grid-template-columns`・`grid-template-rows` で決める。
+
+```html
+<div class="row grow">
+<div class="scr" style="flex:0 0 1080px;">
+<div class="scb"><div class="scd"></div><div class="scd"></div><div class="scd"></div><p class="sct">備品の予約表（総務課）　12月 第2週</p></div>
+<div class="grd" style="grid-template-columns:300px repeat(5,1fr);grid-template-rows:64px repeat(5,1fr);"><div class="gc h">備品</div><div class="gc h">月</div><div class="gc h">火</div><div class="gc h">水</div><div class="gc h">木</div><div class="gc h">金</div><div class="gc k">プロジェクター A</div><div class="gc on">予約あり</div><div class="gc"></div><div class="gc on">予約あり</div><div class="gc"></div><div class="gc"></div><div class="gc k">プロジェクター B</div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc on">予約あり</div><div class="gc on">予約あり</div><div class="gc k">一眼カメラ</div><div class="gc"></div><div class="gc me">浜田</div><div class="gc me">浜田</div><div class="gc"></div><div class="gc"></div><div class="gc k">台車</div><div class="gc on">予約あり</div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc k">延長コード 10m</div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc on">予約あり</div></div>
+</div>
+<div class="grow" style="display:flex;flex-direction:column;justify-content:center;gap:36px;">
+<div class="call"><p class="cno">1</p><p class="ctx"><b>灰色のマス</b>は予約あり。<br>白いマスは空いている</p></div>
+<div class="call"><p class="cno">2</p><p class="ctx">空いたマスに、<br><b>名前</b>を入れると予約になる</p></div>
+<div class="call"><p class="cno">3</p><p class="ctx">返す日の朝に、総務課が<br><b>チャットで知らせる</b></p></div>
+</div>
+</div>
+<p class="cap" style="text-align:left;">画面はイメージ。名前は架空</p>
+```
+
+### 今 » これから（手順の対比）— 6枚目
+
+左は今（`pnl dash`、手順は `stp gray`、矢印は灰）、右はこれから（実線、要の手順だけ `stp acc`）。間に `<p class="chev">»</p>`。手順の数が減ること自体が主張になる。
+
+### 進め方（時期の帯＋その月にすること）— 7枚目
+
+上に時期の帯（`tlbar`、区間は同じ幅なら `grow`）、下に区間ごとのパネル。パネルの帯に「その時期に残るもの」。決める時期の工程ボックスを `nd acc`。
+
+```html
+<div class="tlbar" style="height:88px;">
+<div class="tb w first grow"><p class="tbt">1か月目</p></div>
+<div class="tb l grow"><p class="tbt">2か月目</p></div>
+<div class="tb d grow"><p class="tbt inv">3か月目</p></div>
+</div>
+<div class="row grow">
+<div class="pnl grow"><p class="ph">移す</p><div class="mid l"><div class="nd"><p class="nt">24点を予約表に書き写す</p></div><div class="nd"><p class="nt">使い方を全社に知らせる</p></div></div><div class="chip"><p class="cx">残るもの：予約表</p></div></div>
+<div class="pnl grow"><p class="ph">使う</p><div class="mid l"><div class="nd lil"><p class="nt">予約表だけで貸し出す</p></div><div class="nd"><p class="nt">出直しと返し忘れを数える</p></div></div><div class="chip"><p class="cx">残るもの：2か月分の件数</p></div></div>
+<div class="pnl grow"><p class="ph">決める</p><div class="mid l"><div class="nd"><p class="nt">件数を、今と比べる</p></div><div class="nd acc"><p class="nt">続けるか、戻すかを決める</p></div></div><div class="chip"><p class="cx">残るもの：部長会への報告</p></div></div>
+</div>
+```
+
+### 費用と測る数字（数字の札＋比べる棒）— 8枚目
+
+左に費用と手間の札、右に「何の数字で成否を見るか」を、今と目標の棒（`cb`）で。目標の棒は `cbf goal`。目標・見込みには、帯で「目標。まだ結果ではない」と書く。
+
+```html
+<div class="row grow">
+<div class="grow" style="display:flex;flex-direction:column;gap:20px;flex:0 0 620px;">
+<div class="kpi"><p class="kpk">追加の費用</p><p class="kpv">0<span class="u">円</span></p><p class="kpn">社内で使っている表計算を使う</p></div>
+<div class="kpi dash"><p class="kpk">はじめの手間（見込み）</p><p class="kpv">2<span class="u">時間</span></p><p class="kpn">24点を書き写す。総務課の1名で</p></div>
+</div>
+<div class="pnl grow" style="align-items:stretch;">
+<p class="ph">出直しの件数（1か月）</p>
+<div class="mid l" style="gap:36px;">
+<div class="cb"><div class="cbl"><p class="cbk">今（紙の台帳）</p><p class="cbv">30件</p></div><div class="cbt"><div class="cbf" style="width:100%;"></div></div></div>
+<div class="cb"><div class="cbl"><p class="cbk">3か月目の目標</p><p class="cbv">10件以下</p></div><div class="cbt"><div class="cbf goal" style="width:33.3%;"></div></div></div>
+</div>
+<div class="chip"><p class="cx">10件以下は目標。まだ結果ではない</p></div>
+</div>
+</div>
+```
+
+### 心配な点と手当て — 9枚目
+
+「論点の行」（`rhd`＋`rw`）を使い、列の見出しを「心配な点｜起きること｜手当て」にする。3行まで。
 
 ## 対比（選ばない案 » 推す案、縦の工程）— 見本デッキになし（「»」は対比だけに使う。順番には矢印。並べて見せる2つの仕組みは7枚目）
 
@@ -170,8 +326,18 @@
 
 ## 表紙 — 1枚目
 
+下をそのまま写し、文字だけ入れ替える。タイルの飾り（`svg`）は1文字も変えない（どのデッキでも同じ並び。章扉では同じ並びを 700×700・`left:1092px;top:190px` に広げる）。題（`ct`）は2行、1行11字まで、1語だけ `em`。
 
-地は `surface`。右上にタイルの飾り（SVG、520×520、left:1304px top:96px。章扉と同じ並び）、左上に資料の種類の小見出し、`ct`（96px・900）2行のうち1語だけ `em`、`csub`（40px・700）、日付と出典・作成者などを `cmeta` 2行。
+```html
+<section id="cover" class="cover">
+<svg aria-label="タイルの飾り" style="position:absolute;left:1304px;top:96px;" width="520" height="520" viewBox="0 0 520 520"><g fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3"><rect x="30" y="30" width="104" height="104" rx="15"/><rect x="156" y="30" width="104" height="104" rx="15"/><rect x="408" y="30" width="104" height="104" rx="15"/><rect x="30" y="156" width="104" height="104" rx="15"/><rect x="282" y="156" width="104" height="104" rx="15"/><rect x="156" y="282" width="104" height="104" rx="15"/><rect x="408" y="282" width="104" height="104" rx="15"/><rect x="30" y="408" width="104" height="104" rx="15"/><rect x="282" y="408" width="104" height="104" rx="15"/><rect x="408" y="408" width="104" height="104" rx="15"/></g><rect x="156" y="156" width="104" height="104" rx="15" fill="#A8245A"/><rect x="282" y="282" width="104" height="104" rx="15" fill="#1A1A1A"/></svg>
+<p class="evt">資料の種類｜場面</p>
+<h1 class="ct">題の1行目<br>題の<span class="em">2行目</span></h1>
+<p class="csub">何の資料かを1行で</p>
+<p class="cmeta" style="margin-top:36px;">だれから、だれへ</p>
+<p class="cmeta">断り（練習用・架空など）。日付は、素材にあるときだけ書く</p>
+</section>
+```
 
 ## deck.css
 
@@ -185,7 +351,7 @@ section {
 section .hd { display:flex; flex-direction:row; align-items:center; gap:20px; }
 section .bar { width:12px; height:56px; background:#1A1A1A; }
 section h2 { margin:0; font-size:48px; line-height:60px; font-weight:700; color:#1A1A1A; }
-section .lead { margin:16px 0 0 0; font-size:32px; line-height:48px; color:#2B2B2B; }
+section .lead { margin:14px 0 0 0; font-size:34px; line-height:50px; font-weight:700; color:#1A1A1A; }
 section .em { color:#A8245A; font-weight:700; }
 section .main { margin-top:36px; flex:1; display:flex; flex-direction:column; gap:24px; padding-bottom:112px; }
 section .row { display:flex; flex-direction:row; gap:20px; align-items:stretch; }
@@ -339,4 +505,78 @@ section .kv { align-self:stretch; flex:1; display:flex; flex-direction:row; alig
 section .kv:first-of-type { border-top:none; }
 section .kvk { margin:0; flex:0 0 120px; font-size:24px; line-height:34px; font-weight:700; color:#555552; }
 section .kvv { margin:0; flex:1; font-size:28px; line-height:42px; color:#1A1A1A; }
+
+/* ── 大きい段（lg）：箱が6つ以下の枚に付ける。文字を1段上げる ── */
+section.lg .ph { font-size:40px; line-height:54px; }
+section.lg .pt { font-size:32px; line-height:48px; }
+section.lg .ps, section.lg .psc, section.lg .dcc, section.lg .cap { font-size:28px; line-height:40px; }
+section.lg .num { font-size:28px; line-height:40px; padding:2px 24px; }
+section.lg .nd { padding:16px 22px; }
+section.lg .nt { font-size:32px; line-height:46px; }
+section.lg .nd .ndc { font-size:28px; line-height:38px; }
+section.lg .chip { padding:14px 22px; }
+section.lg .chip .cx { font-size:30px; line-height:42px; }
+section.lg .rhd p { font-size:28px; line-height:38px; }
+section.lg .rwt { font-size:36px; line-height:50px; }
+section.lg .rwx, section.lg .rwc p { font-size:32px; line-height:46px; }
+section.lg .kvk { font-size:28px; line-height:40px; flex-basis:220px; }
+section.lg .kvv { font-size:34px; line-height:48px; }
+section.lg .tln { font-size:30px; line-height:40px; }
+section.lg .tlt, section.lg .tbt { font-size:28px; line-height:36px; }
+section.lg .brl { font-size:30px; line-height:40px; }
+/* 主役を縦の中央に：パネルの中で、見出しと下端の帯のあいだを使い切る */
+section .mid { flex:1; align-self:stretch; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; }
+section .mid.l { align-items:stretch; }
+/* 絵（線の小さな絵。箱やパネルの中で、語と組で使う） */
+section .pic { width:128px; height:128px; flex:none; }
+section .pic.s { width:56px; height:56px; }
+/* 数字の札（計画・見込み・結果の数字を1つずつ） */
+section .kpi { flex:1; background:#FFFFFF; border:3px solid #2A2A2A; border-radius:20px; padding:22px 28px; display:flex; flex-direction:column; gap:4px; }
+section .kpi.dash { border-style:dashed; border-color:#8A8985; background:#FBFAF8; }
+section .kpk { margin:0; font-size:28px; line-height:40px; font-weight:700; color:#555552; }
+section .kpv { margin:0; font-size:96px; line-height:108px; font-weight:900; color:#1A1A1A; font-variant-numeric:tabular-nums; }
+section .kpv .u { font-size:44px; }
+section .kpn { margin:0; font-size:28px; line-height:40px; color:#2B2B2B; }
+/* 比較表（選択肢を行に、見る点を列に） */
+section .cmp { flex:1; display:flex; flex-direction:column; gap:14px; }
+section .cmh, section .cmr { display:grid; grid-template-columns:420px 1fr 1fr 1fr 1fr; column-gap:16px; align-items:center; }
+section .cmh { padding:0 31px; }
+section .cmh p { margin:0; font-size:28px; line-height:38px; font-weight:700; color:#555552; }
+section .cmr { flex:1; background:#FFFFFF; border:3px solid #2A2A2A; border-radius:20px; padding:12px 28px; }
+section .cmr.pick { border-color:#A8245A; }
+section .cmr.off { background:#FBFAF8; border-style:dashed; border-color:#8A8985; }
+section .cmn { margin:0; font-size:34px; line-height:46px; font-weight:700; color:#1A1A1A; }
+section .cms { margin:0; font-size:28px; line-height:38px; color:#555552; }
+section .cmc { margin:0; font-size:30px; line-height:42px; color:#1A1A1A; }
+section .cmc b { font-weight:900; font-size:38px; margin-right:12px; }
+/* 画面のイメージ（表計算やアプリの画面を、枠と格子で描く） */
+section .scr { background:#FFFFFF; border:3px solid #2A2A2A; border-radius:20px; overflow:hidden; display:flex; flex-direction:column; }
+section .scb { display:flex; flex-direction:row; align-items:center; gap:10px; padding:14px 22px; background:#EDECE8; border-bottom:3px solid #2A2A2A; }
+section .scd { width:16px; height:16px; border-radius:8px; border:3px solid #2A2A2A; }
+section .sct { margin:0 0 0 12px; font-size:28px; line-height:36px; font-weight:700; color:#1A1A1A; }
+section .grd { flex:1; display:grid; }
+section .gc { border-right:2px solid #C9C8C3; border-bottom:2px solid #C9C8C3; display:flex; align-items:center; padding:0 18px; font-size:28px; line-height:36px; color:#1A1A1A; }
+section .gc.h { background:#F7F6F2; font-weight:700; color:#555552; justify-content:center; }
+section .gc.k { font-weight:700; }
+section .gc.on { background:#EDECE8; justify-content:center; }
+section .gc.me { background:#A8245A; color:#FFFFFF; font-weight:700; justify-content:center; }
+/* 図の横に置く注記（番号つき） */
+section .call { display:flex; flex-direction:row; align-items:flex-start; gap:16px; }
+section .cno { margin:0; flex:none; width:48px; height:48px; border-radius:24px; background:#1A1A1A; color:#FFFFFF; font-size:28px; line-height:48px; font-weight:700; text-align:center; }
+section .ctx { margin:0; font-size:30px; line-height:44px; color:#1A1A1A; }
+section .ctx b { font-weight:700; }
+/* 手順の行（パネルの中に、番号・絵・語を横に） */
+section .stp { align-self:stretch; display:flex; flex-direction:row; align-items:center; gap:18px; background:#FFFFFF; border:3px solid #2A2A2A; border-radius:14px; padding:12px 20px; }
+section .stp.gray { background:#EDECE8; border-color:#8A8985; }
+section .stp.acc { border-color:#A8245A; }
+section .stt { margin:0; flex:1; font-size:32px; line-height:44px; font-weight:700; color:#1A1A1A; }
+section .stp.gray .stt { color:#555552; font-weight:400; }
+/* 比べる棒（今と目標を、同じ尺で） */
+section .cb { align-self:stretch; display:flex; flex-direction:column; gap:8px; }
+section .cbl { display:flex; flex-direction:row; justify-content:space-between; align-items:baseline; }
+section .cbk { margin:0; font-size:28px; line-height:40px; color:#2B2B2B; }
+section .cbv { margin:0; font-size:44px; line-height:52px; font-weight:900; color:#1A1A1A; font-variant-numeric:tabular-nums; }
+section .cbt { height:36px; background:#EDECE8; border-radius:10px; overflow:hidden; }
+section .cbf { height:36px; background:#1A1A1A; border-radius:10px; }
+section .cbf.goal { background:#A8245A; }
 ```
