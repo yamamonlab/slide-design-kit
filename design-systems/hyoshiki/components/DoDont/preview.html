@@ -1,0 +1,85 @@
+<!-- @dsCard group="形" height=233 -->
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>DoDont</title><style>
+html,body{margin:0;overflow:hidden;background:var(--ground, #F7F7F4);}
+.z{width:1920px;transform:scale(0.45);transform-origin:0 0;}
+/* ピクトグラムスライド：太いゴシック、赤は行動の手がかりだけ、幾何学の記号で伝える。最小文字24px */
+.s { background:#F7F7F4; color:#1C1C1C; font-family:'Noto Sans JP','Noto Sans CJK JP',sans-serif; font-weight:400; padding:0; position:relative; overflow:hidden; }
+.s p { margin:0; }
+/* 見出し：場面（k）→ 行動の言い切り（h2）→ 言いたい1文（ld） */
+.s .k { position:absolute; left:120px; top:84px; width:1680px; font-size:28px; line-height:36px; font-weight:700; color:#5C5C59; letter-spacing:0.08em; }
+.s h2 { position:absolute; left:120px; top:124px; width:1700px; margin:0; font-size:64px; line-height:84px; font-weight:900; color:#1C1C1C; }
+.s .ld { position:absolute; left:120px; top:216px; width:1680px; font-size:36px; line-height:52px; font-weight:700; color:#1C1C1C; }
+.s .src { position:absolute; left:120px; top:1000px; width:1480px; font-size:24px; line-height:32px; color:#5C5C59; }
+.s .pg { position:absolute; left:1640px; top:1000px; width:160px; text-align:right; font-size:24px; line-height:32px; color:#5C5C59; }
+/* 共通の部品：記号・行動名・説明・番号 */
+.s .pic { flex:none; display:block; }
+.s .lbl { font-size:46px; line-height:60px; font-weight:900; color:#1C1C1C; }
+.s .dsc { margin-top:6px; font-size:30px; line-height:44px; color:#1C1C1C; }
+.s .no { font-size:64px; line-height:68px; font-weight:900; color:#1C1C1C; }
+.s .tx { flex:1; }
+/* 3列の行動 */
+.s .cols { position:absolute; left:120px; top:316px; width:1680px; display:flex; flex-direction:row; gap:60px; }
+.s .col { flex:1; display:flex; flex-direction:column; border-top:8px solid #1C1C1C; padding-top:16px; }
+.s .col .pic { align-self:center; margin:8px 0; }
+/* 行のリスト */
+.s .rows { position:absolute; left:120px; top:316px; width:1680px; display:flex; flex-direction:column; }
+.s .rw { display:flex; flex-direction:row; align-items:center; gap:40px; border-top:6px solid #1C1C1C; padding:14px 0; }
+.s .rw .no { flex:0 0 60px; }
+.s .rw .lbl { font-size:44px; line-height:58px; }
+/* 手順の流れ（4〜6） */
+.s .flow { position:absolute; left:120px; top:332px; width:1680px; display:flex; flex-direction:row; }
+.s .fl { position:absolute; left:0; top:32px; width:1680px; height:8px; background:#1C1C1C; }
+.s .fe { position:absolute; left:1676px; top:10px; }
+.s .st { flex:1; display:flex; flex-direction:column; padding-right:28px; }
+.s .sn { position:relative; width:72px; height:72px; border-radius:36px; background:#1C1C1C; color:#F7F7F4; font-size:40px; line-height:72px; font-weight:900; text-align:center; }
+.s .st .pic { margin:24px 0 12px 0; }
+.s .st .lbl { font-size:42px; line-height:56px; }
+.s .st .dsc { font-size:30px; line-height:44px; }
+/* やる／やらない（○と×の対） */
+.s .pair { position:absolute; left:120px; top:316px; width:1680px; display:flex; flex-direction:row; gap:60px; }
+.s .side { flex:1; display:flex; flex-direction:column; border-top:8px solid #1C1C1C; }
+.s .sh { display:flex; flex-direction:row; align-items:center; gap:20px; padding:14px 0; }
+.s .sh p { font-size:44px; line-height:60px; font-weight:900; }
+.s .it { display:flex; flex-direction:row; align-items:center; gap:28px; border-top:3px solid #1C1C1C; padding:10px 0; }
+.s .it .lbl { font-size:38px; line-height:50px; }
+.s .it .dsc { margin-top:2px; font-size:28px; line-height:40px; }
+/* もし〜なら（分岐） */
+.s .br { position:absolute; left:120px; top:316px; width:1680px; display:flex; flex-direction:column; gap:24px; border-left:8px solid #1C1C1C; padding:8px 0; }
+.s .bi { display:flex; flex-direction:row; align-items:center; gap:28px; }
+.s .stub { flex:0 0 40px; height:8px; background:#1C1C1C; }
+.s .if { flex:0 0 440px; box-sizing:border-box; min-height:172px; display:flex; align-items:center; background:#1C1C1C; padding:20px 32px; }
+.s .if p { font-size:38px; line-height:52px; font-weight:900; color:#F7F7F4; }
+.s .bi .lbl { font-size:42px; line-height:56px; }
+.s .bi .dsc { font-size:28px; line-height:40px; }
+/* 確認の一覧（持ち物・確認事項） */
+.s .chk { position:absolute; left:120px; top:316px; width:1680px; display:grid; grid-template-columns:1fr 1fr 1fr; column-gap:60px; row-gap:28px; }
+.s .ck { border-top:6px solid #1C1C1C; padding-top:14px; display:flex; flex-direction:column; gap:8px; }
+.s .ckh { display:flex; flex-direction:row; align-items:center; gap:18px; }
+.s .ckh .lbl { font-size:38px; line-height:50px; }
+.s .ckb { display:flex; flex-direction:row; align-items:center; gap:24px; }
+.s .ckb .dsc { flex:1; margin-top:0; font-size:28px; line-height:40px; }
+/* 大きな数字 */
+.s .bigrow { position:absolute; left:120px; top:300px; display:flex; flex-direction:row; align-items:flex-end; }
+.s .mega { font-size:260px; line-height:250px; font-weight:900; color:#D7261E; letter-spacing:-0.02em; }
+.s .megau { margin:0 0 20px 12px; font-size:80px; line-height:90px; font-weight:900; color:#D7261E; }
+.s .bigs { position:absolute; left:120px; top:580px; width:860px; font-size:46px; line-height:64px; font-weight:900; color:#1C1C1C; }
+.s .bign { position:absolute; left:120px; top:790px; width:860px; font-size:30px; line-height:46px; color:#1C1C1C; }
+.s .aside { position:absolute; left:1060px; top:316px; width:740px; display:flex; flex-direction:column; }
+/* 表紙と締め */
+.s .ct { position:absolute; left:120px; top:330px; width:1100px; margin:0; font-size:150px; line-height:176px; font-weight:900; color:#1C1C1C; }
+.s .cs { position:absolute; left:120px; top:720px; width:1000px; font-size:36px; line-height:54px; font-weight:700; color:#1C1C1C; }
+.s .strip { position:absolute; left:120px; top:800px; width:1680px; display:flex; flex-direction:row; gap:60px; }
+.s .strip p { flex:1; border-top:8px solid #1C1C1C; padding-top:16px; font-size:36px; line-height:50px; font-weight:900; }
+
+.s{width:1920px;height:500px;}
+.s .flow,.s .pair,.s .br,.s .chk{top:40px;}
+</style></head><body><div class="z"><div class="s"><div class="pair">
+<div class="side"><div class="sh"><svg aria-label="まる" class="pic" width="64" height="64" viewBox="0 0 320 320"><circle cx="160" cy="160" r="106" fill="none" stroke="#1C1C1C" stroke-width="34"/></svg><p>やる</p></div>
+<div class="it"><svg aria-label="スマートフォンの回線でパソコンをつなぐ" class="pic" width="150" height="150" viewBox="0 0 320 320"><g transform="translate(-30 70) scale(0.62)"><rect x="100" y="40" width="120" height="240" rx="18" fill="#1C1C1C"/><rect x="114" y="70" width="92" height="170" fill="#F7F7F4"/></g><g transform="translate(110 96) scale(0.62)"><rect x="60" y="70" width="200" height="144" rx="10" fill="#1C1C1C"/><rect x="76" y="86" width="168" height="112" fill="#F7F7F4"/><rect x="30" y="226" width="260" height="24" rx="8" fill="#1C1C1C"/></g><path d="M108 77 A 44 44 0 0 1 143 112" fill="none" stroke="#D7261E" stroke-width="12"/><path d="M114 43 A 78 78 0 0 1 177 106" fill="none" stroke="#D7261E" stroke-width="12"/></svg><div class="tx"><p class="lbl">会社のスマホでつなぐ</p><p class="dsc">回線は、会社が用意したものだけ</p></div></div>
+<div class="it"><svg aria-label="かばんを持って歩く人" class="pic" width="150" height="150" viewBox="0 0 320 320"><g fill="#1C1C1C"><circle cx="130" cy="90" r="28"/><rect x="100" y="126" width="60" height="100" rx="24"/><rect x="102" y="210" width="22" height="100" rx="10"/><rect x="136" y="210" width="22" height="100" rx="10"/></g><rect x="170" y="204" width="84" height="64" rx="8" fill="#1C1C1C"/><path d="M190 206 v-14 a8 8 0 0 1 8 -8 h28 a8 8 0 0 1 8 8 v14" fill="none" stroke="#1C1C1C" stroke-width="10"/><line x1="156" y1="150" x2="212" y2="186" stroke="#1C1C1C" stroke-width="16" stroke-linecap="round"/></svg><div class="tx"><p class="lbl">離れるときは持って行く</p><p class="dsc">手洗いでも、注文でも</p></div></div>
+</div>
+<div class="side"><div class="sh"><svg aria-label="ばつ" class="pic" width="64" height="64" viewBox="0 0 320 320"><line x1="66" y1="66" x2="254" y2="254" stroke="#D7261E" stroke-width="38"/><line x1="254" y1="66" x2="66" y2="254" stroke="#D7261E" stroke-width="38"/></svg><p>やらない</p></div>
+<div class="it"><svg aria-label="無料の無線につながない" class="pic" width="150" height="150" viewBox="0 0 320 320"><circle cx="160" cy="246" r="18" fill="#1C1C1C"/><path d="M116 202 A 62 62 0 0 1 204 202" fill="none" stroke="#1C1C1C" stroke-width="22"/><path d="M81 167 A 112 112 0 0 1 239 167" fill="none" stroke="#1C1C1C" stroke-width="22"/><path d="M45 131 A 162 162 0 0 1 275 131" fill="none" stroke="#1C1C1C" stroke-width="22"/><circle cx="160" cy="160" r="122" fill="none" stroke="#D7261E" stroke-width="16"/><line x1="74" y1="74" x2="246" y2="246" stroke="#D7261E" stroke-width="16"/></svg><div class="tx"><p class="lbl">店の無料Wi-Fiにつなぐ</p><p class="dsc">誰でも入れる回線は使わない</p></div></div>
+<div class="it"><svg aria-label="パソコンを置いたまま離れない" class="pic" width="150" height="150" viewBox="0 0 320 320"><g transform="translate(34 120) scale(0.5)"><rect x="60" y="70" width="200" height="144" rx="10" fill="#1C1C1C"/><rect x="76" y="86" width="168" height="112" fill="#F7F7F4"/><rect x="30" y="226" width="260" height="24" rx="8" fill="#1C1C1C"/></g><rect x="40" y="250" width="170" height="12" fill="#1C1C1C"/><g transform="translate(150 82) scale(0.56)"><g fill="#1C1C1C"><circle cx="160" cy="90" r="28"/><rect x="130" y="126" width="60" height="100" rx="24"/><rect x="132" y="210" width="22" height="100" rx="10"/><rect x="166" y="210" width="22" height="100" rx="10"/></g></g><circle cx="160" cy="160" r="122" fill="none" stroke="#D7261E" stroke-width="16"/><line x1="74" y1="74" x2="246" y2="246" stroke="#D7261E" stroke-width="16"/></svg><div class="tx"><p class="lbl">席に置いたまま離れる</p><p class="dsc">閉じていても、置いていかない</p></div></div>
+</div>
+</div></div></div></body></html>
