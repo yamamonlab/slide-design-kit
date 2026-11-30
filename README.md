@@ -1,6 +1,6 @@
 # slide-design-kit
 
-スライドのデザインシステム6つと、それぞれを使って作った見本のスライド5本です。AI（Claude）にスライドを作ってもらうときの「見た目の決まり」として使えます。AI を使わない人も、PowerPoint や Googleスライドで色と組み方を真似できます。
+スライドのデザインシステム6つと、それぞれを使って作った見本のスライド8本です。AI（Claude）にスライドを作ってもらうときの「見た目の決まり」として使えます。AI を使わない人も、PowerPoint や Googleスライドで色と組み方を真似できます。
 
 Biz-Terrace.ai の勉強会で配るために公開しています。
 
@@ -12,11 +12,14 @@ Biz-Terrace.ai の勉強会で配るために公開しています。
 
 | 見本 | デザインシステム | 向いている資料 |
 |---|---|---|
+| [備品の貸し出しを、予約表に移す](samples/kashidashi/)<br>![](samples/kashidashi/preview.jpg) | [構成図スライド](design-systems/kozu/) | 今の流れとこれからの流れを構成図で見比べる提案（架空の会社の例） |
 | [おすすめ欄は、どう決まるか](samples/osusume/)<br>![](samples/osusume/preview.jpg) | [構成図スライド](design-systems/kozu/) | 構成図・流れ・画面や会話のイメージが主役の解説 |
-| [空き家は、900万戸。](samples/akiya/)<br>![](samples/akiya/preview.jpg) | [一言スライド](design-systems/yohaku/) | 大きな1文・1つの数字・写真で見せる短い発表 |
+| [空き家は、900万戸。](samples/akiya/)<br>![](samples/akiya/preview.jpg) | [一言スライド](design-systems/yohaku/) | 大きな1文・1つの数字・写真で見せる短い発表（登壇LT） |
 | [電気は、何でつくられているか](samples/denki/)<br>![](samples/denki/preview.jpg) | [データ図解スライド](design-systems/mitsuzu/) | たくさんの数字の関係を1枚で見せる分析・報告 |
 | [地震だ、と思ったら](samples/jishin/)<br>![](samples/jishin/preview.jpg) | [ピクトグラムスライド](design-systems/hyoshiki/) | 行動・手順・注意を記号で伝える資料 |
-| [冬の二十四節気](samples/sekki/)<br>![](samples/sekki/preview.jpg) | [和の伝統色スライド](design-systems/washoku/) | 暦・季節・和の題材 |
+| [パソコンを持ち出すとき](samples/mochidashi/)<br>![](samples/mochidashi/preview.jpg) | [ピクトグラムスライド](design-systems/hyoshiki/) | 社内の手順（架空の会社の例） |
+| [冬の二十四節気](samples/sekki/)<br>![](samples/sekki/preview.jpg) | [和の伝統色スライド](design-systems/washoku/) | 暦・季節の解説 |
+| [冬のうつわ市](samples/utsuwa/)<br>![](samples/utsuwa/preview.jpg) | [和の伝統色スライド](design-systems/washoku/) | 催しの案内・品書き（架空の窯の例） |
 
 ### デザインシステム
 

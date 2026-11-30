@@ -9,10 +9,10 @@
 | 使う場所 | ファイル | 作者 | ライセンス | 元ページ |
 |---|---|---|---|---|
 | 表紙（`kamakura-house.jpg`） | Abandoned house in Kamakura.jpg（2024-11-24 撮影） | Syced | CC0 1.0 | https://commons.wikimedia.org/wiki/File:Abandoned_house_in_Kamakura.jpg |
-| 5枚目（`tabuse.jpg`） | Akiya in Tabuse 2026.jpg（2026-02-13 撮影、山口県田布施町） | Kuroshio no Neko | CC BY 4.0（https://creativecommons.org/licenses/by/4.0/） | https://commons.wikimedia.org/wiki/File:Akiya_in_Tabuse_2026.jpg |
-| 10枚目（`kamakura-stairs.jpg`） | Stairs to abandoned house in Kamakura.jpg（2024-11-24 撮影） | Syced | CC0 1.0 | https://commons.wikimedia.org/wiki/File:Stairs_to_abandoned_house_in_Kamakura.jpg |
+| 6枚目（`tabuse.jpg`） | Akiya in Tabuse 2026.jpg（2026-02-13 撮影、山口県田布施町） | Kuroshio no Neko | CC BY 4.0（https://creativecommons.org/licenses/by/4.0/） | https://commons.wikimedia.org/wiki/File:Akiya_in_Tabuse_2026.jpg |
+| 12枚目（`kamakura-stairs.jpg`） | Stairs to abandoned house in Kamakura.jpg（2024-11-24 撮影） | Syced | CC0 1.0 | https://commons.wikimedia.org/wiki/File:Stairs_to_abandoned_house_in_Kamakura.jpg |
 
-- `tabuse.jpg` は CC BY 4.0 です。MIT ではありません。使うときは作者・題名・ライセンス・変更したこと（切り抜き・縮小）を表示してください。スライド5枚目のキャプションに書いてあります。
+- `tabuse.jpg` は CC BY 4.0 です。MIT ではありません。使うときは作者・題名・ライセンス・変更したこと（切り抜き・縮小）を表示してください。スライド6枚目のキャプションに書いてあります。
 
 ## 統計・公的資料
 
