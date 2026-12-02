@@ -63,3 +63,7 @@ Biz-Terrace.ai の勉強会で配るために公開しています。
 ## 開発者向け
 
 - `scripts/build-tokens-css.py`：`tokens.json` から `tokens.css` を作る（Python 3 の標準ライブラリだけで動く）。`tokens.json` を変えたら作り直し、`python3 scripts/build-tokens-css.py --check design-systems/*` で全システムの一致を確かめる。
+
+## 変更の提案と確認
+
+目的と確認内容を記した小さな Pull Request で変更を提案してください。GitHubの公式記録で、課金・利用上限のため全ステップが未実行と確認できた検査だけ、信頼済みのDocker環境で代替できます。実行済みの失敗は修正し、待機中や原因不明なら判断を保留します。PRには検証した先端・比較先、実施項目、残項目を記録し、公開はこのリポジトリの担当者が判断します。
