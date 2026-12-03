@@ -63,6 +63,7 @@ Biz-Terrace.ai の勉強会で配るために公開しています。
 ## 開発者向け
 
 - `scripts/build-tokens-css.py`：`tokens.json` から `tokens.css` を作る（Python 3 の標準ライブラリだけで動く）。`tokens.json` を変えたら作り直し、`python3 scripts/build-tokens-css.py --check design-systems/*` で全システムの一致を確かめる。
+- `scripts/build-readme-base.py`：スライド共通の土台（`kiban`）の決まりを、5つの見た目の README に写す。「目的ごとの構成の型」は `kiban/types.md` と `scripts/readme-base.json` から作る。「どの見た目でも守る決まり」は見た目ごとに手で読み替えた節で、どの版の土台から書いたかを記録している。`kiban` を直したら `python3 scripts/build-readme-base.py --check design-systems/*` を回し、ずれた README を作り直すか書き直す。
 
 ## 変更の提案と確認
 
