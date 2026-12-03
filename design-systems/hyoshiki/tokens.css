@@ -2,7 +2,7 @@
 :root, [data-theme="paper"] {
   --ground: #f7f7f4; /* 地。 */
   --ink: #1c1c1c; /* 文字・記号の体・太い線。ground で 15.9:1。 */
-  --ink-mute: #5c5c59; /* 小見出し・出典。ground で 6.3:1。 */
+  --ink-mute: #5c5c59; /* 場面（小見出し）・出典・ページ番号。ground で 6.3:1。 */
   --signal: #d7261e; /* 赤。行動の手がかり（矢印・落ちてくる物・禁止の印・確認のしるし）と、大きな数字、表紙と締めの円だけ。ground で 4.7:1。番号や見出しには使わない。 */
 }
 :root {
@@ -22,4 +22,5 @@
   --text-action: 900 46px/60px var(--font-sans); /* 行動の名前。動詞で終える。 */
   --text-desc: 400 30px/44px var(--font-sans); /* 行動の説明。原資料の言い方で。 */
   --text-kicker: 700 28px/36px var(--font-sans); /* 場面。ink-mute、字間 0.08em。 */
+  --text-foot: 400 24px/32px var(--font-sans); /* 出典とページ番号。ink-mute。24px はここだけ。 */
 }

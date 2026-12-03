@@ -19,7 +19,7 @@
 - `k` は範囲（年度・単位・対象）、`h2` は論点の名詞句、`ld` は**その枚で言いたい1文**（36px 太字、1行、45字まで）。`ld` を省いてよいのは出典の枚だけ。
 - 図と文字を置く範囲は y=244〜980。図は 1920×1080 の SVG 1つにまとめ、座標をスライドの座標とそろえる。
 - 1つの箱に置く `position:absolute` の要素は24個まで。ラベルは `<div class="ly">`（全面の透明な箱）に20個ずつ分ける。
-- 文字の大きさ：ラベル `lb` と注記 `nt` は 28px、値 `vl` は 36px。24px は出典 `src`・ページ `pg`・軸の目盛り `ax` だけ。入らないなら言葉を削る。
+- 文字の大きさ：ラベル `lb` と注記 `nt` は 28px、値 `vl` は 36px。24px は出典 `src`・ページ `pg`・軸の目盛り `ax`・タイトルの上の小見出し `k` だけ。入らないなら言葉を削る。
 - 色の面には必ず ink の 1.5px の縁。目盛り線は `#C5CBD2` の 2px（10ごとは `stroke-dasharray="3 6"`）、0 の線は ink の 3px。
 
 ## 図の中の注記 — 3〜8枚目
@@ -203,7 +203,7 @@
 デッキの `deck.css` にそのまま置く。
 
 ```css
-/* データ図解スライド：細い線と図の中の注記で、数字の関係を1枚に詰める。図の中の文字は28px以上、24pxは出典・ページ・軸の目盛りだけ */
+/* データ図解スライド：細い線と図の中の注記で、数字の関係を1枚に詰める。図の中の文字は28px以上、24pxは出典・ページ・軸の目盛り・小見出しだけ */
 section { background:#EEF0F2; color:#16202B; font-family:'Noto Sans JP','Noto Sans CJK JP',sans-serif; font-weight:400; padding:0; position:relative; overflow:hidden; }
 section .ly { position:absolute; left:0; top:0; width:1920px; height:1080px; }
 section .k { position:absolute; left:96px; top:60px; width:1728px; margin:0; font-size:24px; line-height:32px; font-weight:700; color:#4E5966; letter-spacing:0.08em; }

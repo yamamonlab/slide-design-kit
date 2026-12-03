@@ -16,7 +16,7 @@
 }
 :root {
   --margin-x: 160px; /* 左右の余白。 */
-  --margin-top: 96px; /* 上の余白。 */
+  --margin-top: 88px; /* 上の余白（小見出しの上端）。 */
   --band-height: 160px; /* 季節の帯の高さ。 */
   --chip-gap: 28px; /* 色見本の間。 */
   --radius-none: 0px; /* 角は立てる。丸は円弧と点だけ。 */
