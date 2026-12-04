@@ -16,7 +16,7 @@
 }
 :root {
   --margin-x: 96px; /* 左右の余白。 */
-  --margin-top: 64px; /* 上の余白。 */
+  --margin-top: 60px; /* 上の余白（小見出しの上端）。 */
   --label-gap: 12px; /* 引き出し線の先とラベルの間。 */
   --col-gap: 48px; /* 要点の列の間。 */
   --radius-none: 0px; /* 角は立てる。 */
@@ -29,11 +29,12 @@
   --text-cover-title: 900 88px/112px var(--font-sans); /* 表紙。3行まで。 */
   --text-title: 700 48px/60px var(--font-sans); /* 論点の名詞句。順に読むと目次になる。 */
   --text-lead: 700 36px/50px var(--font-sans); /* その枚で言いたい1文。タイトルの次に大きい。順に読むと話の筋になる。 */
-  --text-figure: 900 96px/104px var(--font-sans); /* 要点の列の数字。tabular-nums。 */
+  --text-figure: 900 96px/100px var(--font-sans); /* 要点の列の数字。tabular-nums。 */
   --text-group: 700 28px/36px var(--font-sans); /* 図の題（パネルの見出し）、表の見出し、タイルの項目名。 */
-  --text-label: 400 28px/36px var(--font-sans); /* 図の中のラベル、引き出し線の先、注記の本文。分類名と注記の数字は 700。 */
-  --text-kicker: 700 24px/32px var(--font-sans); /* タイトルの上の小見出し。ink-mute、字間 0.08em。 */
+  --text-label: 400 28px/36px var(--font-sans); /* 図の中のラベル、引き出し線の先。分類名は 700。 */
+  --text-note: 400 28px/38px var(--font-sans); /* 注記の本文（点線の箱）、要点の列とタイルの補足。注記の数字は 700。 */
+  --text-kicker: 700 24px/32px var(--font-sans); /* タイトルの上の小見出し。ink-mute、字間 0.08em。foot と同じ 24px。 */
   --text-value: 900 36px/44px var(--font-sans); /* 棒・点・柱の値。tabular-nums。 */
   --text-diff: 700 30px/46px var(--font-sans); /* 差の札。ink の地に ground の文字。1枚に2つまで。 */
-  --text-foot: 400 24px/32px var(--font-sans); /* 出典・ページ・軸の目盛り。24px はここだけ。ink-mute。 */
+  --text-foot: 400 24px/32px var(--font-sans); /* 出典・ページ・軸の目盛り。24px はここと kicker だけ。ink-mute。 */
 }
