@@ -133,14 +133,28 @@ def problems(folder: Path) -> list:
     return found
 
 
+def check_config(systems: dict) -> None:
+    """型の一覧が types.md と同じか、1つの型が own・notes・weak の2か所に入っていないかを確かめる。"""
+    table = section((KIBAN / "types.md").read_text(encoding="utf-8"), "早見表")
+    found = re.findall(r"^\| \*\*(.+?)\*\* \|", table, re.M)
+    if sorted(found) != sorted(TYPES):
+        sys.exit(f"kiban/types.md の早見表の型 {found} が、スクリプトの TYPES {TYPES} と違う。TYPES と設定を直す")
+    for name, conf in systems.items():
+        keys = list(conf["own"]) + list(conf["notes"]) + list(conf["weak"])
+        if len(keys) != len(set(keys)) or not set(keys) <= set(TYPES):
+            sys.exit(f"readme-base.json の {name}：1つの型は own・notes・weak のどれか1つに、TYPES の名前で書く")
+
+
 def folders_from(args: list, systems: dict) -> list:
     folders = []
     for a in args:
         f = Path(a)
-        if f.name == "kiban" or not (f / "README.md").exists():
+        if f.name == "kiban" or not f.is_dir():
             continue
         if f.name not in systems:
             sys.exit(f"{f} は scripts/readme-base.json の systems にない。見た目を足したら設定にも足す")
+        if not (f / "README.md").exists():
+            sys.exit(f"{f}/README.md がない")
         folders.append(f)
     return folders
 
@@ -149,6 +163,7 @@ def main() -> None:
     args = sys.argv[1:]
     check = bool(args) and args[0] == "--check"
     systems = json.loads(CONFIG.read_text(encoding="utf-8"))["systems"]
+    check_config(systems)
     folders = folders_from(args[1:] if check else args, systems)
     if not folders:
         sys.exit("使い方: python3 scripts/build-readme-base.py [--check] <デザインシステムのフォルダ>...")
