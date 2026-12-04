@@ -82,7 +82,10 @@ def type_block(types_md: str, name: str, conf: dict, dropped: dict) -> list:
     note = conf["weak"].get(name) or conf["notes"].get(name)
     if note:
         lines.append(f"- **この見た目では**：{note}。下の共通の型より、こちらを先に使う。")
-    return lines + bullets(types_md, name, dropped) + [""]
+    keep = bullets(types_md, name, dropped)
+    if conf["figures"] and any(w in "\n".join([lead] + keep) for w in ("人物", "線画")):
+        lines.append(f"- **絵**：{conf['figures']}。下の「主役」の人物・線画より、こちらを先に使う。")
+    return lines + keep + [""]
 
 
 def build_types(system: str) -> str:
@@ -151,6 +154,8 @@ def check_config(systems: dict, dropped: dict) -> None:
     for name, conf in systems.items():
         if not (ROOT / "design-systems" / name / "README.md").exists():
             sys.exit(f"readme-base.json の {name} に当たる design-systems/{name}/README.md がない")
+        if "figures" not in conf:
+            sys.exit(f"readme-base.json の {name} に figures がない（人物・場面の線画の形がなければ注意を、あれば null を書く）")
         keys = list(conf["own"]) + list(conf["notes"]) + list(conf["weak"])
         if len(keys) != len(set(keys)) or not set(keys) <= set(TYPES):
             sys.exit(f"readme-base.json の {name}：1つの型は own・notes・weak のどれか1つに、TYPES の名前で書く")
