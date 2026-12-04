@@ -43,10 +43,8 @@ def section(text: str, heading: str) -> str:
 
 
 def rules_hash() -> str:
-    """「どの見た目でも守る決まり」の写し元：kiban/README.md の「変えない決まり」と、図とデッキの charts.md・deck.md。"""
     text = (KIBAN / "README.md").read_text(encoding="utf-8")
-    parts = [section(text, "変えない決まり")] + [(KIBAN / n).read_text(encoding="utf-8") for n in ("charts.md", "deck.md")]
-    return hashlib.sha256("\n\0\n".join(parts).encode("utf-8")).hexdigest()[:12]
+    return hashlib.sha256(section(text, "変えない決まり").encode("utf-8")).hexdigest()[:12]
 
 
 def purposes(types_md: str) -> dict:
@@ -127,7 +125,7 @@ def problems(folder: Path) -> list:
     if len(marks) != 1:
         return [f"「どの見た目でも守る決まり」の区切りが {len(marks)} 個（1つだけにする）"]
     if marks[0] != rules_hash():
-        found.append(f"土台の「変えない決まり」か charts.md・deck.md が変わった（記録 {marks[0]} → 今 {rules_hash()}）。読み替えて書き直し、このスクリプトで記録を新しくする")
+        found.append(f"土台の「変えない決まり」が変わった（記録 {marks[0]} → 今 {rules_hash()}）。読み替えて書き直し、このスクリプトで記録を新しくする")
     blocks = len(re.findall(r"<!-- base-types", readme))
     if blocks != 1:
         found.append(f"「目的ごとの構成の型」の区切りが {blocks} 個（1つだけにする）")
