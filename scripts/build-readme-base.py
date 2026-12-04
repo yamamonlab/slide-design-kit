@@ -83,7 +83,8 @@ def type_block(types_md: str, name: str, conf: dict, dropped: dict) -> list:
     if note:
         lines.append(f"- **この見た目では**：{note}。下の共通の型より、こちらを先に使う。")
     keep = bullets(types_md, name, dropped)
-    if conf["figures"] and any(w in "\n".join([lead] + keep) for w in ("人物", "線画")):
+    star = "\n".join([lead] + [k for k in keep if k.startswith("- **主役**")])
+    if conf["figures"] and any(w in star for w in ("人物", "線画")):
         lines.append(f"- **絵**：{conf['figures']}。下の「主役」の人物・線画より、こちらを先に使う。")
     return lines + keep + [""]
 
