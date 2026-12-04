@@ -124,6 +124,9 @@ def problems(folder: Path) -> list:
     marks = RULES.findall(readme)
     if len(marks) != 1:
         return [f"「どの見た目でも守る決まり」の区切りが {len(marks)} 個（1つだけにする）"]
+    body = RULES.search(readme).group(0)
+    if "## どの見た目でも守る決まり" not in body or len(re.findall(r"^- ", body, re.M)) < 5:
+        found.append("「どの見た目でも守る決まり」の見出しか本文（決まりの行）がない")
     if marks[0] != rules_hash():
         found.append(f"土台の「変えない決まり」が変わった（記録 {marks[0]} → 今 {rules_hash()}）。読み替えて書き直し、このスクリプトで記録を新しくする")
     blocks = len(re.findall(r"<!-- base-types", readme))
@@ -135,12 +138,16 @@ def problems(folder: Path) -> list:
     return found
 
 
-def check_config(systems: dict) -> None:
+def check_config(systems: dict, dropped: dict) -> None:
     """型の一覧が types.md と同じか、1つの型が own・notes・weak の2か所に入っていないかを確かめる。"""
     table = section((KIBAN / "types.md").read_text(encoding="utf-8"), "早見表")
     found = re.findall(r"^\| \*\*(.+?)\*\* \|", table, re.M)
     if sorted(found) != sorted(TYPES):
         sys.exit(f"kiban/types.md の早見表の型 {found} が、スクリプトの TYPES {TYPES} と違う。TYPES と設定を直す")
+    labels = set(re.findall(r"^- \*\*(.+?)(?:（[^）]*）)?\*\*：", (KIBAN / "types.md").read_text(encoding="utf-8"), re.M))
+    stale = [d for d in dropped if d not in labels]
+    if stale:
+        sys.exit(f"readme-base.json の dropped に、kiban/types.md にない項目がある：{stale}")
     for name, conf in systems.items():
         if not (ROOT / "design-systems" / name / "README.md").exists():
             sys.exit(f"readme-base.json の {name} に当たる design-systems/{name}/README.md がない")
@@ -153,7 +160,9 @@ def folders_from(args: list, systems: dict) -> list:
     folders = []
     for a in args:
         f = Path(a)
-        if f.name == "kiban" or not f.is_dir():
+        if not f.is_dir():
+            sys.exit(f"{f} はフォルダではない（打ち間違いでは？）")
+        if f.name == "kiban":
             continue
         if f.name not in systems:
             sys.exit(f"{f} は scripts/readme-base.json の systems にない。見た目を足したら設定にも足す")
@@ -165,10 +174,13 @@ def folders_from(args: list, systems: dict) -> list:
 
 def main() -> None:
     args = sys.argv[1:]
-    check = bool(args) and args[0] == "--check"
-    systems = json.loads(CONFIG.read_text(encoding="utf-8"))["systems"]
-    check_config(systems)
-    folders = folders_from(args[1:] if check else args, systems)
+    check = "--check" in args
+    if any(a.startswith("-") and a != "--check" for a in args):
+        sys.exit("使い方: python3 scripts/build-readme-base.py [--check] <デザインシステムのフォルダ>...")
+    config = json.loads(CONFIG.read_text(encoding="utf-8"))
+    systems = config["systems"]
+    check_config(systems, config["dropped"])
+    folders = folders_from([a for a in args if a != "--check"], systems)
     if not folders:
         sys.exit("使い方: python3 scripts/build-readme-base.py [--check] <デザインシステムのフォルダ>...")
     if check:
