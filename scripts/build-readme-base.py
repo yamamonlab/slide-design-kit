@@ -43,8 +43,10 @@ def section(text: str, heading: str) -> str:
 
 
 def rules_hash() -> str:
+    """「どの見た目でも守る決まり」の写し元：kiban/README.md の「変えない決まり」と、図とデッキの charts.md・deck.md。"""
     text = (KIBAN / "README.md").read_text(encoding="utf-8")
-    return hashlib.sha256(section(text, "変えない決まり").encode("utf-8")).hexdigest()[:12]
+    parts = [section(text, "変えない決まり")] + [(KIBAN / n).read_text(encoding="utf-8") for n in ("charts.md", "deck.md")]
+    return hashlib.sha256("\n\0\n".join(parts).encode("utf-8")).hexdigest()[:12]
 
 
 def purposes(types_md: str) -> dict:
@@ -60,9 +62,11 @@ def bullets(types_md: str, name: str, dropped: dict) -> list:
     """KEEP の項目だけを残す。KEEP にも dropped にもない項目があれば止める（黙って落とさない）。"""
     keep = []
     for line in section(types_md, name).splitlines():
+        if not line.strip():
+            continue
         m = re.match(r"- \*\*(.+?)\*\*：", line)
         if not m:
-            continue
+            sys.exit(f"kiban/types.md の「{name}」に「- **項目**：」の形でない行がある：{line[:40]}")
         label = re.sub(r"（[^）]*）$", "", m.group(1))
         if label in KEEP:
             keep.append(line)
@@ -123,7 +127,7 @@ def problems(folder: Path) -> list:
     if len(marks) != 1:
         return [f"「どの見た目でも守る決まり」の区切りが {len(marks)} 個（1つだけにする）"]
     if marks[0] != rules_hash():
-        found.append(f"土台の「変えない決まり」が変わった（記録 {marks[0]} → 今 {rules_hash()}）。読み替えて書き直し、このスクリプトで記録を新しくする")
+        found.append(f"土台の「変えない決まり」か charts.md・deck.md が変わった（記録 {marks[0]} → 今 {rules_hash()}）。読み替えて書き直し、このスクリプトで記録を新しくする")
     blocks = len(re.findall(r"<!-- base-types", readme))
     if blocks != 1:
         found.append(f"「目的ごとの構成の型」の区切りが {blocks} 個（1つだけにする）")
@@ -140,6 +144,8 @@ def check_config(systems: dict) -> None:
     if sorted(found) != sorted(TYPES):
         sys.exit(f"kiban/types.md の早見表の型 {found} が、スクリプトの TYPES {TYPES} と違う。TYPES と設定を直す")
     for name, conf in systems.items():
+        if not (ROOT / "design-systems" / name / "README.md").exists():
+            sys.exit(f"readme-base.json の {name} に当たる design-systems/{name}/README.md がない")
         keys = list(conf["own"]) + list(conf["notes"]) + list(conf["weak"])
         if len(keys) != len(set(keys)) or not set(keys) <= set(TYPES):
             sys.exit(f"readme-base.json の {name}：1つの型は own・notes・weak のどれか1つに、TYPES の名前で書く")
