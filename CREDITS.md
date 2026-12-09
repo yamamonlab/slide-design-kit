@@ -39,3 +39,12 @@
 - 構成図スライド：黒板講義系の図解スタイルを参考にしました。特定のチャンネルや作者とは関係がなく、公認も受けていません。
 - 一言スライド・データ図解スライド・ピクトグラムスライド・和の伝統色スライド：日本のデザインの一般的な傾向（余白と白、密な図表、モダニズムとピクトグラム、伝統色と文様）を参考にしました。特定のデザイナーや作品の再現ではありません。ピクトグラムスライドの記号21点はこのキットのために描いたものです。
 - 和の伝統色スライドの色の名前は日本の伝統色から借り、値（hex）はこのキットで決めました。
+
+## コレクション（`collection/`）
+
+- 人物の線画（図解スライド・墨と朱の図解スライドで使う）：[Open Peeps](https://www.openpeeps.com/)（Pablo Stanley、CC0）。このリポジトリには同梱していません。部品の取り出しには [react-peeps](https://github.com/CeamKrier/react-peeps)（MIT）を使いました。
+- 墨と朱の図解スライドの図解の幾何（4px グリッド、直角の接続線、焦点の数、量の上限）：[diagram-design](https://github.com/cathrynlavery/diagram-design)（Cathryn Lavery、MIT License）を日本語・1920 幅に読み替えました。
+- 行政デザインスライド・霞ヶ関スライド：色の値は[デジタル庁デザインシステム](https://design.digital.go.jp/)（DADS）が公開している値です。デジタル庁とは関係がなく、公認も受けていません。公式のテンプレートではありません。DADS の利用条件は[「ご利用にあたって」](https://design.digital.go.jp/introduction/notices/)に従ってください。霞ヶ関スライドの組み方は、会議資料の概要（ポンチ絵）の一般的な形を参考にしたもので、特定の省庁の資料を写していません。
+- キャラクター「ヒョイと仲間たち」（`collection/*/assets/Characters`）は、このキットのために描いたものです（MIT）。
+- 書体：Zen Old Mincho、Yuji Syuku、IBM Plex Mono、Noto Sans JP（いずれも SIL Open Font License 1.1）。同梱せず、Google Fonts から読み込みます。
+- 実在のサービス名（ChatGPT・Gemini など）は、部品の見本で「道具の名前」の例として文字で出しているだけです。各社とは関係がありません。

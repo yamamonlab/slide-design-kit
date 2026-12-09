@@ -1,0 +1,34 @@
+/* 霞ヶ関 — generated from tokens.json */
+:root, [data-theme="light"] {
+  --surface: #ffffff; /* 地。土台（デジタル庁）と同じ値。色は土台に合わせ、変えるときは土台を先に変える。 */
+  --surface-subtle: #f2f2f2; /* 表の見出し行、当日の流れの導入区間など、沈めた面。 */
+  --surface-key: #e8f1fe; /* 下段（補足の段）の見出し帯の面。上の文字は key。それ以外の意味に使わない。 */
+  --ink: #1a1a1a; /* 本文、見出し語【 】、罫。白地で 17.4:1。 */
+  --ink-muted: #4d4d4d; /* 基本情報の帯の欄名、時刻、工程表の文字の予定。白地で 8.5:1。 */
+  --ink-subtle: #666666; /* 足元の注、ページ番号、日付・版。白地で 5.7:1。 */
+  --key: #0017c1; /* 上段の見出し帯の塗り、トピックラベル、メッセージライン、箱の間の三角、期日の菱形、主役の時間区間。白地で 11.1:1。 */
+  --on-key: #ffffff; /* key の塗りの上の文字。11.1:1。 */
+  --line: #949494; /* 箱の枠（2px）、基本情報の帯の区切り。白地で 3.0:1。 */
+  --line-subtle: #e6e6e6; /* 工程表の行の区切り、予算の行の区切り。飾りの線。 */
+}
+:root {
+  --margin-x: 96px; /* 左右の余白。本文領域 1728px（土台と同じ）。 */
+  --margin-top: 64px; /* 上の余白（トピックラベルの上端）。土台は 72px。 */
+  --foot: 32px; /* 足元の注・ページ番号の下端からの距離。土台は 48px の余白の中。 */
+  --gap-block: 16px; /* ヘッダー罫と基本情報の帯、帯と段、段と段の間。土台はヘッダーと本文の間 48px。 */
+  --col-4: 544px; /* 4:4:4 の1列（100×4＋48×3）。 */
+  --col-6: 840px; /* 6:6 の1列。 */
+  --gutter: 48px; /* 列の間。上段では key の三角（20×40）をここに置く。 */
+  --pad-box: 16px; /* 箱の内側の左右余白（上下は 12px）。 */
+  --radius-none: 0; /* 既定。箱・帯・表は角を立てる（土台と同じ）。 */
+  --radius-full: 9999px; /* 手順の番号の丸だけ。 */
+  --stroke-box: 2px; /* 箱の枠、帯の区切り（line）。 */
+  --stroke-rule: 3px; /* ヘッダー罫、予算の合計行の上の罫（ink）。 */
+  --font-sans: "Noto Sans JP", "BIZ UDPGothic", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  --text-title: 700 48px/1.4 var(--font-sans); /* タイトル＝論点の名詞句。事業・催しの正式名を入れる。1行。 */
+  --text-message: 700 32px/1.5 var(--font-sans); /* メッセージライン（key）。1枚の結論を1文で。 */
+  --text-box-heading: 700 26px/1.3 var(--font-sans); /* 箱の見出し帯。上段は key 塗りに on-key、下段は surface-key に key。 */
+  --text-body: 400 24px/1.45 var(--font-sans); /* 箱の中の本文・箇条書き。最小サイズ。 */
+  --text-dense: 400 24px/1.3 var(--font-sans); /* 表、基本情報の帯、工程表、時刻の行。 */
+  --text-label: 700 24px/1 var(--font-sans); /* トピックラベル、資料番号。 */
+}

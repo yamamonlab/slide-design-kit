@@ -1,0 +1,68 @@
+/* Sumizu — generated from tokens.json */
+:root, [data-theme="paper"] {
+  --washi: #fbfaf7; /* スライドの地。わずかに温かい和紙色。全スライド共通で、純白は地に使わない。 */
+  --sheet: #ffffff; /* 紙の物の面：図のノード、吹き出し、引用・要点の枠。washi の上に置き、ink の 2px 枠で囲む。墨塗りの箱の中の文字色にも使う。 */
+  --sunk: #f2efe8; /* 沈めた面：図のゾーン（区画）、ストア型ノード、表の見出し行、窓の上部の帯。 */
+  --ink: #1a1a18; /* 墨。見出し・ノード名・枠・接続線・人物・墨塗りの箱。washi で 16.7:1、sheet で 17.4:1、sunk で 15.2:1。 */
+  --ink-2: #3d3b36; /* 本文とメッセージライン。washi・sheet・sunk の上で 9.7:1 以上。 */
+  --tan: #66635d; /* 注記・出典・補足行・役割行の章名・接続線のラベル。washi で 5.7:1、sunk で 5.2:1。読ませる文字はここまで。 */
+  --usu: #9a968d; /* 淡墨。脇役の接続線（意味の弱い流れ）と装飾だけ。読ませる文字には使わない（washi で 2.8:1）。 */
+  --kei: #d5cfc3; /* 罫。列挙の区切り（1px）、ゾーンの縁（1px）、グラフの目盛線。装飾で、これだけで区別を伝えない。 */
+  --kei-2: #e8e4db; /* さらに薄い罫。地に近い区切り、表の行間。 */
+  --shu: #a6321e; /* 朱＝焦点。1つの図で一番見てほしい 1〜2 点（ノードの枠、主経路の線、判）だけ。washi で 6.5:1、shu-bg で 5.7:1。面を朱で塗りつぶさない。 */
+  --shu-bg: #f6e9e5; /* 焦点ノードの塗り（ごく薄い朱）。枠は shu、文字は ink。 */
+  --ai: #23408e; /* 藍＝データと外部。グラフの主系列、外部サービス・API への接続線、リンク・参照先の文字。washi で 9.2:1、ai-bg で 8.2:1。強調には使わない（強調は朱）。 */
+  --ai-bg: #eaeef7; /* 外部ノードの塗り（ごく薄い藍）。枠は ai の破線、文字は ink。 */
+  --chart-base: #857f74; /* グラフの比較系列（前年・計画・その他）。washi で 3.8:1。値ラベルは付けず、凡例に名前を書く。 */
+  --on-ink: var(--sheet); /* 墨塗りの箱（AIの工程、要点ラベル、番号の丸）の上の文字。ink の上で 17.4:1。 */
+  --on-shu: var(--washi); /* 朱の判の上の文字。shu の上で 6.5:1。 */
+}
+:root {
+  --grid-unit: 4px; /* 図の座標・ノード寸法・ゾーンの最小単位。すべて4の倍数にする。 */
+  --space-1: 8px; /* ノード名と補足行、ラベルと数値など、強く関係する要素の間。 */
+  --space-2: 16px; /* ノードの内側の余白（左右）、列挙の項目間、タイトルとメッセージの間。 */
+  --space-3: 24px; /* ノードの内側の余白（上下）、役割行とタイトルの間、パネルの内側。 */
+  --space-4: 32px; /* パネル同士、段落同士。 */
+  --space-6: 48px; /* ノード同士の最小間隔、ヘッダーと本文の間、カラムのガター。 */
+  --space-8: 64px; /* ツリーの階層の間、関係の薄いブロックの間、上余白。 */
+  --space-12: 96px; /* スライドの左右余白と下余白。 */
+  --radius-0: 0; /* 既定。ノード・パネル・タグ・ゾーンはすべて角を立てる。 */
+  --radius-elbow: 12px; /* 接続線の曲がり角の半径。線だけを丸め、箱は丸めない。 */
+  --radius-window: 16px; /* 画面キャプチャ・配信画面の窓だけ。 */
+  --radius-full: 9999px; /* 番号の丸、マイルストーンの点。 */
+  --stroke-hair: 1px; /* 罫（kei）、ゾーンの縁、凡例の区切り。 */
+  --stroke: 2px; /* ノード・パネルの枠、接続線、役割行の短い罫。 */
+  --stroke-focus: 3px; /* 焦点ノードの朱の枠と、主経路の朱の線だけ。 */
+  --role-rule: 44px; /* 役割行の短い罫の長さ。 */
+  --prop-line: 5px; /* イベントの進行スライドの小道具（assets/Props）の線。4〜6px の幅で、丸い端。 */
+  --icon-line: 3px; /* 線のアイコン（assets/Icons、64px の枠）の線。朱の一点を足すだけ。 */
+  --photo-ring: 4px; /* 登壇者の写真を丸く切り抜いたときの墨の枠。 */
+  --slide-width: 1920px; /* スライドの幅。PowerPoint では px ÷ 2 = pt。 */
+  --slide-height: 1080px; /* スライドの高さ。 */
+  --margin-x: 96px; /* 左右の余白。本文領域は 1728px。 */
+  --margin-top: 64px; /* 上の余白（役割行の上端）。 */
+  --margin-bottom: 96px; /* 下の余白。足元の出典とページ番号は下から 40px。 */
+  --grid-column: 100px; /* 1カラムの幅（12カラム）。 */
+  --grid-gutter: 48px; /* カラム間のガター。 */
+  --event-margin-x: 160px; /* イベントの進行スライドの左右の余白。本文は幅 1600px。 */
+  --event-margin-top: 80px; /* イベントの進行スライドの上の余白（役割行の上端）。 */
+  --event-body-top: 330px; /* イベントの進行スライドの本文（主役と行）の上端。 */
+  --event-foot-top: 900px; /* イベントの進行スライドの下の一行の罫の位置。その下に一言と次の予定。 */
+  --font-mincho: "Zen Old Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+  --font-gothic: "Noto Sans JP", "BIZ UDPGothic", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  --font-mono: "IBM Plex Mono", "Noto Sans Mono", Consolas, monospace;
+  --text-cover-title: 700 96px/1.3 var(--font-mincho); /* 表紙のタイトルだけ。2行まで。 */
+  --text-title: 700 64px/1.3 var(--font-mincho); /* 各スライドのタイトル＝論点。短い名詞句で1行に収める。 */
+  --text-heading: 700 44px/1.3 var(--font-mincho); /* パネル・図の中の見出し、中扉の章名。 */
+  --text-callout: 500 32px/1.5 var(--font-mincho); /* 図に添える編集的な一言（注記）。1つの図に2つまで。 */
+  --text-message: 700 34px/1.5 var(--font-gothic); /* タイトル直下のメッセージライン＝結論の1文。ink-2。1行（全角45字）まで。 */
+  --text-node-name: 700 28px/1.3 var(--font-gothic); /* 図のノード名。体言止め・10字まで。 */
+  --text-body: 400 28px/1.6 var(--font-gothic); /* 本文・列挙・図の説明。投影の最小本文。 */
+  --text-caption: 400 24px/1.5 var(--font-gothic); /* ノードの補足行、出典、注記、凡例、接続線のラベル。資料全体の最小サイズ。 */
+  --text-role: 700 24px/1 var(--font-gothic); /* タイトルの上の役割行（短い罫と章番号の右）。 */
+  --text-event-message: 500 32px/1.5 var(--font-gothic); /* イベントの進行スライドの見出しの下の一文。ink-2。本文スライドの message より軽くする。 */
+  --text-item-name: 700 34px/1.35 var(--font-gothic); /* イベントの進行スライドの行の項目名。線のアイコンの右に置き、1行に収める。 */
+  --text-item-sub: 400 26px/1.6 var(--font-gothic); /* 項目名の下の補足1行。tan。2行目に入る説明はスピーカーノートへ。 */
+  --text-mono-label: 500 24px/1.3 var(--font-mono); /* ページ番号、章番号、時刻、ノードの種別タグ（API・DB など）、ポート・コマンド。 */
+  --text-figure: 500 128px/1.1 var(--font-mono); /* 1つの数字を見せる主要指標。単位は 48px に下げる。 */
+}

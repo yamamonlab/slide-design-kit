@@ -1,0 +1,15 @@
+<!-- @dsCard group="Slide" width=1920 height=320 subtitle="役割行 → 論点 → 結論" -->
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><title>SlideHeader — preview</title><style>body{margin:0;background:var(--washi)} #root{padding:64px 96px}</style></head>
+<body>
+<div id="root"></div>
+<script>
+  var S = window.Sumizu, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(S.SlideHeader, {
+    no: '01', role: '現状の整理', title: '会議後の作業時間',
+    message: '議事録の作成に、1回あたり平均40分かかっている'
+  }));
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+/* Biz-Terrace.ai — generated from tokens.json */
+:root, [data-theme="paper"] {
+  --washi: #fbfaf7; /* 地。サイト・スライド・告知画像の背景。純白は地に使わない。キャラの目の点もこの色。 */
+  --sheet: #ffffff; /* 紙の物の面（記入シート、吹き出し、図の箱、キャラの舞台の枠）。washi の上に置く。 */
+  --sunk: #f4f1ea; /* 沈めた面。窓の上部の帯、運営側の区間、点線の枠の中。 */
+  --ink: #1a1a18; /* 墨。見出し・本文・線・塗りの箱。キャラが立つ「線」とピコのネクタイもこの色。washi の上で約16:1。 */
+  --ink-2: #3d3b36; /* 本文の説明文。washi の上で約11:1。 */
+  --tan: #6b6862; /* 注記・出所・補足（サイトの補足文字と同じ）。washi の上で約5.4:1。読ませる文字はここまで。 */
+  --usu: #9a968d; /* 淡墨。罫に寄せた飾りだけ。読ませる文字には使わない（washi の上で約2.8:1）。 */
+  --kei: #d8d2c5; /* 罫。列挙の区切り（1px）と紙の物の縁（1px）。文字色にしない。 */
+  --kei-2: #e6e2d9; /* さらに薄い罫。地に近い区切り。 */
+  --shu: #a6321e; /* 朱。「型」だけに使う（登壇者に渡すテンプレート、再利用する手順、判）。washi の上で6.4:1。キャラのヒョイの朱（chara-hyoi）とは別の色。 */
+  --shu-bg: #f6e9e5; /* 型の紙の地（ごく薄い朱）。朱の判を載せる面の下地。 */
+  --chara-lime: #6d8b57; /* キャラ「ライム」（くすんだ若竹）の体だけ。墨絵の横でも浮かないよう、彩度を落とした和の顔料色。面の塗り・文字には使わない。 */
+  --chara-kirari: #c9973a; /* キャラ「キラリ」（黄土）の体だけ。墨絵の横でも浮かないよう、彩度を落とした和の顔料色。面の塗り・文字には使わない。 */
+  --chara-hyoi: #b5543b; /* キャラ「ヒョイ」（弁柄）の体だけ。墨絵の横でも浮かないよう、彩度を落とした和の顔料色。面の塗り・文字には使わない。型を示す朱（shu）の代わりにしない。 */
+  --chara-pico: #3d5a78; /* キャラ「ピコ」（藍鼠）の体だけ。墨絵の横でも浮かないよう、彩度を落とした和の顔料色。面の塗り・文字には使わない。 */
+  --chara-moku: #c9878f; /* キャラ「モクモグ」（灰桜）の体だけ。墨絵の横でも浮かないよう、彩度を落とした和の顔料色。面の塗り・文字には使わない。 */
+}
+:root {
+  --space-1: 8px; /* 文字と罫のすき間、アイコンと名前の間。 */
+  --space-2: 16px; /* 列挙の行の上下、カード内の要素の間。 */
+  --space-3: 24px; /* 並べる箱・紙の物どうしの間（gap-box）。 */
+  --space-4: 48px; /* サイトの章と章の間、告知画像の余白。 */
+  --slide-margin-x: 120px; /* スライドの左右の余白。 */
+  --stroke: 2px; /* 枠・矢印の線。罫（kei）は1px。 */
+  --chara-line: 2px; /* キャラが立つ・のぞく墨の線の太さ。サイトの罫（1px）に近い細さで、表示サイズに関係なく2px。 */
+  --radius-square: 0; /* 枠・札・紙の物。角は立てる。 */
+  --radius-window: 16px; /* 画面（オンライン配信の窓）だけに許す角丸。 */
+  --radius-chara: 32px; /* キャラの体の角丸の目安（ピコの横長のしかく）。UIの部品には使わない。 */
+  --font-brush: "Yuji Syuku", "Zen Old Mincho", serif;
+  --font-mincho: "Zen Old Mincho", "Noto Serif JP", "Hiragino Mincho ProN", serif;
+  --font-gothic: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "Courier New", monospace;
+  --text-web-display: 400 40px/1.5 var(--font-brush); /* サイトのヒーロー見出しだけ（筆文字）。2行まで。告知画像の見出しにも使える。 */
+  --text-web-heading: 400 22px/1.5 var(--font-mincho); /* サイトの章見出し。明朝体の通常の太さ。言い切りの1文か短い名詞。 */
+  --text-web-lead: 700 20px/1.6 var(--font-gothic); /* 見出しの下の言い切りの1文。色は ink-2。 */
+  --text-web-body: 400 16px/1.8 var(--font-gothic); /* サイトの本文。 */
+  --text-web-note: 400 13px/1.6 var(--font-gothic); /* 注記・免責。色は tan。 */
+  --text-web-label: 500 13px/1.3 var(--font-mono); /* 日付、回の番号、ラベル。 */
+  --text-cover-title: 700 96px/1.3 var(--font-mincho); /* 表紙のタイトルだけ。2行まで。 */
+  --text-title: 700 64px/1.3 var(--font-mincho); /* 各スライドのタイトル。短い名詞で1行。 */
+  --text-message: 700 34px/1.5 var(--font-gothic); /* タイトルの下のメインメッセージ。色は ink-2。 */
+  --text-body: 400 26px/1.6 var(--font-gothic); /* 図の中の説明文。 */
+  --text-caption: 400 24px/1.5 var(--font-gothic); /* 注記。スライドの最小サイズ（会場投影と配信のため）。 */
+  --text-mono-label: 500 24px/1.3 var(--font-mono); /* ページ番号、時刻、番号。 */
+}

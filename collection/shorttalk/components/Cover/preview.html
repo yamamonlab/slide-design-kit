@@ -1,0 +1,53 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>AI活用ショートトーク登壇スライド</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--ground); color:var(--ink); font-family:var(--font-sans); overflow:hidden; }
+  .cover { position:relative; width:960px; height:288px; overflow:hidden; }
+  .band { position:absolute; left:0; top:24px; width:960px; height:112px; }
+  .band svg { display:block; width:960px; height:112px; }
+  .soft { fill:var(--fill-soft); rx:var(--radius-panel); }
+  .acc { fill:var(--accent); rx:var(--radius-feature); }
+  .ink { fill:var(--ink); rx:var(--radius-panel); }
+  .pill { fill:var(--panel-strong); rx:var(--gap-sm); }
+  .pill.on { fill:var(--accent-wash); }
+  .dot { fill:var(--ground); }
+  .dot.on { fill:var(--accent); }
+  .words { position:absolute; left:40px; right:40px; bottom:32px; }
+  .name { margin:0; font-size:52px; line-height:.95; font-weight:700; letter-spacing:-.01em; color:var(--ink); }
+  .tag { margin:12px 0 0 2px; font-size:14px; line-height:20px; color:var(--ink-2); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="band" aria-hidden="true">
+<svg viewBox="0 0 960 112" width="960" height="112">
+<!--
+  blocks      fill-soft 368×112 (r radius-panel) · accent 232×112 (r radius-feature, the one emphasis) · ink 336×112 bleeding off the right edge (r radius-panel) — about 39% of 960×288
+  arrangement a strip of unequal bands, gap-md (32px) gutters, read left to right like the case slide: これまで → AIでやったこと → 今のやり方
+  pattern     pills and discs from the radius scale — the system is soft and quiet (radius-pill chips, 44px step markers), so the topic chips sit cut into the soft block and the step markers run as discs on the ink block
+  scales      gutters gap-md 32 · pills 40 tall, rx gap-sm 20 (half the height) · discs 44 = step marker · insets gap-sm 20 / pad-card 26
+-->
+<rect class="soft" x="40" y="0" width="368" height="112"/>
+<rect class="pill" x="66" y="16" width="176" height="40"/>
+<rect class="pill on" x="258" y="16" width="124" height="40"/>
+<rect class="pill" x="66" y="60" width="260" height="40"/>
+<rect class="acc" x="440" y="0" width="232" height="112"/>
+<rect class="ink" x="704" y="0" width="336" height="112"/>
+<circle class="dot" cx="752" cy="56" r="22"/>
+<circle class="dot" cx="816" cy="56" r="22"/>
+<circle class="dot on" cx="880" cy="56" r="22"/>
+</svg>
+</div>
+<div class="words">
+<p class="name">AI活用ショートトーク登壇スライド</p>
+<p class="tag">会社員が、自分の仕事でのAIの使い方を5〜7分で語るための見た目</p>
+</div>
+</div>
+</body>
+</html>

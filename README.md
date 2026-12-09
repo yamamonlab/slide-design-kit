@@ -1,6 +1,6 @@
 # slide-design-kit
 
-スライドのデザインシステム6つと、それぞれを使って作った見本のスライド8本です。AI（Claude）にスライドを作ってもらうときの「見た目の決まり」として使えます。AI を使わない人も、PowerPoint や Googleスライドで色と組み方を真似できます。
+スライドのデザインシステム6つと、それぞれを使って作った見本のスライド8本、作者が使ってきた見た目7つのコレクションです。AI（Claude）にスライドを作ってもらうときの「見た目の決まり」として使えます。AI を使わない人も、PowerPoint や Googleスライドで色と組み方を真似できます。
 
 Biz-Terrace.ai の勉強会で配るために公開しています。
 
@@ -27,6 +27,20 @@ Biz-Terrace.ai の勉強会で配るために公開しています。
 |---|---|
 | [`design-systems/kiban/`](design-systems/kiban/) | **スライド共通の土台**。どの見た目でも変えない決まり（読みやすさ・文章・1枚の骨格・デッキの型）と、システムの選び方。ほかの5つはこれに従う |
 | [`design-systems/kozu/`](design-systems/kozu/) ほか5つ | 個別の見た目。それぞれ `README.md`（決まり）・`tokens.json` と `tokens.css`（色・文字・余白の値）・`components/`（部品の見本）・`slides.md`（スライドの書き方の見本）を持つ |
+
+### コレクション（`collection/`）
+
+作者が Claude で作り、勉強会や催しで使ってきた見た目です。見本の文言・名前・数字はすべて架空か「例」で、実際の催しのデッキは入れていません。使い方は上の6つと同じです（URL の `design-systems/kozu` を `collection/<フォルダ名>` に置き換える）。
+
+| フォルダ | 名前 | 向いている資料 |
+|---|---|---|
+| [`collection/brand/`](collection/brand/) | Biz-Terrace ブランド | Biz-Terrace.ai の色・書体・言葉と、キャラクター5体「ヒョイと仲間たち」（SVG つき） |
+| [`collection/nijimi/`](collection/nijimi/) | Biz-Terrace コミュニティスライド | コミュニティの会の投影（にじみ面・手描きの線・キャラクター） |
+| [`collection/zukai/`](collection/zukai/) | Biz-Terrace 図解スライド | 1枚＝1つの図解で語る勉強会 |
+| [`collection/sumishu/`](collection/sumishu/) | 墨と朱の図解スライド | 図で語る勉強会・説明 |
+| [`collection/shorttalk/`](collection/shorttalk/) | AI活用ショートトーク登壇スライド | 5〜7分で自分の AI の使い方を話す登壇 |
+| [`collection/gyosei/`](collection/gyosei/) | 行政デザインスライド | 提案書・報告書など、正式に社外へ出す資料（デジタル庁デザインシステムの考え方。公式のテンプレートではありません） |
+| [`collection/kasumi/`](collection/kasumi/) | 霞ヶ関スライド | 官公庁に出す1〜2枚の概要資料（ポンチ絵） |
 
 ## 3分で始める
 
@@ -62,8 +76,15 @@ Biz-Terrace.ai の勉強会で配るために公開しています。
 
 ## 開発者向け
 
-- `scripts/build-tokens-css.py`：`tokens.json` から `tokens.css` を作る（Python 3 の標準ライブラリだけで動く）。`tokens.json` を変えたら作り直し、`python3 scripts/build-tokens-css.py --check design-systems/*` で全システムの一致を確かめる。
+- `scripts/check-private.py`：公開してはいけない中身（メール・電話・非公開のリンク・手元のパス・`.private-words.txt` の語）を探す。見つかれば止まる。
+- `scripts/build-tokens-css.py`：`tokens.json` から `tokens.css` を作る（Python 3 の標準ライブラリだけで動く）。`tokens.json` を変えたら作り直し、`python3 scripts/build-tokens-css.py --check design-systems/* collection/*` で全システムの一致を確かめる。
 - `scripts/build-readme-base.py`：スライド共通の土台（`kiban`）の決まりを、5つの見た目の README に写す。「目的ごとの構成の型」は `kiban/types.md` と `scripts/readme-base.json` から作る。「どの見た目でも守る決まり」は見た目ごとに手で読み替えた節で、その見た目の見本（`slides.md`）とぶつかる決まりは写していない。どの版の土台（`kiban/README.md` の「変えない決まり」）から書いたかを記録している。`kiban` を直したら `python3 scripts/build-readme-base.py --check design-systems/*` を回し、ずれた README を作り直すか書き直す。作った節は各 README の「やらないこと」の直後に置く。`kiban/types.md` の項目のうち写さないものは、`readme-base.json` の `dropped` に理由を書く（知らない項目が増えると止まる）。区切りの重複・置き場所の違い・設定にない見た目のフォルダ・README のないフォルダ・フォルダのない設定・早見表に増えた型・設定で2か所に書いた型・型の節の書式外の行も、`--check` が止めて知らせる。
+
+## 公開のしかた（型は公開、中身は非公開）
+
+- このリポジトリに入れるのは**型**だけです：決まり（README）、色と文字の値（`tokens.json`）、部品の見本、キャラクターの絵、架空の題材で作った見本。
+- 実際の催しのデッキ、参加者や登壇者の名前、日程・会場・連絡先、社内の資料へのリンクは入れません。作者の手元の非公開の場所で管理します。
+- `python3 scripts/check-private.py` が、メールアドレス・電話番号・非公開のリンク・手元のパスを探して止めます。実名や催しの名前など、公開の一覧に書くこと自体が漏れになる語は、コミットしない `.private-words.txt` に1行1語で書くと、それも探します。Pull Request の前に回してください。
 
 ## 変更の提案と確認
 

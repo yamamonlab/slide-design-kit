@@ -1,0 +1,118 @@
+<!-- @dsCard group="部品" width=1920 height=1080 subtitle="にじみ面・マーカー・手描きの線・揺れ・ページ番号" -->
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=DotGothic16&display=swap"><style>*{box-sizing:border-box}html,body{margin:0;width:1920px;height:1080px;overflow:hidden}p,h1,h2,h3{margin:0}section{position:relative;width:1920px;height:1080px;overflow:hidden}/* Biz-Terrace コミュニティスライド */
+:root {
+  --washi: #fbfaf7; --sheet: #ffffff; --sunk: #f3eee6; --ink: #352f2b; --ink-2: #4d4642; --tan: #69625d;
+  --kei: #d6d0c9; --rule: #8c857d; --shu: #a6321e; --marker: #f2d19a;
+  --tint-lime: #dfeed5; --tint-kirari: #fae7c8; --tint-hyoi: #fee0d8; --tint-pico: #d9e8f9; --tint-moku: #fbdee1;
+  --font-maru: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', 'Noto Sans JP', sans-serif;
+  --font-dot: 'DotGothic16', 'Zen Maru Gothic', monospace;
+}
+body { font-family: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', 'Noto Sans JP', sans-serif; color: #352f2b; }
+section { background: #fbfaf7; padding: 64px 96px 128px; display: flex; flex-direction: column; gap: 48px; font-family: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', 'Noto Sans JP', sans-serif; font-weight: 500; color: #352f2b; letter-spacing: 0.04em; }
+
+/* 見出し：役割行（章番号・章名・進み具合）→ タイトル → メッセージ */
+.head { display: flex; flex-direction: column; gap: 24px; }
+.role { display: flex; flex-direction: row; align-items: center; gap: 16px; }
+.bar { width: 44px; height: 4px; border-radius: 2px; background: #352f2b; }
+.no { font-family: 'DotGothic16', 'Zen Maru Gothic', monospace; font-size: 24px; letter-spacing: 2px; color: #352f2b; line-height: 1.25; }
+.rname { font-size: 24px; font-weight: 700; letter-spacing: 0.08em; color: #69625d; line-height: 1.25; }
+.prog { display: flex; flex-direction: row; align-items: center; gap: 10px; padding-left: 12px; }
+.dot { width: 16px; height: 16px; border-radius: 9999px; border: 2px solid #352f2b; background: #fbfaf7; }
+.dot-done { width: 16px; height: 16px; border-radius: 9999px; border: 2px solid #352f2b; background: #352f2b; }
+.dot-now { width: 24px; height: 24px; border-radius: 9999px; border: 2px solid #352f2b; background: #a6321e; }
+.tt { display: flex; flex-direction: column; gap: 16px; }
+.title { font-family: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif; font-size: 64px; font-weight: 700; letter-spacing: 0.06em; line-height: 1.3; color: #352f2b; }
+.msg { font-size: 34px; font-weight: 500; letter-spacing: 0.05em; line-height: 1.5; color: #4d4642; }
+
+/* 動き：上から順に少し浮いて出る。キャラだけ、着地で少し縮んで戻る */
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0px); } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes land { 0% { opacity: 0; transform: translateY(-24px) scaleY(1.04); } 60% { opacity: 1; transform: translateY(0px) scaleY(0.94); } 100% { opacity: 1; transform: translateY(0px) scaleY(1); } }
+@keyframes peek { from { transform: translateY(60px); } to { transform: translateY(0px); } }
+.role { animation: fade .35s ease both; }
+.title { animation: rise .45s cubic-bezier(.22, 1, .36, 1) both; animation-delay: 60ms; }
+.msg { animation: rise .45s cubic-bezier(.22, 1, .36, 1) both; animation-delay: 140ms; }
+.a { animation: rise .45s cubic-bezier(.22, 1, .36, 1) both; animation-delay: calc(240ms + var(--i, 0) * 90ms); }
+.af { animation: fade .6s ease both; animation-delay: calc(240ms + var(--i, 0) * 90ms); }
+.chara { position: absolute; object-fit: contain; transform-origin: 50% 100%; animation: land .6s cubic-bezier(.22, 1, .36, 1) both; animation-delay: calc(300ms + var(--i, 0) * 90ms); }
+.peek { position: absolute; object-fit: contain; animation: peek .7s cubic-bezier(.22, 1, .36, 1) both; animation-delay: 500ms; }
+.fragment { opacity: 0; transform: translateY(12px); transition: opacity .35s ease, transform .45s cubic-bezier(.22, 1, .36, 1); }
+.fragment.visible { opacity: 1; transform: translateY(0px); }
+
+/* 足元：ページ番号は小さな面に載せる */
+.foot { position: absolute; left: 96px; bottom: 40px; width: 1440px; font-size: 24px; line-height: 1.4; color: #69625d; }
+.pg { position: absolute; right: 80px; bottom: 28px; width: 120px; height: 56px; display: flex; align-items: center; justify-content: center; font-family: 'DotGothic16', 'Zen Maru Gothic', monospace; font-size: 24px; letter-spacing: 1px; color: #4d4642; }
+.pg > svg { position: absolute; left: 0px; top: 0px; z-index: -1; }
+
+/* 図解の場：絵（SVG）と文字（HTML）を同じ座標で重ねる */
+.scene { position: relative; flex: none; }
+.scene > svg { position: absolute; left: 0px; top: 0px; overflow: visible; }
+.lb { position: absolute; margin: 0px; }
+.blob { position: absolute; overflow: visible; }
+.defs { position: absolute; width: 0px; height: 0px; overflow: hidden; }
+
+/* 文字 */
+.lab { font-size: 32px; font-weight: 700; line-height: 1.45; color: #352f2b; }
+.txt { font-size: 28px; font-weight: 500; line-height: 1.7; color: #4d4642; }
+.sm { font-size: 24px; font-weight: 500; line-height: 1.5; color: #69625d; }
+.dnum { font-family: 'DotGothic16', 'Zen Maru Gothic', monospace; font-size: 24px; letter-spacing: 2px; color: #69625d; line-height: 1.25; }
+.dtime { font-family: 'DotGothic16', 'Zen Maru Gothic', monospace; font-size: 28px; letter-spacing: 1px; color: #352f2b; line-height: 1; }
+.big { font-size: 44px; font-weight: 700; letter-spacing: 0.05em; line-height: 1.35; color: #352f2b; }
+
+
+/* にじみ面：角の不ぞろいな色の面。中身の役で色を決める */
+.pane { position: relative; isolation: isolate; padding: 36px 40px; display: flex; flex-direction: column; gap: 16px; }
+.pane > .bg { position: absolute; left: 0px; top: 0px; width: 100%; height: 100%; z-index: -1; overflow: visible; }
+
+/* 吹き出し（キャラの言葉） */
+.bubble { box-sizing: border-box; position: absolute; background: #ffffff; border: 3px solid #352f2b; border-radius: 26px; padding: 20px 30px; font-size: 30px; font-weight: 700; line-height: 1.5; color: #352f2b; }
+.ground { position: absolute; overflow: visible; }
+
+/* 罫で区切る列挙 */
+.list { display: flex; flex-direction: column; border-top: 2px dotted #d6d0c9; }
+.lr { display: flex; flex-direction: row; align-items: center; gap: 28px; padding: 20px 0; border-bottom: 2px dotted #d6d0c9; }
+.cols { flex: 1; display: flex; flex-direction: row; gap: 40px; }
+.c { flex: 1; display: flex; flex-direction: column; gap: 14px; }
+.c-first { flex: 1; display: flex; flex-direction: column; gap: 14px; }
+.num { width: 52px; height: 52px; border-radius: 9999px; background: #ffffff; border: 3px solid #352f2b; color: #352f2b; font-family: 'DotGothic16', 'Zen Maru Gothic', monospace; font-size: 26px; display: flex; align-items: center; justify-content: center; flex: none; }
+
+/* 手を動かす枚：クリア条件 */
+.chk { display: flex; flex-direction: row; align-items: flex-start; gap: 20px; padding: 12px 0; }
+.box { width: 32px; height: 32px; border: 3px solid #352f2b; border-radius: 7px; background: #ffffff; flex: none; margin-top: 6px; }
+
+/* 中扉（色の地） */
+.door { color: #352f2b; }
+.door-no { font-family: 'DotGothic16', 'Zen Maru Gothic', monospace; font-size: 128px; line-height: 1; color: #352f2b; }
+.door-kick { font-size: 24px; font-weight: 700; letter-spacing: 0.08em; color: #4d4642; line-height: 1.25; }
+.door-title { font-size: 76px; font-weight: 700; letter-spacing: 0.06em; line-height: 1.3; color: #352f2b; }
+.door-sub { font-size: 32px; font-weight: 500; letter-spacing: 0.02em; line-height: 1.6; color: #4d4642; }
+.door-rl { display: flex; flex-direction: column; }
+.door-ri { display: flex; flex-direction: row; align-items: center; gap: 40px; padding: 22px 0; border-bottom: 2px dotted #8c857d; }
+.door-time { width: 200px; font-family: 'DotGothic16', 'Zen Maru Gothic', monospace; font-size: 28px; color: #4d4642; }
+.door-txt { font-size: 32px; font-weight: 700; color: #352f2b; }
+
+/* 表紙 */
+.cover-main { width: 960px; display: flex; flex-direction: column; gap: 28px; }
+.kicker { font-size: 28px; font-weight: 700; letter-spacing: 0.08em; color: #69625d; }
+.cover-title { font-size: 100px; font-weight: 700; letter-spacing: 0.04em; line-height: 1.3; color: #352f2b; }
+.cover-sub { font-size: 40px; font-weight: 700; letter-spacing: 0.05em; line-height: 1.55; color: #4d4642; }
+.meta { display: flex; flex-direction: column; gap: 4px; padding-top: 8px; }
+
+/* QR */
+.qr { background: #ffffff; border: 3px solid #352f2b; border-radius: 22px; padding: 16px; }
+.qr-ph { width: 220px; height: 220px; background: #f3eee6; border-radius: 8px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 24px; font-weight: 700; line-height: 1.4; color: #69625d; }
+
+/* 交流会の見本で足したもの */
+.mention { font-size: 48px; font-weight: 700; letter-spacing: 0.04em; line-height: 1.2; color: #352f2b; }
+.say { border: 3px solid #352f2b; border-radius: 22px; padding: 12px 22px; font-size: 28px; font-weight: 700; letter-spacing: 0.02em; line-height: 1.45; color: #352f2b; background: #ffffff; }
+</style>
+<section style="padding:64px 96px 128px">
+<div class="head"><div class="role"><div class="bar"></div><p class="no">部品</p><p class="rname">コミュニティスライドの部品</p></div><div class="tt"><h2 class="title">にじみ面・マーカー・手描きの線</h2><p class="msg" style="display:inline-block;align-self:flex-start;padding:0px 10px;background:linear-gradient(180deg, rgba(242,209,154,0) 0%, rgba(242,209,154,0) 50%, #f2d19a 50%, #f2d19a 94%, rgba(242,209,154,0) 94%);">面の色は、載せるものの役で決める</p></div></div>
+<div style="display:flex;flex-direction:row;gap:32px"><div class="" style="position:relative;flex:none;width:320px;height:200px;"><svg width="320" height="200" viewBox="0 0 320 200" style="position:absolute;left:0px;top:0px" aria-hidden="true"><defs><filter id="p2" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="100" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter></defs><path d="M26.6 7.4 L156.8 7.1 L287.8 6.2 Q311.5 5.7 311.3 32.2 L315.6 99.8 L313.0 162.1 Q312.9 195.6 282.1 192.2 L157.5 192.9 L36.7 193.1 Q6.8 196.8 4.3 163.3 L7.6 95.3 L8.4 26.6 Q7.9 4.0 26.6 6.9 Z" fill="#fee0d8" filter="url(#p2)"/></svg><div style="position:absolute;left:0px;top:0px;width:320px;height:200px;box-sizing:border-box;padding:28px 32px;display:flex;flex-direction:column;gap:6px;align-items:stretch"><p class="lab">案内・紹介</p><p class="sm" style="color:#4d4642">tint-hyoi</p></div></div><div class="" style="position:relative;flex:none;width:320px;height:200px;"><svg width="320" height="200" viewBox="0 0 320 200" style="position:absolute;left:0px;top:0px" aria-hidden="true"><defs><filter id="p3" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="101" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter></defs><path d="M34.5 5.8 L164.5 5.0 L292.5 4.3 Q312.7 7.2 312.3 27.5 L315.7 90.5 L312.2 158.6 Q311.5 195.6 278.6 193.2 L159.5 193.4 L40.6 194.8 Q5.4 192.2 5.6 159.4 L5.3 94.6 L7.9 34.5 Q7.1 7.0 34.5 8.3 Z" fill="#dfeed5" filter="url(#p3)"/></svg><div style="position:absolute;left:0px;top:0px;width:320px;height:200px;box-sizing:border-box;padding:28px 32px;display:flex;flex-direction:column;gap:6px;align-items:stretch"><p class="lab">始める</p><p class="sm" style="color:#4d4642">tint-lime</p></div></div><div class="" style="position:relative;flex:none;width:320px;height:200px;"><svg width="320" height="200" viewBox="0 0 320 200" style="position:absolute;left:0px;top:0px" aria-hidden="true"><defs><filter id="p4" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="102" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter></defs><path d="M26.7 6.6 L155.1 6.4 L284.9 6.4 Q311.3 6.2 314.7 35.1 L314.1 106.3 L315.4 172.9 Q313.3 192.4 292.9 191.8 L166.7 194.7 L36.8 194.7 Q5.7 194.0 4.3 163.2 L6.1 92.8 L6.7 26.7 Q6.8 7.0 26.7 4.5 Z" fill="#fae7c8" filter="url(#p4)"/></svg><div style="position:absolute;left:0px;top:0px;width:320px;height:200px;box-sizing:border-box;padding:28px 32px;display:flex;flex-direction:column;gap:6px;align-items:stretch"><p class="lab">できた・ゴール</p><p class="sm" style="color:#4d4642">tint-kirari</p></div></div><div class="" style="position:relative;flex:none;width:320px;height:200px;"><svg width="320" height="200" viewBox="0 0 320 200" style="position:absolute;left:0px;top:0px" aria-hidden="true"><defs><filter id="p5" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="103" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter></defs><path d="M41.6 4.3 L162.2 6.4 L287.8 3.7 Q313.3 8.3 316.2 32.2 L312.6 95.1 L312.3 163.1 Q316.0 191.1 283.1 192.4 L157.8 192.7 L37.2 194.1 Q4.1 193.5 7.4 162.8 L6.8 101.7 L7.7 41.6 Q6.4 8.0 41.6 4.5 Z" fill="#d9e8f9" filter="url(#p5)"/></svg><div style="position:absolute;left:0px;top:0px;width:320px;height:200px;box-sizing:border-box;padding:28px 32px;display:flex;flex-direction:column;gap:6px;align-items:stretch"><p class="lab">ルール・注意</p><p class="sm" style="color:#4d4642">tint-pico</p></div></div><div class="" style="position:relative;flex:none;width:320px;height:200px;"><svg width="320" height="200" viewBox="0 0 320 200" style="position:absolute;left:0px;top:0px" aria-hidden="true"><defs><filter id="p6" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="104" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter></defs><path d="M41.3 5.0 L162.1 7.1 L280.3 3.1 Q312.0 8.4 311.7 39.7 L314.6 100.2 L314.9 162.8 Q316.2 194.5 282.8 193.3 L154.4 194.4 L28.1 194.8 Q5.5 193.8 6.2 171.9 L5.1 104.7 L6.4 41.3 Q3.6 6.6 41.3 7.8 Z" fill="#fbdee1" filter="url(#p6)"/></svg><div style="position:absolute;left:0px;top:0px;width:320px;height:200px;box-sizing:border-box;padding:28px 32px;display:flex;flex-direction:column;gap:6px;align-items:stretch"><p class="lab">休憩・交流</p><p class="sm" style="color:#4d4642">tint-moku</p></div></div></div>
+<div style="display:flex;flex-direction:row;gap:64px;align-items:flex-end">
+<div style="display:flex;flex-direction:column;gap:12px;width:620px"><p class="sm">HandLine（3px、少し波打つ）</p><svg width="620" height="12" viewBox="0 0 620 12" style="flex:none;display:block" aria-hidden="true"><path d="M2 5.5 Q103.3 6.2 206.7 5.7 Q310.0 6.5 413.3 6.3 Q514.7 4.1 618.0 4.8" fill="none" stroke="#352f2b" stroke-width="3" stroke-linecap="round"/></svg><p class="sm" style="padding-top:12px">点線の列挙（kei 2px）</p><div class="list"><div class="lr"><p class="txt">一人ずつ、どれか1つを書き込む</p></div></div></div>
+<div style="display:flex;flex-direction:row;gap:24px;align-items:flex-end"><svg width="200" height="200" viewBox="0 0 200 200" aria-label="チャット画面（揺れなし）" style="flex:none"><rect x="16" y="24" width="168" height="152" rx="14" fill="#ffffff" stroke="#352f2b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M16 52 H184" fill="none" stroke="#352f2b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="32" y="66" width="92" height="30" rx="14" fill="#ffffff" stroke="#352f2b" stroke-width="3"/><rect x="76" y="106" width="92" height="30" rx="14" fill="#ffffff" stroke="#352f2b" stroke-width="3"/><path d="M32 154 H168" fill="none" stroke="#352f2b" stroke-width="3" stroke-linecap="round"/></svg><svg width="200" height="200" viewBox="0 0 200 200" aria-label="チャット画面（揺れあり）" style="flex:none"><defs><filter id="h1" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter></defs><g filter="url(#h1)"><rect x="16" y="24" width="168" height="152" rx="14" fill="#ffffff" stroke="#352f2b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M16 52 H184" fill="none" stroke="#352f2b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="32" y="66" width="92" height="30" rx="14" fill="#ffffff" stroke="#352f2b" stroke-width="3"/><rect x="76" y="106" width="92" height="30" rx="14" fill="#ffffff" stroke="#352f2b" stroke-width="3"/><path d="M32 154 H168" fill="none" stroke="#352f2b" stroke-width="3" stroke-linecap="round"/></g></svg><p class="sm" style="width:200px">Wobble：同じ小道具（左）に揺れをかける（右）</p></div>
+<div style="position:relative;width:300px;height:220px"><svg class="blob" width="300" height="220" viewBox="0 0 300 220" style="left:0px;top:0px" aria-hidden="true"><path d="M291.3 107.1 C290.5 126.7 278.8 149.2 258.8 165.9 C238.8 182.5 201.1 201.9 171.1 207.1 C141.1 212.2 104.1 208.0 78.7 196.7 C53.2 185.3 27.4 159.8 18.5 138.7 C9.6 117.6 13.3 90.0 25.3 70.1 C37.3 50.2 67.6 29.7 90.5 19.3 C113.5 8.9 134.2 2.8 163.0 7.7 C191.9 12.5 242.2 31.8 263.6 48.3 C284.9 64.9 292.1 87.5 291.3 107.1 Z" fill="#fae7c8"/></svg><p class="sm" style="position:absolute;left:40px;top:90px;width:220px;text-align:center">Blob（キャラの後ろ）</p></div>
+</div>
+<div class="pg"><svg width="120" height="56" viewBox="0 0 120 56" style="position:absolute;left:0px;top:0px" aria-hidden="true"><path d="M113.6 25.3 C114.3 31.4 109.3 41.7 98.1 46.0 C86.8 50.3 60.6 52.3 46.0 51.1 C31.4 49.9 17.0 44.2 10.6 39.0 C4.2 33.8 1.6 25.5 7.6 19.9 C13.6 14.2 32.2 6.7 46.6 5.0 C61.0 3.2 82.7 6.0 93.9 9.4 C105.1 12.8 112.9 19.2 113.6 25.3 Z" fill="#f3eee6"/></svg><p style="position:absolute;left:0px;top:0px;width:120px;height:56px;display:flex;align-items:center;justify-content:center;font-family:'DotGothic16','Zen Maru Gothic',monospace;font-size:24px;letter-spacing:1px;color:#4d4642;margin:0px">03 / 12</p></div>
+</section>

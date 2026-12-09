@@ -1,0 +1,109 @@
+<!-- @dsCard group="AI同僚" width=1920 height=1080 subtitle="カンジ・ノリ・ヒヤリ。線で描いた淡い面の顔" -->
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=DotGothic16&display=swap"><style>*{box-sizing:border-box}html,body{margin:0;width:1920px;height:1080px;overflow:hidden}p,h1,h2,h3{margin:0}section{position:relative;width:1920px;height:1080px;overflow:hidden}/* Biz-Terrace コミュニティスライド — 紙の上に、色のにじみと手描きの線 */
+:root {
+  --washi: #fbfaf7; --sheet: #ffffff; --sunk: #f3eee6; --ink: #352f2b; --ink-2: #4d4642; --tan: #69625d;
+  --kei: #d6d0c9; --rule: #8c857d; --shu: #a6321e; --marker: #f2d19a;
+  --tint-lime: #dfeed5; --tint-kirari: #fae7c8; --tint-hyoi: #fee0d8; --tint-pico: #d9e8f9; --tint-moku: #fbdee1;
+  --font-maru: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', 'Noto Sans JP', sans-serif;
+  --font-dot: 'DotGothic16', 'Zen Maru Gothic', monospace;
+}
+body { font-family: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', 'Noto Sans JP', sans-serif; color: #352f2b; }
+section { background: #fbfaf7; padding: 64px 96px 128px; display: flex; flex-direction: column; gap: 48px; font-family: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', 'Noto Sans JP', sans-serif; font-weight: 500; color: #352f2b; letter-spacing: 0.04em; }
+
+/* 見出し：役割行（章番号・章名・進み具合）→ タイトル → メッセージ */
+.head { display: flex; flex-direction: column; gap: 24px; }
+.role { display: flex; flex-direction: row; align-items: center; gap: 16px; }
+.bar { width: 44px; height: 4px; border-radius: 2px; background: #352f2b; }
+.no { font-family: 'DotGothic16', 'Zen Maru Gothic', monospace; font-size: 24px; letter-spacing: 2px; color: #352f2b; line-height: 1.25; }
+.rname { font-size: 24px; font-weight: 700; letter-spacing: 0.08em; color: #69625d; line-height: 1.25; }
+.prog { display: flex; flex-direction: row; align-items: center; gap: 10px; padding-left: 12px; }
+.dot { width: 16px; height: 16px; border-radius: 9999px; border: 2px solid #352f2b; background: #fbfaf7; }
+.dot-done { width: 16px; height: 16px; border-radius: 9999px; border: 2px solid #352f2b; background: #352f2b; }
+.dot-now { width: 24px; height: 24px; border-radius: 9999px; border: 2px solid #352f2b; background: #a6321e; }
+.tt { display: flex; flex-direction: column; gap: 16px; }
+.title { font-family: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif; font-size: 64px; font-weight: 700; letter-spacing: 0.06em; line-height: 1.3; color: #352f2b; }
+.msg { font-size: 34px; font-weight: 500; letter-spacing: 0.05em; line-height: 1.5; color: #4d4642; }
+
+/* 動き：上から順に少し浮いて出る。キャラだけ、着地で少し縮んで戻る */
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0px); } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes land { 0% { opacity: 0; transform: translateY(-24px) scaleY(1.04); } 60% { opacity: 1; transform: translateY(0px) scaleY(0.94); } 100% { opacity: 1; transform: translateY(0px) scaleY(1); } }
+@keyframes peek { from { transform: translateY(60px); } to { transform: translateY(0px); } }
+.role { animation: fade .35s ease both; }
+.title { animation: rise .45s cubic-bezier(.22, 1, .36, 1) both; animation-delay: 60ms; }
+.msg { animation: rise .45s cubic-bezier(.22, 1, .36, 1) both; animation-delay: 140ms; }
+.a { animation: rise .45s cubic-bezier(.22, 1, .36, 1) both; animation-delay: calc(240ms + var(--i, 0) * 90ms); }
+.af { animation: fade .6s ease both; animation-delay: calc(240ms + var(--i, 0) * 90ms); }
+.chara { position: absolute; object-fit: contain; transform-origin: 50% 100%; animation: land .6s cubic-bezier(.22, 1, .36, 1) both; animation-delay: calc(300ms + var(--i, 0) * 90ms); }
+.peek { position: absolute; object-fit: contain; animation: peek .7s cubic-bezier(.22, 1, .36, 1) both; animation-delay: 500ms; }
+.fragment { opacity: 0; transform: translateY(12px); transition: opacity .35s ease, transform .45s cubic-bezier(.22, 1, .36, 1); }
+.fragment.visible { opacity: 1; transform: translateY(0px); }
+
+/* 足元：ページ番号は小さな面に載せる */
+.foot { position: absolute; left: 96px; bottom: 40px; width: 1440px; font-size: 24px; line-height: 1.4; color: #69625d; }
+.pg { position: absolute; right: 80px; bottom: 28px; width: 120px; height: 56px; display: flex; align-items: center; justify-content: center; font-family: 'DotGothic16', 'Zen Maru Gothic', monospace; font-size: 24px; letter-spacing: 1px; color: #4d4642; }
+.pg > svg { position: absolute; left: 0px; top: 0px; z-index: -1; }
+
+/* 図解の場：絵（SVG）と文字（HTML）を同じ座標で重ねる */
+.scene { position: relative; flex: none; }
+.scene > svg { position: absolute; left: 0px; top: 0px; overflow: visible; }
+.lb { position: absolute; margin: 0px; }
+.blob { position: absolute; overflow: visible; }
+.defs { position: absolute; width: 0px; height: 0px; overflow: hidden; }
+
+/* 文字 */
+.lab { font-size: 32px; font-weight: 700; line-height: 1.45; color: #352f2b; }
+.txt { font-size: 28px; font-weight: 500; line-height: 1.7; color: #4d4642; }
+.sm { font-size: 24px; font-weight: 500; line-height: 1.5; color: #69625d; }
+.dnum { font-family: 'DotGothic16', 'Zen Maru Gothic', monospace; font-size: 24px; letter-spacing: 2px; color: #69625d; line-height: 1.25; }
+.dtime { font-family: 'DotGothic16', 'Zen Maru Gothic', monospace; font-size: 28px; letter-spacing: 1px; color: #352f2b; line-height: 1; }
+.big { font-size: 44px; font-weight: 700; letter-spacing: 0.05em; line-height: 1.35; color: #352f2b; }
+
+
+/* にじみ面：角の不ぞろいな色の面。中身の役で色を決める */
+.pane { position: relative; isolation: isolate; padding: 36px 40px; display: flex; flex-direction: column; gap: 16px; }
+.pane > .bg { position: absolute; left: 0px; top: 0px; width: 100%; height: 100%; z-index: -1; overflow: visible; }
+
+/* 吹き出し（キャラの言葉） */
+.bubble { box-sizing: border-box; position: absolute; background: #ffffff; border: 3px solid #352f2b; border-radius: 26px; padding: 20px 30px; font-size: 30px; font-weight: 700; line-height: 1.5; color: #352f2b; }
+.ground { position: absolute; overflow: visible; }
+
+/* 罫で区切る列挙 */
+.list { display: flex; flex-direction: column; border-top: 2px dotted #d6d0c9; }
+.lr { display: flex; flex-direction: row; align-items: center; gap: 28px; padding: 20px 0; border-bottom: 2px dotted #d6d0c9; }
+.cols { flex: 1; display: flex; flex-direction: row; gap: 40px; }
+.c { flex: 1; display: flex; flex-direction: column; gap: 14px; }
+.c-first { flex: 1; display: flex; flex-direction: column; gap: 14px; }
+.num { width: 52px; height: 52px; border-radius: 9999px; background: #ffffff; border: 3px solid #352f2b; color: #352f2b; font-family: 'DotGothic16', 'Zen Maru Gothic', monospace; font-size: 26px; display: flex; align-items: center; justify-content: center; flex: none; }
+
+/* 手を動かす枚：クリア条件 */
+.chk { display: flex; flex-direction: row; align-items: flex-start; gap: 20px; padding: 12px 0; }
+.box { width: 32px; height: 32px; border: 3px solid #352f2b; border-radius: 7px; background: #ffffff; flex: none; margin-top: 6px; }
+
+/* 中扉（色の地） */
+.door { color: #352f2b; }
+.door-no { font-family: 'DotGothic16', 'Zen Maru Gothic', monospace; font-size: 128px; line-height: 1; color: #352f2b; }
+.door-kick { font-size: 24px; font-weight: 700; letter-spacing: 0.08em; color: #4d4642; line-height: 1.25; }
+.door-title { font-size: 76px; font-weight: 700; letter-spacing: 0.06em; line-height: 1.3; color: #352f2b; }
+.door-sub { font-size: 32px; font-weight: 500; letter-spacing: 0.02em; line-height: 1.6; color: #4d4642; }
+.door-rl { display: flex; flex-direction: column; }
+.door-ri { display: flex; flex-direction: row; align-items: center; gap: 36px; padding: 22px 0; border-bottom: 2px dotted #8c857d; }
+.door-time { width: 112px; flex: none; font-family: 'DotGothic16', 'Zen Maru Gothic', monospace; font-size: 28px; color: #4d4642; }
+.door-txt { flex: 1; font-size: 32px; font-weight: 700; color: #352f2b; }
+
+/* 表紙 */
+.cover-main { width: 960px; display: flex; flex-direction: column; gap: 28px; }
+.kicker { font-size: 28px; font-weight: 700; letter-spacing: 0.08em; color: #69625d; }
+.cover-title { font-size: 100px; font-weight: 700; letter-spacing: 0.04em; line-height: 1.3; color: #352f2b; }
+.cover-sub { font-size: 40px; font-weight: 700; letter-spacing: 0.05em; line-height: 1.55; color: #4d4642; }
+.meta { display: flex; flex-direction: column; gap: 4px; padding-top: 8px; }
+
+/* QR */
+.qr { background: #ffffff; border: 3px solid #352f2b; border-radius: 22px; padding: 16px; }
+.qr-ph { width: 220px; height: 220px; background: #f3eee6; border-radius: 8px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 24px; font-weight: 700; line-height: 1.4; color: #69625d; }
+
+/* 交流会の見本で足したもの */
+.mention { font-size: 48px; font-weight: 700; letter-spacing: 0.04em; line-height: 1.2; color: #352f2b; }
+.say { border: 3px solid #352f2b; border-radius: 22px; padding: 12px 22px; font-size: 28px; font-weight: 700; letter-spacing: 0.02em; line-height: 1.45; color: #352f2b; background: #ffffff; }
+.a,.af,.chara,.title,.msg,.role,.peek{animation:none !important}section > *:not(.blob):not(.ground):not(.chara):not(.peek):not(.lb):not(.pg):not(.foot):not(aside){position:relative}</style>
+<section><div class="head"><div class="role"><div class="bar"></div><p class="no">AI</p><p class="rname">AI同僚</p></div><div class="tt"><h2 class="title">AI同僚の顔</h2><p class="msg">線で描いた淡い面の顔。塗りのキャラ5体とは描き方を分ける</p></div></div><div class="cols" style="flex:none;gap:40px"><div class="c" style="align-items:center;gap:12px"><svg width="240" height="240" viewBox="0 0 200 200" role="img" aria-label="カンジ（幹事・まとめ係）" style="flex:none;display:block"><defs><filter id="g1" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="101" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter></defs><g filter="url(#g1)"><rect x="30" y="44" width="140" height="132" rx="48" fill="#fae7c8" stroke="#352f2b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M30 82 Q100 66 170 82" fill="none" stroke="#352f2b" stroke-width="14" stroke-linecap="round"/><path d="M30 82 Q100 66 170 82" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/><path d="M168 80 L188 64 M168 80 L192 92" fill="none" stroke="#352f2b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="80.0" cy="118" r="8" fill="#352f2b"/><circle cx="120.0" cy="118" r="8" fill="#352f2b"/><path d="M84 146 Q100 158 116 146" fill="none" stroke="#352f2b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></g></svg><p class="mention">＠カンジ</p><p class="lab">幹事・まとめ係</p><p class="sm">鉢巻・tint-kirari</p></div><div class="c" style="align-items:center;gap:12px"><svg width="240" height="240" viewBox="0 0 200 200" role="img" aria-label="ノリ（盛り上げ係）" style="flex:none;display:block"><defs><filter id="g2" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="102" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter></defs><g filter="url(#g2)"><path d="M100.0 32.0 L125.3 49.0 L155.2 54.8 L161.0 84.7 L178.0 110.0 L161.0 135.3 L155.2 165.2 L125.3 171.0 L100.0 188.0 L74.7 171.0 L44.8 165.2 L39.0 135.3 L22.0 110.0 L39.0 84.7 L44.8 54.8 L74.7 49.0 Z" fill="#fee0d8" stroke="#352f2b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="80.0" cy="100" r="8" fill="#352f2b"/><circle cx="120.0" cy="100" r="8" fill="#352f2b"/><path d="M74 122 Q100 156 126 122 Z" fill="#352f2b" stroke="#352f2b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M168 22 V46 M156 34 H180" fill="none" stroke="#352f2b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M24 160 V176 M16 168 H32" fill="none" stroke="#352f2b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></g></svg><p class="mention">＠ノリ</p><p class="lab">盛り上げ係</p><p class="sm">ギザギザの丸・tint-hyoi</p></div><div class="c" style="align-items:center;gap:12px"><svg width="240" height="240" viewBox="0 0 200 200" role="img" aria-label="ヒヤリ（現実チェック係）" style="flex:none;display:block"><defs><filter id="g3" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="103" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter></defs><g filter="url(#g3)"><path d="M100 26 C128 70 168 98 168 132 C168 166 138 184 100 184 C62 184 32 166 32 132 C32 98 72 70 100 26 Z" fill="#d9e8f9" stroke="#352f2b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M68 114 L90 106 M132 114 L110 106" fill="none" stroke="#352f2b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="80.0" cy="132" r="7" fill="#352f2b"/><circle cx="120.0" cy="132" r="7" fill="#352f2b"/><path d="M82 160 Q91 152 100 160 Q109 168 118 160" fill="none" stroke="#352f2b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M168 60 C176 74 180 80 180 88 C180 96 174 100 168 100 C162 100 156 96 156 88 C156 80 160 74 168 60 Z" fill="#ffffff" stroke="#352f2b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g></svg><p class="mention">＠ヒヤリ</p><p class="lab">現実チェック係</p><p class="sm">しずく・tint-pico</p></div></div><div style="display:flex;flex-direction:row;align-items:center;gap:18px"><svg width="76" height="76" viewBox="0 0 200 200" role="img" aria-label="ノリ（盛り上げ係）" style="flex:none;display:block"><defs><filter id="g4" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="102" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter></defs><g filter="url(#g4)"><path d="M100.0 32.0 L125.3 49.0 L155.2 54.8 L161.0 84.7 L178.0 110.0 L161.0 135.3 L155.2 165.2 L125.3 171.0 L100.0 188.0 L74.7 171.0 L44.8 165.2 L39.0 135.3 L22.0 110.0 L39.0 84.7 L44.8 54.8 L74.7 49.0 Z" fill="#fee0d8" stroke="#352f2b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="80.0" cy="100" r="8" fill="#352f2b"/><circle cx="120.0" cy="100" r="8" fill="#352f2b"/><path d="M74 122 Q100 156 126 122 Z" fill="#352f2b" stroke="#352f2b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M168 22 V46 M156 34 H180" fill="none" stroke="#352f2b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M24 160 V176 M16 168 H32" fill="none" stroke="#352f2b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></g></svg><p class="say">＠ノリ みんなの話にひとことずつコメントして</p><p class="sm" style="padding-left:16px">← 呼び方の例の横に、呼ばれる同僚の顔</p></div></section>

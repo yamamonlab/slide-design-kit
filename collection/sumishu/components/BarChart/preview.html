@@ -1,0 +1,19 @@
+<!-- @dsCard group="Chart" width=1920 height=660 subtitle="差の矢印と注記を、グラフの中に" -->
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><title>BarChart — preview</title><style>body{margin:0;background:var(--washi)} #root{padding:48px 96px} .cap{margin:0 0 16px;font-family:var(--font-gothic);font-size:24px;color:var(--tan)}</style></head>
+<body>
+<p class="cap" style="padding:48px 96px 0">問い合わせ件数（例、四半期、単位：件）</p>
+<div id="root" style="padding-top:0"></div>
+<script>
+  var S = window.Sumizu, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(S.BarChart, {
+    title: '問い合わせ件数の推移（例）', desc: '5四半期で、最後の四半期に前期より78件増えた',
+    width: 1136, height: 520, highlight: 4,
+    data: [{ label: '25年Q3', value: 120 }, { label: '25年Q4', value: 138 }, { label: '26年Q1', value: 160 }, { label: '26年Q2', value: 182 }, { label: '26年Q3', value: 260 }],
+    delta: { from: 3, to: 4, text: ['前期比', h('br', { key: 'b' }), '+78件'] },
+    notes: [{ x: 200, y: 112, w: 300, text: 'ここから増え始めた', from: [341, 164], to: [341, 204] }]
+  }));
+</script>
+</body>
+</html>
