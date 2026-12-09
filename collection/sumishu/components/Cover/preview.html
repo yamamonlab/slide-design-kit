@@ -1,0 +1,51 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><title>Cover</title>
+<style>
+  html, body { margin: 0; }
+  body { background: var(--washi); }
+  .cover { position: relative; width: 960px; height: 288px; overflow: hidden; background: var(--washi); }
+  .art { position: absolute; left: 480px; top: 0; width: 480px; height: 288px; }
+  .ink { fill: var(--ink); }
+  .shu { fill: var(--shu); }
+  .ai { fill: var(--ai); }
+  .kei { fill: var(--kei); }
+  .blk { rx: var(--radius-0); }
+  .wire { fill: none; stroke: var(--washi); stroke-width: 4; stroke-linejoin: round; }
+  .wire-shu { fill: none; stroke: var(--shu); stroke-width: 4; stroke-linejoin: round; }
+  .head { fill: var(--washi); }
+  .head-shu { fill: var(--shu); }
+  .text { position: absolute; left: 48px; bottom: 40px; max-width: 440px; }
+  .name { margin: 0; font-family: var(--font-mincho); font-weight: 700; font-size: 70px; line-height: 0.95; letter-spacing: -2px; color: var(--ink); }
+  .tag { margin: 16px 0 0; font-family: var(--font-gothic); font-size: 14px; line-height: 20px; color: var(--tan); }
+</style>
+</head>
+<body>
+<div class="cover">
+  <svg class="art" viewBox="0 0 480 288" aria-hidden="true">
+    <!--
+      blocks: ink 320×208 (space-8×10 by space-2×13), shu 144×96, ai 144×96 (space-6×3 by space-6×2), kei 208×64; corners radius-0
+      arrangement: one tall ink slab bleeding off the top with two satellites (shu above ai) bleeding off the right, a kei strip bleeding off the bottom
+      pattern: literal motif → orthogonal connectors with radius-elbow (12px) corners cut from the ink slab in washi, one continuing out in shu as the focal path ("焦点は1つ")
+      steps/radii: grid-unit 4px for every coordinate, gaps space-2 (16px), elbows radius-elbow 12px, arrowheads arrow-head 14px
+    -->
+    <rect class="ink blk" x="0" y="0" width="320" height="208"/>
+    <rect class="shu blk" x="336" y="0" width="144" height="96"/>
+    <rect class="ai blk" x="336" y="112" width="144" height="96"/>
+    <rect class="kei blk" x="0" y="224" width="208" height="64"/>
+    <path class="wire" d="M32 48 H108 Q120 48 120 60 V136 Q120 148 132 148 H206"/>
+    <polygon class="head" points="220,148 206,143 206,153"/>
+    <path class="wire" d="M32 104 H60 Q72 104 72 116 V168 Q72 180 84 180 H270"/>
+    <polygon class="head" points="284,180 270,175 270,185"/>
+    <path class="wire" d="M160 32 H252 Q264 32 264 44 V96"/>
+    <polygon class="head" points="264,110 259,96 269,96"/>
+    <path class="wire-shu" d="M272 232 H384 Q396 232 396 244 V288"/>
+  </svg>
+  <div class="text">
+    <h1 class="name">墨と朱の<br>図解スライド</h1>
+    <p class="tag">紙と墨に、朱をひとさし。図で語るためのスライド体系。</p>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,267 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+Mono:wght@400;700&display=swap");
+
+/* Biz Slides JP — slide components. Every value comes from tokens.css. */
+body { margin: 0; font-family: var(--font-sans); background: var(--surface); color: var(--ink); -webkit-font-smoothing: antialiased; font-feature-settings: "palt" 0; }
+.bs-num { font-variant-numeric: tabular-nums; }
+/* 改行：文節で折り返し、1〜2 文字だけ次行に残さない（ルール 06）。禁則は strict。 */
+.bs-slide, .bs-stage { line-break: strict; overflow-wrap: anywhere; }
+.bs-title, .bs-message, .bs-cover-title, .bs-cover-sub, .bs-divider-title, .bs-chart-title, .bs-compare-pane h3, .bs-feature h3, .bs-node, .bs-cycle-label, .bs-quad h3 { word-break: auto-phrase; text-wrap: balance; }
+.bs-list li, .bs-table td, .bs-flow-body, .bs-callout p, .bs-feature p, .bs-quad li { word-break: auto-phrase; text-wrap: pretty; }
+
+/* ── SlideFrame ─────────────────────────────────────────── */
+.bs-slide { position: relative; box-sizing: border-box; width: var(--slide-width); height: var(--slide-height); overflow: hidden;
+  padding: var(--slide-margin-top) var(--slide-margin-x) var(--slide-margin-bottom);
+  display: grid; grid-template-rows: auto 1fr auto; background: var(--surface); color: var(--ink); font-family: var(--font-sans); }
+.bs-head { padding-bottom: var(--space-3); border-bottom: 2px solid var(--line); margin-bottom: var(--space-6); max-width: 1560px; }
+.bs-head-full { max-width: none; }
+.bs-topic { display: flex; align-items: center; gap: var(--space-2); font-size: 24px; line-height: 1; font-weight: 700; letter-spacing: .02em; color: var(--key); margin: 0 0 var(--space-3); }
+.bs-topic-no { display: inline-flex; align-items: center; justify-content: center; min-width: 48px; height: 40px; padding: 0 var(--space-1); box-sizing: border-box;
+  background: var(--key); color: var(--on-key); font-variant-numeric: tabular-nums; }
+.bs-body-fill { display: grid; grid-template-rows: 1fr auto; gap: var(--space-4); }
+.bs-body-fill > .bs-grid { align-items: stretch; }
+.bs-body-fill > .bs-features { align-content: center; }
+.bs-panel-center { display: flex; flex-direction: column; justify-content: center; }
+.bs-list.bs-list-spread > li { margin-top: var(--space-6); } .bs-list.bs-list-spread > li:first-child { margin-top: 0; }
+.bs-panel { background: var(--surface-subtle); padding: var(--space-4); }
+.bs-panel-key { background: var(--surface-key); }
+.bs-panel h3 { margin: 0 0 var(--space-2); font-size: 32px; line-height: 1.5; font-weight: 700; }
+.bs-title { text-wrap: pretty; margin: 0; font-size: 48px; line-height: 1.4; font-weight: 700; letter-spacing: .01em; color: var(--ink); }
+.bs-message { text-wrap: pretty; margin: var(--space-2) 0 0; font-size: 32px; line-height: 1.5; font-weight: 700; letter-spacing: .01em; color: var(--key); }
+.bs-body { min-height: 0; font-size: 32px; line-height: 1.6; letter-spacing: .02em; }
+.bs-body-dense { font-size: 28px; }
+.bs-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-6); padding-top: var(--space-3);
+  font-size: 20px; line-height: 1.3; color: var(--ink-subtle); }
+.bs-source { margin: 0; max-width: 1280px; }
+.bs-page { display: flex; gap: var(--space-3); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bs-conf { position: absolute; top: var(--slide-margin-top); right: var(--slide-margin-x); font-size: 20px; line-height: 1; font-weight: 700;
+  letter-spacing: .02em; color: var(--ink); border: 2px solid var(--ink); padding: var(--space-1) var(--space-2); }
+.bs-grid { display: grid; grid-template-columns: repeat(12, var(--grid-column)); column-gap: var(--grid-gutter); row-gap: var(--space-4); align-items: start; }
+.bs-span-3 { grid-column: span 3; } .bs-span-4 { grid-column: span 4; } .bs-span-5 { grid-column: span 5; } .bs-span-6 { grid-column: span 6; }
+.bs-span-7 { grid-column: span 7; } .bs-span-8 { grid-column: span 8; } .bs-span-12 { grid-column: span 12; }
+.bs-mark { background: var(--marker); color: var(--ink); padding: 0 .1em; }
+.bs-em { color: var(--key); font-weight: 700; }
+
+/* ── TitleSlide ─────────────────────────────────────────── */
+.bs-cover { display: grid; grid-template-columns: 1040px 1fr; grid-template-rows: 1fr; padding: 0; }
+.bs-cover-text { display: flex; flex-direction: column; justify-content: space-between; padding: 120px 0 120px var(--slide-margin-x); }
+.bs-cover-to { margin: 0; font-size: 32px; line-height: 1.5; font-weight: 700; letter-spacing: .02em; }
+.bs-cover-title { margin: 0; font-size: 96px; line-height: 1.4; font-weight: 700; color: var(--ink); }
+.bs-cover-sub { margin: var(--space-3) 0 0; font-size: 40px; line-height: 1.5; font-weight: 700; letter-spacing: .01em; color: var(--ink-muted); }
+.bs-cover-meta { margin: 0; font-size: 32px; line-height: 1.6; letter-spacing: .02em; color: var(--ink); }
+.bs-cover-meta .bs-date { display: block; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.bs-cover-rule { width: 128px; height: 8px; background: var(--key); margin-bottom: var(--space-6); }
+.bs-cover-visual { position: relative; overflow: hidden; background: var(--surface-key); }
+.bs-cover-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.bs-cover-visual svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bs-cover-visual .k { fill: var(--key); } .bs-cover-visual .s { fill: var(--surface); } .bs-cover-visual .m { fill: var(--marker); } .bs-cover-visual .c2 { fill: var(--chart-3); }
+.bs-cover .bs-conf { right: var(--slide-margin-x); background: var(--surface); }
+
+/* ── SectionDivider ─────────────────────────────────────── */
+.bs-divider { background: var(--key); color: var(--on-key); display: flex; flex-direction: column; justify-content: center; gap: var(--space-3); padding: 0 var(--slide-margin-x); }
+.bs-divider-no { margin: 0; font-size: 128px; line-height: 1.2; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--on-key); }
+.bs-divider-title { margin: 0; font-size: 72px; line-height: 1.4; font-weight: 700; color: var(--on-key); }
+.bs-divider-note { margin: var(--space-2) 0 0; font-size: 32px; line-height: 1.6; color: var(--on-key); max-width: 1200px; }
+
+/* ── Agenda ─────────────────────────────────────────────── */
+.bs-agenda { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--line); }
+.bs-agenda li { display: grid; grid-template-columns: 120px 1fr auto; align-items: baseline; gap: var(--space-4);
+  padding: var(--space-4) var(--space-4); border-bottom: 2px solid var(--line); color: var(--ink-muted); font-size: 40px; line-height: 1.5; font-weight: 700; letter-spacing: .01em; }
+.bs-agenda .bs-agenda-no { font-variant-numeric: tabular-nums; }
+.bs-agenda .bs-agenda-page { font-size: 24px; font-weight: 400; font-variant-numeric: tabular-nums; }
+.bs-agenda li[aria-current="true"] { background: var(--surface-key); color: var(--ink); }
+.bs-agenda li[aria-current="true"] .bs-agenda-no { color: var(--key); }
+
+/* ── BulletList ─────────────────────────────────────────── */
+.bs-list { list-style: none; margin: 0; padding: 0; font-size: 32px; line-height: 1.6; letter-spacing: .02em; }
+.bs-list > li { position: relative; padding-left: 40px; margin-top: var(--space-2); }
+.bs-list > li::before { content: ""; position: absolute; left: 4px; top: .62em; width: 14px; height: 14px; background: var(--key); }
+.bs-list ul { list-style: none; margin: var(--space-1) 0 0; padding: 0; font-size: 28px; color: var(--ink-muted); }
+.bs-list ul > li { position: relative; padding-left: 36px; margin-top: var(--space-1); }
+.bs-list ul > li::before { content: ""; position: absolute; left: 6px; top: .78em; width: 16px; height: 3px; background: var(--ink-muted); }
+.bs-list-ordered { counter-reset: bs; }
+.bs-list-ordered > li { counter-increment: bs; padding-left: 64px; }
+.bs-list-ordered > li::before { content: counter(bs); width: 40px; height: 40px; top: .14em; left: 0; border-radius: var(--radius-full); color: var(--on-key);
+  font-size: 24px; line-height: 40px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
+
+/* ── DataTable ──────────────────────────────────────────── */
+.bs-table { width: 100%; border-collapse: collapse; font-size: 24px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.bs-table caption { caption-side: top; text-align: left; font-size: 24px; font-weight: 700; padding-bottom: var(--space-2); color: var(--ink); }
+.bs-table caption .bs-unit { font-weight: 400; color: var(--ink-subtle); margin-left: var(--space-2); }
+.bs-table th, .bs-table td { padding: var(--space-2) var(--space-3); text-align: left; vertical-align: top; }
+.bs-table thead th { background: var(--surface-subtle); font-weight: 700; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+.bs-table tbody td, .bs-table tbody th { border-bottom: 2px solid var(--line-subtle); }
+.bs-table tbody th { font-weight: 700; }
+.bs-table tbody tr:last-child > * { border-bottom: 2px solid var(--line); }
+.bs-table .bs-r { text-align: right; }
+.bs-table .bs-c { text-align: center; }
+.bs-table tr.bs-hl > * { background: var(--surface-key); font-weight: 700; }
+.bs-table tfoot td, .bs-table tfoot th { font-weight: 700; border-bottom: 2px solid var(--ink); }
+
+/* ── KpiCard ────────────────────────────────────────────── */
+.bs-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--grid-gutter); }
+.bs-kpi { border: 2px solid var(--line); border-radius: var(--radius-sm); padding: var(--space-4); display: grid; gap: var(--space-1); background: var(--surface); }
+.bs-kpi-label { font-size: 24px; line-height: 1.3; font-weight: 700; color: var(--ink-muted); }
+.bs-kpi-value { font-size: 128px; line-height: 1.2; font-weight: 700; color: var(--key); font-variant-numeric: tabular-nums; letter-spacing: 0; }
+.bs-kpi-unit { font-size: 40px; font-weight: 700; color: var(--ink); margin-left: var(--space-1); }
+.bs-delta { font-size: 24px; line-height: 1.3; font-weight: 700; font-variant-numeric: tabular-nums; }
+.bs-delta-up { color: var(--positive); } .bs-delta-down { color: var(--negative); } .bs-delta-flat { color: var(--ink-muted); }
+.bs-kpi-note { font-size: 20px; line-height: 1.3; color: var(--ink-subtle); }
+
+/* ── BarChart ───────────────────────────────────────────── */
+.bs-chart { font-size: 24px; line-height: 1.3; color: var(--ink); }
+.bs-chart-title { margin: 0 0 var(--space-1); font-size: 32px; line-height: 1.5; font-weight: 700; }
+.bs-chart-unit { margin: 0 0 var(--space-3); font-size: 20px; color: var(--ink-subtle); }
+.bs-legend { display: flex; flex-wrap: wrap; gap: var(--space-4); margin: 0 0 var(--space-2); padding: 0; list-style: none; font-size: 24px; color: var(--ink); }
+.bs-legend li { display: flex; align-items: center; gap: var(--space-1); }
+.bs-legend i { width: 24px; height: 24px; border-radius: 4px; display: inline-block; }
+.bs-chart svg { display: block; overflow: visible; }
+.bs-chart .grid { stroke: var(--line-subtle); stroke-width: 2; }
+.bs-chart .axis { stroke: var(--line); stroke-width: 2; }
+.bs-chart .tick { fill: var(--ink-muted); font-size: 24px; font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
+.bs-chart .val { fill: var(--ink); font-size: 24px; font-weight: 700; font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
+.bs-chart .s1 { fill: var(--chart-1); } .bs-chart .s2 { fill: var(--chart-2); } .bs-chart .s3 { fill: var(--chart-3); } .bs-chart .s4 { fill: var(--chart-4); } .bs-chart .sb { fill: var(--chart-base); }
+.bs-chart .ln1 { stroke: var(--chart-1); } .bs-chart .ln2 { stroke: var(--chart-2); } .bs-chart .lnb { stroke: var(--chart-base); }
+.bs-chart rect[data-tip]:hover { opacity: .85; }
+.bs-legend .s1 { background: var(--chart-1); } .bs-legend .s2 { background: var(--chart-2); } .bs-legend .s3 { background: var(--chart-3); } .bs-legend .s4 { background: var(--chart-4); } .bs-legend .sb { background: var(--chart-base); }
+
+/* ── Callout ────────────────────────────────────────────── */
+.bs-callout { display: grid; grid-template-columns: auto 1fr; gap: var(--space-3); align-items: start; padding: var(--space-3) var(--space-4);
+  border: 2px solid var(--key); border-radius: var(--radius-sm); background: var(--surface-key); font-size: 28px; line-height: 1.6; color: var(--ink); }
+.bs-callout-label { display: inline-flex; align-items: center; gap: var(--space-1); font-size: 24px; line-height: 1; font-weight: 700; padding: var(--space-1) var(--space-2);
+  border-radius: 4px; background: var(--key); color: var(--on-key); margin-top: 6px; white-space: nowrap; }
+.bs-callout p { margin: 0; }
+.bs-callout strong { font-weight: 700; }
+.bs-callout-caution { border-color: var(--caution); background: var(--caution-soft); }
+.bs-callout-caution .bs-callout-label { background: var(--caution); color: var(--surface); }
+.bs-callout-negative { border-color: var(--negative); background: var(--negative-soft); }
+.bs-callout-negative .bs-callout-label { background: var(--negative); color: var(--surface); }
+.bs-callout-positive { border-color: var(--positive); background: var(--positive-soft); }
+.bs-callout-positive .bs-callout-label { background: var(--positive); color: var(--surface); }
+
+/* ── ProcessFlow ────────────────────────────────────────── */
+.bs-flow { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--space-6); list-style: none; margin: 0; padding: 0; counter-reset: step; }
+.bs-flow > li { position: relative; counter-increment: step; border: 2px solid var(--line); display: flex; flex-direction: column; }
+.bs-flow > li + li::before { content: ""; position: absolute; left: -36px; top: 22px; border-left: 24px solid var(--key); border-top: 20px solid transparent; border-bottom: 20px solid transparent; }
+.bs-flow-head { background: var(--key); color: var(--on-key); font-size: 24px; line-height: 1; font-weight: 700; letter-spacing: .02em; padding: var(--space-3); }
+.bs-flow-head::before { content: "STEP " counter(step); display: block; font-size: 20px; margin-bottom: var(--space-1); font-variant-numeric: tabular-nums; }
+.bs-flow-body { padding: var(--space-3); font-size: 28px; line-height: 1.6; }
+.bs-flow-body p { margin: 0; }
+.bs-flow-when { margin-top: auto; padding: var(--space-2) var(--space-3); border-top: 2px solid var(--line-subtle); font-size: 20px; line-height: 1.3; color: var(--ink-subtle); font-variant-numeric: tabular-nums; }
+
+/* ── Comparison ─────────────────────────────────────────── */
+.bs-compare { display: grid; grid-template-columns: 1fr 96px 1fr; align-items: stretch; }
+.bs-compare-pane { padding: var(--space-4); }
+.bs-compare-pane h3 { margin: 0 0 var(--space-2); font-size: 32px; line-height: 1.5; font-weight: 700; }
+.bs-compare-asis { background: var(--surface-subtle); }
+.bs-compare-asis h3 { color: var(--ink-muted); }
+.bs-compare-tobe { background: var(--surface-key); border: 2px solid var(--key); }
+.bs-compare-tobe h3 { color: var(--key); }
+.bs-compare-arrow { display: flex; align-items: center; justify-content: center; }
+.bs-compare-arrow::before { content: ""; border-left: 40px solid var(--key); border-top: 36px solid transparent; border-bottom: 36px solid transparent; }
+.bs-compare .bs-list { font-size: 28px; }
+
+/* ── Roadmap ────────────────────────────────────────────── */
+.bs-road { display: grid; grid-template-columns: 360px repeat(12, 1fr); font-size: 24px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.bs-road > div { border-bottom: 2px solid var(--line-subtle); min-height: 64px; display: flex; align-items: center; position: relative; }
+.bs-road .bs-road-h { background: var(--surface-subtle); font-weight: 700; justify-content: center; border-bottom: 2px solid var(--ink); border-top: 2px solid var(--ink); min-height: 56px; }
+.bs-road .bs-road-h.bs-road-lbl { justify-content: flex-start; padding-left: var(--space-2); }
+.bs-road .bs-road-lbl { padding-left: var(--space-2); font-weight: 700; }
+.bs-road .bs-road-track { grid-column: span 12; background-image: linear-gradient(to right, var(--line-subtle) 2px, transparent 2px); background-size: calc(100% / 12) 100%; }
+.bs-road .bs-bar { position: absolute; top: 18px; height: 28px; background: var(--chart-1); border-radius: 4px; }
+.bs-road .bs-bar-plan { background: var(--chart-base); }
+.bs-road .bs-ms { position: absolute; top: 18px; width: 24px; height: 24px; margin-left: -12px; background: var(--key); transform: rotate(45deg); }
+.bs-road .bs-ms-lbl { position: absolute; top: 18px; margin-left: 24px; white-space: nowrap; font-weight: 700; color: var(--key); }
+.bs-road-legend { display: flex; gap: var(--space-4); margin-top: var(--space-3); font-size: 24px; color: var(--ink); }
+.bs-road-legend span { display: inline-flex; align-items: center; gap: var(--space-1); }
+.bs-road-legend i { display: inline-block; width: 40px; height: 20px; border-radius: 4px; background: var(--chart-1); }
+.bs-road-legend i.p { background: var(--chart-base); }
+.bs-road-legend i.m { width: 18px; height: 18px; border-radius: 0; transform: rotate(45deg); background: var(--key); margin: 0 4px; }
+
+/* ── Tag ────────────────────────────────────────────────── */
+.bs-tag { display: inline-flex; align-items: center; height: 40px; padding: 0 var(--space-2); border-radius: var(--radius-sm); font-size: 24px; line-height: 1; font-weight: 700; letter-spacing: .02em;
+  border: 2px solid var(--line); background: var(--surface-subtle); color: var(--ink); white-space: nowrap; }
+.bs-tag-done { background: var(--positive-soft); border-color: var(--positive); color: var(--positive); }
+.bs-tag-doing { background: var(--surface-key); border-color: var(--key); color: var(--key); }
+.bs-tag-hold { background: var(--caution-soft); border-color: var(--caution); color: var(--caution); }
+.bs-tag-risk { background: var(--negative-soft); border-color: var(--negative); color: var(--negative); }
+
+/* ── Features（並列の要点） ─────────────────────────── */
+.bs-features { display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: var(--grid-gutter); list-style: none; margin: 0; padding: 0; }
+.bs-feature { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--space-2); }
+.bs-feature-icon { width: 176px; height: 176px; border-radius: var(--radius-full); background: var(--key); display: grid; place-items: center; margin-bottom: var(--space-2); }
+.bs-feature-icon svg { width: 96px; height: 96px; fill: none; stroke: var(--on-key); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.bs-feature-icon .bs-feature-no { font-size: 72px; line-height: 1; font-weight: 700; color: var(--on-key); font-variant-numeric: tabular-nums; }
+.bs-feature h3 { margin: 0; font-size: 40px; line-height: 1.5; font-weight: 700; }
+.bs-feature p { margin: 0; font-size: 28px; line-height: 1.6; color: var(--ink-muted); max-width: 12em; }
+
+/* ── LogicTree（課題・要因の分解） ─────────────────────── */
+.bs-tree { display: flex; align-items: center; font-size: 28px; line-height: 1.4; }
+.bs-tree ul { list-style: none; margin: 0; padding: 0 0 0 64px; position: relative; display: flex; flex-direction: column; justify-content: center; gap: var(--space-2); }
+.bs-tree ul::before { content: ""; position: absolute; left: 0; top: 50%; width: 32px; border-top: 2px solid var(--line); }
+.bs-tree li { position: relative; display: flex; align-items: center; }
+.bs-tree li::before { content: ""; position: absolute; left: -32px; top: 50%; width: 32px; border-top: 2px solid var(--line); }
+.bs-tree li::after { content: ""; position: absolute; left: -32px; top: calc(-1 * var(--space-1)); bottom: calc(-1 * var(--space-1)); border-left: 2px solid var(--line); }
+.bs-tree li:first-child::after { top: 50%; }
+.bs-tree li:last-child::after { bottom: 50%; }
+.bs-tree li:only-child::after { display: none; }
+.bs-node { box-sizing: border-box; padding: var(--space-2) var(--space-3); border: 2px solid var(--line); background: var(--surface); font-weight: 700; flex: none; }
+.bs-node-root { width: 360px; background: var(--key); border-color: var(--key); color: var(--on-key); font-size: 32px; padding: var(--space-4) var(--space-3); }
+.bs-node-l1 { width: 440px; background: var(--surface-key); border-color: var(--key); }
+.bs-node-l2 { width: 640px; font-weight: 400; }
+.bs-node-hl { background: var(--marker); }
+
+/* ── Matrix2x2（ポジショニング・優先度） ──────────────── */
+.bs-matrix { display: grid; grid-template-columns: 64px 1fr 1fr; grid-template-rows: 1fr 1fr 64px; gap: var(--space-1); font-size: 24px; line-height: 1.4; height: 100%; }
+.bs-axis-y { grid-row: 1 / 3; writing-mode: vertical-rl; display: flex; justify-content: space-between; align-items: center; font-weight: 700; color: var(--ink-muted); border-right: 2px solid var(--line); padding-right: var(--space-1); }
+.bs-axis-x { grid-column: 2 / 4; display: flex; justify-content: space-between; align-items: center; font-weight: 700; color: var(--ink-muted); border-top: 2px solid var(--line); padding-top: var(--space-1); }
+.bs-axis-y b, .bs-axis-x b { color: var(--ink); font-size: 28px; }
+.bs-quad { background: var(--surface-subtle); padding: var(--space-3); display: flex; flex-direction: column; gap: var(--space-1); }
+.bs-quad h3 { margin: 0; font-size: 28px; line-height: 1.4; font-weight: 700; }
+.bs-quad ul { margin: 0; padding: 0 0 0 1.2em; color: var(--ink); }
+.bs-quad-key { background: var(--surface-key); outline: 2px solid var(--key); outline-offset: -2px; }
+.bs-quad-key h3 { color: var(--key); }
+
+/* ── Cycle（PDCA などの循環） ──────────────────────────── */
+.bs-cycle svg { display: block; overflow: visible; }
+.bs-cycle .ring { fill: none; stroke: var(--line); stroke-width: 4; }
+.bs-cycle .arrow { fill: var(--line); }
+.bs-cycle .node { fill: var(--surface-key); stroke: var(--key); stroke-width: 2; }
+.bs-cycle .node-key { fill: var(--key); }
+.bs-cycle .letter { fill: var(--key); font: 700 56px/1 var(--font-sans); }
+.bs-cycle .node-key + .letter, .bs-cycle .letter-on { fill: var(--on-key); }
+.bs-cycle .bs-cycle-label { fill: var(--ink); font: 700 28px/1 var(--font-sans); }
+
+/* ── OrgChart（体制図） ─────────────────────────────────── */
+.bs-org { display: flex; flex-direction: column; align-items: center; font-size: 28px; line-height: 1.4; }
+.bs-org ul { list-style: none; margin: 0; padding: 64px 0 0; display: flex; justify-content: center; gap: var(--space-4); position: relative; }
+.bs-org li { position: relative; display: flex; flex-direction: column; align-items: center; }
+.bs-org ul ul { padding-top: 64px; }
+.bs-org li > ul::before { content: ""; position: absolute; top: 0; left: 50%; height: 32px; border-left: 2px solid var(--line); }
+.bs-org ul > li::before { content: ""; position: absolute; top: -32px; left: 50%; height: 32px; border-left: 2px solid var(--line); }
+.bs-org ul > li::after { content: ""; position: absolute; top: -32px; left: calc(-1 * var(--space-2)); right: calc(-1 * var(--space-2)); border-top: 2px solid var(--line); }
+.bs-org ul > li:first-child::after { left: 50%; }
+.bs-org ul > li:last-child::after { right: 50%; }
+.bs-org ul > li:only-child::after { display: none; }
+.bs-org > ul { padding-top: 0; } .bs-org > ul > li::before, .bs-org > ul > li::after { display: none; }
+.bs-org-box { box-sizing: border-box; min-width: 420px; border: 2px solid var(--line); background: var(--surface); text-align: center; }
+.bs-org-role { display: block; padding: var(--space-2) var(--space-3); background: var(--surface-subtle); font-weight: 700; border-bottom: 2px solid var(--line); }
+.bs-org-name { display: block; padding: var(--space-2) var(--space-3); color: var(--ink-muted); }
+.bs-org-box-key { border-color: var(--key); }
+.bs-org-box-key .bs-org-role { background: var(--key); color: var(--on-key); border-color: var(--key); }
+.bs-org-side { display: inline-block; margin: 0 var(--space-1) 0 0; padding: 2px var(--space-1); border: 2px solid currentColor; font-size: 24px; line-height: 1.2; vertical-align: 2px; }
+
+/* ── LayoutGrid（レイアウトの型の一覧） ───────────────── */
+.bs-layouts { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-6) var(--space-4); }
+.bs-layout { margin: 0; }
+.bs-layout-thumb { position: relative; aspect-ratio: 16 / 9; background: var(--surface); border: 2px solid var(--line); }
+.bs-layout-thumb i { position: absolute; display: block; background: var(--surface-subtle); }
+.bs-layout-thumb i.h { background: var(--ink); } .bs-layout-thumb i.t { background: var(--key); } .bs-layout-thumb i.f { background: var(--surface-key); }
+.bs-layout-thumb i.r { background: var(--line-subtle); }
+.bs-layout figcaption { margin-top: var(--space-2); font-size: 24px; line-height: 1.4; font-weight: 700; }
+.bs-layout figcaption span { display: block; font-weight: 400; color: var(--ink-muted); font-size: 20px; }
+
+/* HTML 版スライドで操作部品を置く場合の DADS フォーカス */
+.bs-slide a:focus-visible, .bs-slide button:focus-visible { outline: 4px solid var(--focus-inner); outline-offset: 2px; box-shadow: 0 0 0 8px var(--focus); }
+
+/* preview helper: a card that shows one component at slide scale */
+.bs-stage { padding: var(--space-6); background: var(--surface); }

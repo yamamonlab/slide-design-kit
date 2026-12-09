@@ -1,0 +1,58 @@
+/* Biz-Terrace.ai スライド — generated from tokens.json */
+:root, [data-theme="paper"] {
+  --washi: #fbfaf7; /* スライドの地。純白は地に使わない。紙目（README）を重ねる。 */
+  --sheet: #ffffff; /* 紙の物の面（資料、画面の中、吹き出し、記入シート）。 */
+  --sunk: #f4f1ea; /* 窓の上部の帯、沈めた面、運営側の区間。 */
+  --ink: #1a1a18; /* 墨。見出し・図の線・人物・塗りの箱。washi の上で約16:1。 */
+  --ink-2: #3d3b36; /* 本文、メッセージ、ページ番号。washi の上で約11:1。 */
+  --tan: #6b6862; /* 注記・出所・役割行・足元。washi の上で約5.4:1。読ませる文字はここまで。 */
+  --usu: #9a968d; /* 淡墨。罫寄りの飾りだけ。読ませる文字に使わない（約2.8:1）。 */
+  --kei: #d8d2c5; /* 罫（2px）。列挙の区切り、引用の下の罫、紙の縁。 */
+  --kei-2: #e6e2d9; /* 薄い罫。地に近い区切り。 */
+  --shu: #a6321e; /* 朱＝「型」だけ（Skill・マニュアル・テンプレート・判、見出しの中の「型」の語）。1枚で面として塗るのは1か所まで。washi の上で6.4:1。 */
+  --shu-bg: #f6e9e5; /* 型の紙の地（ごく薄い朱）。変わった行だけに敷く。 */
+  --chara-lime: #6d8b57; /* キャラ「ライム」（くすんだ若竹）の体だけ。図・文字・面に使わない。 */
+  --chara-kirari: #c9973a; /* キャラ「キラリ」（黄土）の体だけ。図・文字・面に使わない。 */
+  --chara-hyoi: #b5543b; /* キャラ「ヒョイ」（弁柄）の体だけ。型の朱（shu）の代わりにしない。 */
+  --chara-pico: #3d5a78; /* キャラ「ピコ」（藍鼠）の体だけ。図・文字・面に使わない。 */
+  --chara-moku: #c9878f; /* キャラ「モクモグ」（灰桜）の体だけ。図・文字・面に使わない。 */
+}
+:root {
+  --margin-x: 120px; /* 版面の左右。見出し・図・足元はこの内側。 */
+  --margin-top: 64px; /* 見出し（役割行）の上端。 */
+  --foot-bottom: 34px; /* 足元の行の下端からの距離。 */
+  --gap-role-title: 22px; /* 役割行と見出しの間。 */
+  --gap-box: 24px; /* 並べる箱・札どうしの間。 */
+  --role-rule: 44px; /* 役割行の頭の短い罫の長さ（太さは stroke-thin）。 */
+  --stroke: 3px; /* 図の線と枠（箱・矢印・人物まわりの線）。角は立てる。 */
+  --stroke-thin: 2px; /* 罫、引用の上の墨の罫、役割行の短い罫。 */
+  --stroke-seal: 4px; /* 型（朱）の枠だけ。 */
+  --chara-line: 3px; /* キャラが立つ・のぞく墨の線（スライド実寸）。図の線と同じ太さ。 */
+  --radius-square: 0; /* 枠・札・引用・紙の物。角は立てる。 */
+  --radius-window: 8px; /* 画面（窓）だけの角丸。窓であることの印。 */
+  --radius-chara: 32px; /* キャラの体の角丸（ピコ）。図の部品には使わない。 */
+  --font-mincho: "Zen Old Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  --font-gothic: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --font-mono: "IBM Plex Mono", "SF Mono", Menlo, Consolas, monospace;
+  --font-brush: "Yuji Syuku", "Zen Old Mincho", serif;
+  --text-cover-kicker: 700 26px/1 var(--font-gothic); /* 表紙の左上。「Biz-Terrace.ai 勉強会・初心者向け（例）」。日付は page-no の書体で続ける。 */
+  --text-cover-lead: 700 50px/1.28 var(--font-mincho); /* 表紙タイトルの上の1行（何が良くなるか）。色は ink-2。 */
+  --text-cover-title: 900 82px/1.28 var(--font-mincho); /* 表紙のタイトルだけ。2行まで。「型」に当たる語だけ朱。 */
+  --text-cover-sub: 700 34px/1.5 var(--font-gothic); /* 表紙の約束の1文。 */
+  --text-cover-note: 500 26px/1.5 var(--font-gothic); /* 表紙の補足。色は tan。 */
+  --text-cover-meta: 500 23px/1 var(--font-gothic); /* 会場・対象。区切りは kei の縦罫。色は ink-2。 */
+  --text-section-title: 400 120px/1.3 var(--font-brush); /* 区切りスライドの大きな一語（筆文字）。サイトのヒーローと同じ書体。区切り以外に使わない。 */
+  --text-closing-big: 700 70px/1.5 var(--font-mincho); /* 締めの言葉。強調語は900、前置きは44pxの tan。 */
+  --text-role: 700 22px/1 var(--font-gothic); /* 役割行。44pxの墨の短い罫に続けて「区分（ink） トピック（tan）」。 */
+  --text-title: 600 56px/1.36 var(--font-mincho); /* 見出し＝この面の主張を明朝で言い切る。2行まで。強調は900、型の語だけ朱。 */
+  --text-message: 700 34px/1.5 var(--font-gothic); /* 見出しが短い名詞のときだけ、その下に置く言い切りの1文。色は ink-2。 */
+  --text-foot: 500 20px/1.3 var(--font-gothic); /* 足元の左：出所・注記・「例」「イメージ」の明記。色は tan。 */
+  --text-page-no: 500 20px/1.3 var(--font-mono); /* 足元の右：ページ番号「03 / 24」。色は ink-2。 */
+  --text-fig-xl: 700 58px/1.25 var(--font-mincho); /* 図の中の大きな言葉（式の答え、段の名前）。 */
+  --text-fig-large: 700 42px/1.3 var(--font-mincho); /* 図の区画の大きな見出し、番号の横の言葉。 */
+  --text-fig-heading: 700 32px/1.3 var(--font-gothic); /* 区画の見出し。 */
+  --text-fig-body: 500 27px/1.5 var(--font-gothic); /* 図の本文。 */
+  --text-fig-note: 500 22px/1.4 var(--font-gothic); /* 図の注記。色は tan。図の本文より小さくしない場面では使わない。 */
+  --text-quote: 600 31px/1.55 var(--font-mincho); /* 引用の本文。各枚1本・最後の段に。強調は900。 */
+  --text-quote-cite: 500 20px/1.5 var(--font-gothic); /* 引用の出所（右寄せ）。名前は700の ink-2、所属と「趣旨」は tan。 */
+}

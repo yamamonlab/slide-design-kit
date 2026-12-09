@@ -1,0 +1,19 @@
+{
+  "v": 3,
+  "layout": "files",
+  "title": "行政デザインスライド",
+  "namespace": "GyoseiDesign",
+  "libraries": [],
+  "sections": {},
+  "groups": [],
+  "assetGroups": {},
+  "blobs": {},
+  "docs": {
+    "readme": "README.md",
+    "sections": [
+      "diagram.md",
+      "layout.md",
+      "rules.md"
+    ]
+  }
+}

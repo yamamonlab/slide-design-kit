@@ -1,0 +1,29 @@
+<!-- @dsCard group="Diagram" width=1920 height=700 subtitle="ゾーン・直角の接続線・焦点" -->
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><title>Diagram — preview</title><style>body{margin:0;background:var(--washi)} #root{padding:64px 96px}</style></head>
+<body>
+<div id="root"></div>
+<script>
+  var S = window.Sumizu, h = React.createElement;
+  function lane(prefix, y, names, variants) {
+    return names.map(function (n, i) {
+      return { id: prefix + i, x: 208 + i * 344, y: y, w: 280, h: 112, name: n[0], sub: n[1], variant: variants[i] };
+    });
+  }
+  var before = lane('a', 72, [['会議メモを読む', '30分'], ['要点を書き出す', '20分'], ['文章に整える', '20分'], ['共有する', '5分']], []);
+  var after = lane('b', 336, [['会議メモを貼る', '1分'], ['AIが要点を出す', '2分'], ['自分で確認', '10分'], ['共有する', '5分']], [null, 'ai', 'focal', null]);
+  var edges = [];
+  [before, after].forEach(function (lanes, li) {
+    for (var i = 0; i < 3; i++) edges.push({ from: lanes[i].id, to: lanes[i + 1].id, tone: (li === 1 && i === 1) ? 'shu' : 'ink' });
+  });
+  ReactDOM.createRoot(document.getElementById('root')).render(h(S.Diagram, {
+    id: 'minutes-compare', width: 1728, height: 520,
+    title: '議事録づくりの、これまでと今', desc: '4つの工程のうち、要点出しをAIに任せ、人は確認に時間を使うようになった比較図。',
+    zones: [{ x: 0, y: 0, w: 1728, h: 248, label: 'これまで' }, { x: 0, y: 264, w: 1728, h: 248, label: '今' }],
+    nodes: before.concat(after), edges: edges,
+    legend: [{ box: 'ai', label: 'AIが担う工程' }, { box: 'focal', label: '焦点：人が確認する' }, { tone: 'shu', label: '変わった流れ' }]
+  }));
+</script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+/* Biz Slides JP — generated from tokens.json */
+:root, [data-theme="light"] {
+  --surface: {'light': '#ffffff', 'dark': '#1a1a1a'}; /* スライドの地色。標準は白（Solid White）、ダークはGray-900。 */
+  --surface-subtle: {'light': '#f2f2f2', 'dark': '#333333'}; /* 表のヘッダー、比較パネルの「現状」側、補足ボックスの地（Gray-50 / Gray-800）。 */
+  --surface-key: {'light': '#e8f1fe', 'dark': '#000071'}; /* 強調パネル・表の注目行・目次の現在地の地（Blue-50 / Blue-1100）。上に載せる文字はinkかkey。 */
+  --ink: {'light': '#1a1a1a', 'dark': '#ffffff'}; /* 本文・見出しの文字色。surface、surface-subtle、surface-key、markerの上で使用（15:1以上）。 */
+  --ink-muted: {'light': '#4d4d4d', 'dark': '#cccccc'}; /* 補足文・ラベル・目次の非選択項目（Gray-700 / Gray-200）。surface、surface-subtle、surface-keyの上で7:1以上。 */
+  --ink-subtle: {'light': '#666666', 'dark': '#b3b3b3'}; /* 出典・注記・ページ番号（Gray-600 / Gray-300）。surfaceとsurface-subtleの上で5:1以上。これより薄い灰色を文字に使わない。 */
+  --key: {'light': '#0017c1', 'dark': '#9db7f9'}; /* キーカラー（DADS既定のBlue-900 / ダークはBlue-300）。トピックラベル・強調語・番号・中扉の地。surface、surface-subtle、surface-keyの上で文字として6:1以上。 */
+  --on-key: {'light': '#ffffff', 'dark': '#1a1a1a'}; /* keyの塗りの上に載せる文字（中扉、プロセスの見出し帯）。白固定にせずこのトークンを使う。 */
+  --line: {'light': '#949494', 'dark': '#7f7f7f'}; /* 意味を持つ罫線・枠線（Gray-420 / Gray-500）。surfaceに対して3:1以上。surface-subtleの上の枠にはink-subtleを使う。 */
+  --line-subtle: {'light': '#e6e6e6', 'dark': '#333333'}; /* 表の行区切り・グラフの目盛線など装飾的な線（Gray-100 / Gray-800）。これだけで区別を伝えない。 */
+  --positive: {'light': '#197a4b', 'dark': '#71c598'}; /* 改善・達成（DADS Success-2 = Green-800 / Green-300）。文字としてsurface、surface-subtle、positive-softの上で使用。必ず▲ や「達成」などの語を添える。 */
+  --positive-soft: {'light': '#e6f5ec', 'dark': '#0c472a'}; /* 「済」タグ・達成ボックスの地（Green-50 / Green-1000）。上の文字はpositiveかink。 */
+  --negative: {'light': '#ce0000', 'dark': '#ff9696'}; /* 悪化・リスク・未達（DADS Error-2 = Red-900 / Red-300）。文字としてsurface、surface-subtle、negative-softの上で使用。必ず▼ や「リスク」などの語を添える。 */
+  --negative-soft: {'light': '#fdeeee', 'dark': '#620000'}; /* 「要対応」タグ・リスクボックスの地（Red-50 / Red-1200）。上の文字はnegativeかink。 */
+  --caution: {'light': '#ac3e00', 'dark': '#ffa66d'}; /* 注意・保留（Orange-900 / Orange-300）。DADS Warning-Orange-2（Orange-800）はsurface-subtle上で4.5:1を割るため1段濃くしている。文字としてsurface、surface-subtle、caution-softの上で使用。 */
+  --caution-soft: {'light': '#ffeee2', 'dark': '#541e00'}; /* 注意ボックス・「保留」タグの地（Orange-50 / Orange-1200）。上の文字はcautionかink。 */
+  --marker: {'light': '#fff0b3', 'dark': '#604b00'}; /* 蛍光ペン風の語句強調の地（Yellow-100 / Yellow-1200）。上の文字はinkのみ。1スライド1箇所まで。 */
+  --chart-1: {'light': '#264af4', 'dark': '#4979f5'}; /* グラフ系列1（主系列・自社・当年。Blue-700 / Blue-500）。 */
+  --chart-2: {'light': '#fb5b01', 'dark': '#e25100'}; /* グラフ系列2（比較対象・競合。Orange-600 / Orange-700）。 */
+  --chart-3: {'light': '#008bf2', 'dark': '#0877d7'}; /* グラフ系列3（Light Blue-600 / Light Blue-700）。 */
+  --chart-4: {'light': '#1d8b56', 'dark': '#259d63'}; /* グラフ系列4（Green-700 / Green-600）。5系列目以降は作らずchart-baseの「その他」にまとめる。 */
+  --chart-base: {'light': '#949494', 'dark': '#7f7f7f'}; /* 前年・計画・その他など背景として比べる系列（Gray-420 / Gray-500）。 */
+  --focus: {'light': '#ffd43d', 'dark': '#ffd43d'}; /* HTML版スライドの操作部品のフォーカスリング（DADS Yellow-300）。focus-innerの黒と二重にする。DADSの規定どおり変更しない。 */
+  --focus-inner: {'light': '#000000', 'dark': '#000000'}; /* フォーカスリングの内側の黒（DADS Black）。 */
+}
+:root {
+  --space-1: 8px; /* ラベルと数値、見出しとその直下の補足など、強く関係する要素の間。 */
+  --space-2: 16px; /* 箇条書きの項目間、タグの左右パディング。 */
+  --space-3: 24px; /* パネルの内側パディング、トピックラベル・タイトル・メッセージラインの間。 */
+  --space-4: 32px; /* パネル同士の間隔、本文ブロックの段落間。 */
+  --space-6: 48px; /* グリッドのガター。ヘッダー罫線と本文の間。 */
+  --space-8: 64px; /* 見出し群と本文群など、関係の薄いブロックの間。 */
+  --space-12: 96px; /* スライドの左右余白。 */
+  --radius-none: 0; /* 既定。表・グラフ・パネル・プロセスは角丸なし。 */
+  --radius-sm: 8px; /* タグ・注意ボックス・KPIカード（DADS角丸スモール）。 */
+  --radius-md: 16px; /* スクリーンショットや写真の枠のみ。 */
+  --radius-full: 9999px; /* 番号の丸囲み・マイルストーンの点。 */
+  --slide-width: 1920px; /* スライドの幅。PowerPointでは33.867cm（ワイド画面16:9）に相当。 */
+  --slide-height: 1080px; /* スライドの高さ。 */
+  --slide-margin-x: 96px; /* 左右の余白。本文領域は1728px。 */
+  --slide-margin-top: 72px; /* 上余白（トピックラベルの上端）。 */
+  --slide-margin-bottom: 48px; /* 下余白（フッターの下端）。 */
+  --grid-column: 100px; /* 1カラムの幅（12カラム）。 */
+  --grid-gutter: 48px; /* カラム間のガター。表・注記の24pxの2倍（DADSのガター原則）。 */
+  --font-sans: "Noto Sans JP", "BIZ UDPGothic", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  --font-mono: "Noto Sans Mono", "BIZ UDGothic", Consolas, monospace;
+  --text-dsp-96B-140: 700 96px/1.4 var(--font-sans); /* 表紙のタイトル（48pt相当）。2行まで。 */
+  --text-dsp-72B-140: 700 72px/1.4 var(--font-sans); /* 中扉の章タイトル（36pt相当）。 */
+  --text-num-128B-120: 700 128px/1.2 var(--font-sans); /* KPIの主数値・中扉の章番号。等幅数字（tabular-nums）で組む。 */
+  --text-std-48B-140: 700 48px/1.4 var(--font-sans); /* スライドタイトル（論点を短い名詞句で、24pt相当）。1行に収める。 */
+  --text-std-40B-150: 700 40px/1.5 var(--font-sans); /* 表紙のサブタイトル、中見出し（20pt相当）。 */
+  --text-std-32B-150: 700 32px/1.5 var(--font-sans); /* メッセージライン（タイトル直下の結論1文、key色、16pt相当）。パネル・カードの見出し、目次項目にも使う。 */
+  --text-std-32N-160: 400 32px/1.6 var(--font-sans); /* 投影用の本文・箇条書き（16pt相当）。投影資料の最小本文サイズ。 */
+  --text-std-28N-160: 400 28px/1.6 var(--font-sans); /* 配布用・読む資料の本文（14pt相当）。投影では使わない。 */
+  --text-dns-24B-130: 700 24px/1.3 var(--font-sans); /* 表のヘッダー・グラフの軸見出し（12pt相当）。 */
+  --text-dns-24N-130: 400 24px/1.3 var(--font-sans); /* 表のセル・グラフの目盛・凡例（12pt相当）。 */
+  --text-dns-20N-130: 400 20px/1.3 var(--font-sans); /* 出典・注記・ページ番号のみ（10pt相当）。資料全体の最小サイズで、これより小さい文字は使わない。 */
+  --text-oln-24B-100: 700 24px/1 var(--font-sans); /* トピックラベル、タグ、プロセスの見出し帯など1行で収まるUI文字。 */
+  --text-oln-20B-100: 700 20px/1 var(--font-sans); /* 機密区分の表示。 */
+  --text-mono-24N-150: 400 24px/1.5 var(--font-mono); /* コード・コマンド・型番の表記。 */
+}

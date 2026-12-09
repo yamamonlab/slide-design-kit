@@ -1,0 +1,42 @@
+<!-- @dsCard group="レイアウト" height=300 -->
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><title>OnePager</title>
+<style>
+html,body{margin:0;background:var(--surface);font-family:var(--font-sans);}
+.s{width:480px;padding:14px 24px;box-sizing:border-box;}
+.top{display:flex;justify-content:space-between;align-items:flex-start;}
+.lab{display:flex;gap:4px;align-items:center;}
+.lab b{background:var(--key);color:var(--on-key);font-size:9px;padding:1px 4px;}
+.lab span{color:var(--key);font-size:9px;font-weight:700;}
+.no{border:1px solid var(--ink);font-size:9px;font-weight:700;padding:1px 6px;color:var(--ink);}
+h1{margin:4px 0 0;font-size:16px;color:var(--ink);}
+.m{margin:2px 0 0;font-size:11px;font-weight:700;color:var(--key);}
+.r{height:2px;background:var(--ink);margin-top:4px;}
+.f{display:flex;border:1px solid var(--line);margin-top:5px;height:20px;}
+.f div{border-left:1px solid var(--line);} .f div:first-child{border-left:none;}
+.g{display:grid;grid-template-columns:1fr 1fr 1fr;column-gap:12px;margin-top:5px;position:relative;}
+.b{border:1px solid var(--line);height:72px;}
+.h{background:var(--key);color:var(--on-key);font-size:8px;font-weight:700;padding:2px 4px;}
+.h.s2{background:var(--surface-key);color:var(--key);}
+.l{height:3px;background:var(--line-subtle);margin:5px 4px 0;}
+.tri{position:absolute;top:30px;width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:5px solid var(--key);}
+</style></head><body>
+<div class="s">
+<div class="top"><div class="lab"><b>01</b><span>事業概要</span></div><span class="no">資料1</span></div>
+<h1>「〇〇」の概要</h1>
+<p class="m">1枚の結論を1文で</p>
+<div class="r"></div>
+<div class="f"><div style="width:34%"></div><div style="width:23%"></div><div style="width:13%"></div><div style="flex:1"></div></div>
+<div class="g">
+<div class="b"><div class="h">現状・課題</div><div class="l"></div><div class="l"></div><div class="l"></div></div>
+<div class="b"><div class="h">取組の方向性</div><div class="l"></div><div class="l"></div><div class="l"></div></div>
+<div class="b"><div class="h">内容</div><div class="l"></div><div class="l"></div><div class="l"></div></div>
+<span class="tri" style="left:139px;"></span><span class="tri" style="left:283px;"></span>
+</div>
+<div class="g">
+<div class="b"><div class="h s2">予算</div><div class="l"></div><div class="l"></div></div>
+<div class="b"><div class="h s2">期待される効果</div><div class="l"></div><div class="l"></div></div>
+<div class="b"><div class="h s2">内容の詳細</div><div class="l"></div><div class="l"></div></div>
+</div>
+</div>
+</body></html>

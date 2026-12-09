@@ -1,0 +1,34 @@
+<!-- @dsCard height=288 -->
+<div class="cv">
+  <style>
+    .cv{position:relative;width:960px;height:288px;background:var(--washi);overflow:hidden}
+    .art{position:absolute;left:0;top:0}
+    .ink{fill:var(--ink)} .hyoi{fill:var(--chara-hyoi)} .pico{fill:var(--chara-pico)}
+    .lime{fill:var(--chara-lime)} .kirari{fill:var(--chara-kirari)}
+    .r-chara{rx:var(--radius-chara)}
+    .line{stroke:var(--ink);stroke-width:var(--chara-line);stroke-linecap:round}
+    .kei{stroke:var(--kei);stroke-width:1}
+    .txt{position:absolute;left:48px;bottom:40px;width:420px}
+    .name{font-family:var(--font-mincho);font-weight:700;font-size:60px;line-height:.95;white-space:nowrap;color:var(--ink)}
+    .tag{margin-top:16px;font-family:var(--font-gothic);font-size:14px;color:var(--tan)}
+  </style>
+  <svg class="art" viewBox="0 0 960 288" width="960" height="288" aria-hidden="true">
+    <!-- blocks: ink 80x288 slab (bleeds right); chara-hyoi 56x152 (radius-square); chara-pico 148x84 (radius-chara); chara-lime half-disc r46; chara-kirari disc r22 -->
+    <!-- arrangement: everything stands on, or floats above, one ink line at y=200 (chara-line), right of x=480; the ink slab bleeds off the right edge -->
+    <!-- pattern: the README says characters peek over and stand on a single ink line, so the motif is a few hairline rules (kei) under the line, like a page's baseline grid -->
+    <!-- scales: space-3 (24px) rule pitch, space-2 (16px) gaps, radius-square, radius-chara, chara-line 6px -->
+    <rect class="ink" x="880" y="0" width="80" height="288"></rect>
+    <rect class="hyoi" x="520" y="48" width="56" height="152"></rect>
+    <rect class="pico r-chara" x="592" y="116" width="148" height="84"></rect>
+    <path class="lime" d="M 756 200 A 46 46 0 0 1 848 200 Z"></path>
+    <circle class="kirari" cx="800" cy="96" r="22"></circle>
+    <line class="line" x1="500" y1="200" x2="860" y2="200"></line>
+    <line class="kei" x1="500" y1="224" x2="860" y2="224"></line>
+    <line class="kei" x1="500" y1="248" x2="860" y2="248"></line>
+    <line class="kei" x1="500" y1="272" x2="860" y2="272"></line>
+  </svg>
+  <div class="txt">
+    <div class="name">Biz-Terrace<br>ブランド</div>
+    <div class="tag">紙と墨の上に、会社を越えて集まる。</div>
+  </div>
+</div>

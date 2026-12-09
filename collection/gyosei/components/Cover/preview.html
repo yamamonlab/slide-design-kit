@@ -1,0 +1,55 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>行政デザインスライド</title>
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--surface); color:var(--ink); font-family:var(--font-sans); overflow:hidden; }
+  .cover { position:relative; width:960px; height:288px; overflow:hidden; }
+  .art { position:absolute; top:0; left:480px; width:480px; height:288px; }
+  .art svg { display:block; }
+  .key { fill:var(--key); }
+  .tint { fill:var(--surface-key); }
+  .deep { fill:var(--ink); }
+  .mark { fill:var(--marker); }
+  .onkey { fill:var(--on-key); }
+  .rule { fill:var(--surface-key); }
+  .words { position:absolute; left:var(--space-6); bottom:var(--space-6); max-width:440px; }
+  .name { margin:0; font-size:72px; line-height:.95; font-weight:700; letter-spacing:-.01em; color:var(--ink); }
+  .tag { margin:var(--space-2) 0 0 4px; font-size:14px; line-height:20px; color:var(--ink-muted); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      key 288×162 slab (the identity blue, a 16:9 slide) · surface-key 176×99 bled off the right edge · ink 112×63 · marker 48×27 once (the one highlight a slide allows) — ≈40% of the art box
+  arrangement flush modular grid at slide ratio: one large slide with satellites, gutters space-2
+  pattern     a strip of five 48×27 slide tiles under the slab, the second in key — the agenda's "current page"; chosen from "同じ種類の情報は、どのページでも同じ位置" (a deck is a row of identical frames)
+  scales      every block 16:9; gutters space-2 (16), strip gaps 12 so five tiles span the slab exactly; inner insets space-3 (24); corners radius-none (the system is square)
+-->
+<rect class="key" x="0" y="40" width="288" height="162"/>
+<rect class="rule" x="24" y="64" width="40" height="8"/>
+<rect class="onkey" x="24" y="88" width="208" height="16"/>
+<rect class="onkey" x="24" y="112" width="136" height="16"/>
+<rect class="rule" x="24" y="144" width="240" height="2"/>
+<rect class="tint" x="304" y="40" width="176" height="99"/>
+<rect class="deep" x="304" y="155" width="112" height="63"/>
+<rect class="mark" x="432" y="155" width="48" height="27"/>
+<rect class="tint" x="0" y="218" width="48" height="27"/>
+<rect class="key" x="60" y="218" width="48" height="27"/>
+<rect class="tint" x="120" y="218" width="48" height="27"/>
+<rect class="tint" x="180" y="218" width="48" height="27"/>
+<rect class="tint" x="240" y="218" width="48" height="27"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">行政デザイン<br>スライド</h1>
+<p class="tag">DADS に基づく、日本のビジネス資料の設計基盤</p>
+</div>
+</div>
+</body>
+</html>

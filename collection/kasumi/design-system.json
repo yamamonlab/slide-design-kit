@@ -1,0 +1,17 @@
+{
+  "v": 3,
+  "layout": "files",
+  "title": "霞ヶ関スライド",
+  "namespace": "Kasumigaseki",
+  "libraries": [],
+  "sections": {},
+  "groups": [],
+  "assetGroups": {},
+  "blobs": {},
+  "docs": {
+    "readme": "README.md",
+    "sections": [
+      "slides.md"
+    ]
+  }
+}

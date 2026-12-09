@@ -1,0 +1,19 @@
+{
+  "v": 3,
+  "layout": "files",
+  "title": "墨と朱の図解スライド",
+  "namespace": "SumiShu",
+  "libraries": [],
+  "sections": {},
+  "groups": [],
+  "assetGroups": {},
+  "blobs": {},
+  "docs": {
+    "readme": "README.md",
+    "sections": [
+      "deck.md",
+      "diagram.md",
+      "layout.md"
+    ]
+  }
+}
