@@ -3,7 +3,8 @@
 どの関数も SVG の要素の文字列を返す。1枚の図は svg() で1つの <svg> に包む。
 文字は SVG に入れず、HTML の文字（24px 以上）を図の上に重ねる（読みやすさのため揺らさない）。
 
-線の描き方：1本の線を、少しずらして2回引く（鉛筆で2度なぞった線）。曲がりは長さの 1% ほど。
+線の描き方：1本の線を、少しずらして2回引く（鉛筆で2度なぞった線）。曲がりは長さの 2% ほど。
+箱の2度目の線は、描き始めを少し通り越して終える（角で線が重なる）。
 """
 import math
 import random
@@ -24,14 +25,14 @@ CH = {  # 章の色：面（tint）と、下線・番号の縁（deep）
     5: ('#FDE1E6', '#CF4F6B'),
     6: ('#FEE4CF', '#D9772B'),
 }
-SW = 3  # 線の太さ（スライドの実寸）
+SW = 4.5  # 線の太さ（スライドの実寸）。投影しても手描きに見える太さ
 
 
 def _r(seed):
     return random.Random(seed)
 
 
-def _stroke_line(x1, y1, x2, y2, R, bow=0.012, jit=1.6):
+def _stroke_line(x1, y1, x2, y2, R, bow=0.02, jit=2.6):
     """1本の線を、少し曲げて引く（3次ベジエ1本）。"""
     L = math.hypot(x2 - x1, y2 - y1) or 1
     nx, ny = -(y2 - y1) / L, (x2 - x1) / L
@@ -48,7 +49,7 @@ def line(x1, y1, x2, y2, seed=1, stroke=INK, sw=SW, double=True, dash=None):
     R = _r(seed)
     d = _stroke_line(x1, y1, x2, y2, R)
     if double:
-        d += ' ' + _stroke_line(x1, y1, x2, y2, R, jit=2.2)
+        d += ' ' + _stroke_line(x1, y1, x2, y2, R, jit=3.6)
     da = f' stroke-dasharray="{dash}"' if dash else ''
     return f'<path d="{d}" fill="none" stroke="{stroke}" stroke-width="{sw}" stroke-linecap="round"{da}/>'
 
@@ -87,16 +88,21 @@ def _poly_path(pts, close=True):
 
 
 def box(x, y, w, h, seed=1, fill=SURFACE, stroke=INK, sw=SW, r=18, dash=None):
-    """手描きの箱：少しずれた面の上に、2度なぞった角丸の枠。"""
+    """手描きの箱：少しずれた面の上に、2度なぞった角丸の枠。2度目は描き始めを通り越して終える。"""
     R = _r(seed)
     out = []
     if fill and fill != 'none':
-        fp = _round_rect_pts(x + R.uniform(-3, 3), y + R.uniform(-3, 3), w, h, r, R, 1.0)
+        fp = _round_rect_pts(x + R.uniform(-5, 5), y + R.uniform(-5, 5), w, h, r, R, 1.4)
         out.append(f'<path d="{_poly_path(fp)}" fill="{fill}" stroke="none"/>')
     da = f' stroke-dasharray="{dash}"' if dash else ''
-    for k in range(1 if dash else 2):
-        p = _round_rect_pts(x, y, w, h, r, R, 1.4 + k * 0.6)
-        out.append(f'<path d="{_poly_path(p)}" fill="none" stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round"{da}/>')
+    p = _round_rect_pts(x, y, w, h, r, R, 2.2)
+    out.append(f'<path d="{_poly_path(p)}" fill="none" stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round" stroke-linecap="round"{da}/>')
+    if not dash:
+        q = _round_rect_pts(x, y, w, h, r, R, 3.4)
+        k = R.randint(0, len(q) - 1)
+        q = q[k:] + q[:k]
+        q = q + [(q[0][0] + R.uniform(-4, 4), q[0][1] + R.uniform(-4, 4)), (q[1][0] + R.uniform(-5, 5), q[1][1] + R.uniform(-5, 5))]
+        out.append(f'<path d="{_poly_path(q, close=False)}" fill="none" stroke="{stroke}" stroke-width="{sw * 0.8:.1f}" stroke-linejoin="round" stroke-linecap="round"/>')
     return ''.join(out)
 
 
@@ -113,7 +119,7 @@ def ellipse(cx, cy, rx, ry, seed=1, fill='none', stroke=INK, sw=SW, passes=2, op
         pts = []
         for i in range(n + 1):
             a = a0 + span * i / n
-            f = 1 + R.uniform(-0.03, 0.03)
+            f = 1 + R.uniform(-0.045, 0.045)
             pts.append((cx + math.cos(a) * rx * f, cy + math.sin(a) * ry * f))
         out.append(f'<path d="{_poly_path(pts, close=open_gap == 0)}" fill="none" stroke="{stroke}" stroke-width="{sw}" stroke-linecap="round"/>')
     return ''.join(out)
@@ -155,8 +161,10 @@ def curve_arrow(x1, y1, x2, y2, bend=0.25, seed=1, stroke=INK, sw=SW, head=16):
 POSES = ('stand', 'walk', 'hand', 'sit')
 
 
-def stick(x, foot, h=120, pose='stand', seed=1, stroke=INK, sw=SW):
-    """棒人間。x は体の中心、foot は足元の y、h は背の高さ。顔・表情は描かない。"""
+def stick(x, foot, h=120, pose='stand', seed=1, stroke=INK, sw=None):
+    """棒人間。x は体の中心、foot は足元の y、h は背の高さ。顔・表情は描かない。線は背に合わせて太くする。"""
+    if sw is None:
+        sw = 3 if h < 100 else (3.5 if h < 160 else (SW if h < 260 else SW + 1))
     R = _r(seed)
     s = h / 120
     hr = 13 * s
@@ -207,7 +215,7 @@ def crowd(x, y, w, h, n, fig=90, seed=1, pose_mix=('stand', 'walk', 'stand', 'ha
                 break
             cx = x + dx * (c + 0.5) + R.uniform(-dx * 0.18, dx * 0.18)
             foot = y + fig + dy * r + R.uniform(-6, 6)
-            out.append(stick(cx, foot, fig, pose_mix[k % len(pose_mix)], seed=seed * 100 + k, sw=SW if fig >= 70 else 2.5))
+            out.append(stick(cx, foot, fig, pose_mix[k % len(pose_mix)], seed=seed * 100 + k))
             k += 1
     return ''.join(out)
 
@@ -251,6 +259,44 @@ def check(x, y, s=28, seed=1, color=INK, sw=4):
     """済みのチェック。"""
     return (line(x, y + s * 0.5, x + s * 0.38, y + s * 0.9, seed=seed, stroke=color, sw=sw, double=False)
             + line(x + s * 0.38, y + s * 0.9, x + s, y, seed=seed + 1, stroke=color, sw=sw, double=False))
+
+
+# ---- 吹き出し・ボード・章の中の現在地 ----
+
+def bubble(x, y, w, h, seed=1, fill=SURFACE, stroke=INK, sw=SW, tail='bl'):
+    """吹き出し：角の丸い箱に、短いしっぽ。tail は bl（左下）・br（右下）・l（左）・r（右）・None。"""
+    R = _r(seed)
+    out = [box(x, y, w, h, seed=seed, fill=fill, stroke=stroke, sw=sw, r=30)]
+    t = {'bl': ((x + 70, y + h), (x + 40, y + h + 44), (x + 120, y + h)),
+         'br': ((x + w - 70, y + h), (x + w - 40, y + h + 44), (x + w - 120, y + h)),
+         'l': ((x, y + h / 2 - 22), (x - 44, y + h / 2 + 6), (x, y + h / 2 + 22)),
+         'r': ((x + w, y + h / 2 - 22), (x + w + 44, y + h / 2 + 6), (x + w, y + h / 2 + 22))}.get(tail)
+    if t:
+        (ax, ay), (bx, by), (cx, cy) = t
+        out.append(f'<path d="M{ax:.1f} {ay:.1f} L{bx:.1f} {by:.1f} L{cx:.1f} {cy:.1f} Z" fill="{fill}" stroke="none"/>')
+        out.append(line(ax, ay, bx, by, seed=R.randint(1, 9999), stroke=stroke, sw=sw, double=False))
+        out.append(line(bx, by, cx, cy, seed=R.randint(1, 9999), stroke=stroke, sw=sw, double=False))
+    return ''.join(out)
+
+
+def board(x, y, w, h, seed=1, fill=SURFACE, stroke=INK, sw=SW, rows=3):
+    """書きかけのボード：箱の中に、長さの違う手描きの行。成果物（まとめ・一覧）を表す。"""
+    R = _r(seed)
+    out = [box(x, y, w, h, seed=seed, fill=fill, stroke=stroke, sw=sw, r=14)]
+    for k in range(rows):
+        yy = y + h * (k + 1) / (rows + 1)
+        ww = (w - 2 * w * 0.16) * (1 - 0.22 * k)
+        out.append(line(x + w * 0.16, yy, x + w * 0.16 + ww, yy, seed=R.randint(1, 9999), stroke=stroke, sw=max(2.5, sw * 0.7), double=False))
+    return ''.join(out)
+
+
+def steps(x, y, n, now, gap=120, r=14, color=INK, fill=MARKER):
+    """章の中の現在地：小さな丸を n 個並べ、now 番目（1から）だけ塗る。済みは墨で塗る。語は HTML で下に添える。"""
+    out = [line(x, y, x + gap * (n - 1), y, seed=n * 11 + now, stroke=MID, sw=2.5, double=False)]
+    for i in range(n):
+        f = fill if i + 1 == now else (MID if i + 1 < now else SURFACE)
+        out.append(ellipse(x + gap * i, y, r, r, seed=70 + i, fill=f, stroke=color if i + 1 <= now else MID, sw=3, passes=1))
+    return ''.join(out)
 
 
 # ---- 本物の素材の枠 ----

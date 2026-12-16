@@ -16,10 +16,10 @@ section .em { color:#C23A22; }
 /* 図：本文領域いっぱいの1枚の SVG に、手書き風のラベルを重ねる */
 section .fig { position:absolute; left:96px; top:290px; width:1728px; height:660px; }
 section .fig svg { position:absolute; left:0px; top:0px; }
-section .lb { position:absolute; margin:0; font-family:'Klee One',serif; font-weight:600; font-size:30px; line-height:42px; color:#1F1E1C; text-align:center; }
+section .lb { position:absolute; margin:0; font-family:'Klee One',serif; font-weight:600; font-size:40px; line-height:54px; color:#1F1E1C; text-align:center; }
 section .lb.l { text-align:left; }
 section .lb.mute { color:#63605B; }
-section .tx { position:absolute; margin:0; font-size:26px; line-height:40px; font-weight:500; color:#3B3936; text-align:center; }
+section .tx { position:absolute; margin:0; font-size:32px; line-height:46px; font-weight:500; color:#3B3936; text-align:center; }
 section .tx.l { text-align:left; }
 section .note { position:absolute; margin:0; font-size:24px; line-height:36px; font-weight:500; color:#63605B; text-align:center; }
 section .note.l { text-align:left; }
@@ -30,3 +30,12 @@ section .pg { position:absolute; left:1664px; bottom:40px; width:160px; margin:0
 /* 表紙 */
 section .ct { position:absolute; left:96px; top:300px; width:900px; margin:0; font-family:'Klee One',serif; font-weight:600; font-size:88px; line-height:120px; color:#1F1E1C; }
 section .cs { position:absolute; left:96px; top:580px; width:860px; margin:0; font-size:34px; line-height:52px; font-weight:700; color:#3B3936; }
+/* 順に出す：クリックで1つずつ。.lay は図の領域いっぱいの重ね。書き出しと編集では、出し終えた姿が見える */
+section .lay { position:absolute; left:0px; top:0px; width:1728px; height:660px; }
+section .fragment { opacity:0; }
+section .fragment.visible { opacity:1; }
+/* 章の中の現在地（右上の小さな丸の列） */
+section .st { position:absolute; left:1300px; top:44px; width:524px; height:110px; }
+section .st svg { position:absolute; left:0px; top:0px; }
+section .st p { position:absolute; margin:0; font-size:24px; line-height:30px; font-weight:500; color:#63605B; text-align:center; }
+section .st .on { color:#1F1E1C; font-weight:700; }

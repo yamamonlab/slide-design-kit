@@ -33,7 +33,7 @@
   --fig-top: 290px; /* 図の領域の上端（タイトル・下線・メッセージの下）。 */
   --radius-box: 18px; /* 手描きの箱の角。辺と角は少しずつ揺らす。 */
   --radius-slot: 12px; /* 本物を置く場所の枠。 */
-  --stroke: 3px; /* 箱・矢印・棒人間の線。2度なぞる（2本目は 2px ほどずらす）。 */
+  --stroke: 4.5px; /* 箱・矢印・棒人間の線。2度なぞる（2本目は 3px ほどずらし、少し細くする）。小さな棒人間（背 100px 未満）は 3〜3.5px。 */
   --stroke-faded: 2.5px; /* 先の段・本物を置く場所の破線（rule-mid）。 */
   --stroke-mark: 4px; /* 章の下線（5px）、強調の囲み・取り消し線（4〜5px、accent）。 */
   --font-hand: "Klee One", "Hiragino Mincho ProN", serif;
@@ -41,7 +41,7 @@
   --text-cover-title: 600 88px/1.36 var(--font-hand); /* 表紙のタイトル。2行まで。下に1章の色の手描きの線。 */
   --text-title: 600 52px/1.38 var(--font-hand); /* タイトル＝論点の名詞句。左に章の番号の丸、下に章の色の手描きの線。1行。 */
   --text-message: 700 34px/1.47 var(--font-sans); /* メッセージ＝その枚で言いたい1文。ink、結論の語だけ accent。1行・45字まで。 */
-  --text-label: 600 30px/1.4 var(--font-hand); /* 図の中の箱・人の名前。図の上に HTML で重ねる。 */
-  --text-body: 500 26px/1.54 var(--font-sans); /* 図の横の短い説明、吹き出し。2行まで。 */
+  --text-label: 600 40px/1.35 var(--font-hand); /* 図の中の箱・人の名前。図の上に HTML で重ねる。会場の後ろの席から読める大きさ。 */
+  --text-body: 500 32px/1.44 var(--font-sans); /* 図の横の短い説明、吹き出し。2行まで。 */
   --text-caption: 500 24px/1.5 var(--font-sans); /* 注記・出典・ページ番号・本物を置く場所の文字。資料全体の最小サイズ。ink-3。 */
 }

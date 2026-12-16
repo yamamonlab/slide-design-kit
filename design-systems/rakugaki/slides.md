@@ -10,7 +10,8 @@
 
 - キャンバス 1920×1080、余白 左右 96px・上 64px、本文領域の幅 1728px。
 - タイトル（52px、行の高さ 72px）＋下線＋メッセージ（34px・1行、45字まで）で上から約 290px。図の領域（`.fig`）は 1728×660（上から 290px）。足元の出典とページ番号は下から 40px。
-- 図の中の座標は `.fig` の左上が原点。SVG は 1728×660 の1枚にまとめ、ラベルは `.lb`（Klee One 30px）・`.tx`（本文 26px）・`.note`（注記 24px）を `left` `top` `width` で重ねる。
+- 図の中の座標は `.fig` の左上が原点。SVG は 1728×660 の1枚にまとめ、ラベルは `.lb`（Klee One 40px）・`.tx`（本文 32px）・`.note`（注記 24px）を `left` `top` `width` で重ねる。
+- 1つの重ね（`.fig` や `.lay` の直下）に置く要素は、SVG を入れて 21 個まで。それより多いときは `.fig` をもう1つ重ねて分ける（多すぎると Slides の画面でその枚が開けなくなる）。中身のない `<svg>` を置かない。
 - 和文は文字の途中で折れる。ラベルの幅は 文字数×文字サイズ より広く取る。
 
 ## deck.css
@@ -34,10 +35,10 @@ section .em { color:#C23A22; }
 /* 図：本文領域いっぱいの1枚の SVG に、手書き風のラベルを重ねる */
 section .fig { position:absolute; left:96px; top:290px; width:1728px; height:660px; }
 section .fig svg { position:absolute; left:0px; top:0px; }
-section .lb { position:absolute; margin:0; font-family:'Klee One',serif; font-weight:600; font-size:30px; line-height:42px; color:#1F1E1C; text-align:center; }
+section .lb { position:absolute; margin:0; font-family:'Klee One',serif; font-weight:600; font-size:40px; line-height:54px; color:#1F1E1C; text-align:center; }
 section .lb.l { text-align:left; }
 section .lb.mute { color:#63605B; }
-section .tx { position:absolute; margin:0; font-size:26px; line-height:40px; font-weight:500; color:#3B3936; text-align:center; }
+section .tx { position:absolute; margin:0; font-size:32px; line-height:46px; font-weight:500; color:#3B3936; text-align:center; }
 section .tx.l { text-align:left; }
 section .note { position:absolute; margin:0; font-size:24px; line-height:36px; font-weight:500; color:#63605B; text-align:center; }
 section .note.l { text-align:left; }
@@ -48,6 +49,15 @@ section .pg { position:absolute; left:1664px; bottom:40px; width:160px; margin:0
 /* 表紙 */
 section .ct { position:absolute; left:96px; top:300px; width:900px; margin:0; font-family:'Klee One',serif; font-weight:600; font-size:88px; line-height:120px; color:#1F1E1C; }
 section .cs { position:absolute; left:96px; top:580px; width:860px; margin:0; font-size:34px; line-height:52px; font-weight:700; color:#3B3936; }
+/* 順に出す：クリックで1つずつ。.lay は図の領域いっぱいの重ね。書き出しと編集では、出し終えた姿が見える */
+section .lay { position:absolute; left:0px; top:0px; width:1728px; height:660px; }
+section .fragment { opacity:0; }
+section .fragment.visible { opacity:1; }
+/* 章の中の現在地（右上の小さな丸の列） */
+section .st { position:absolute; left:1300px; top:44px; width:524px; height:110px; }
+section .st svg { position:absolute; left:0px; top:0px; }
+section .st p { position:absolute; margin:0; font-size:24px; line-height:30px; font-weight:500; color:#63605B; text-align:center; }
+section .st .on { color:#1F1E1C; font-weight:700; }
 ```
 
 ## 骨格（全スライド共通）— 3枚目
@@ -76,10 +86,13 @@ section .cs { position:absolute; left:96px; top:580px; width:860px; margin:0; fo
 |---|---|---|
 | `box(x, y, w, h, fill=…, stroke=…, dash=None)` | 2度なぞった角丸の箱 | 処理・置き場・章の箱。焦点は `stroke=ACCENT, sw=4`、先の段は `stroke=MID, sw=2.5, dash="12 10", fill="none"` |
 | `arrow(points)` / `curve_arrow(x1, y1, x2, y2, bend)` | 手描きの矢印 / ゆるく曲がった矢印 | 流れ / 人の群れから箱へ |
-| `stick(x, foot, h, pose)` | 棒人間（`stand` `walk` `hand` `sit`） | 名前のない人。背は 56〜120px |
+| `stick(x, foot, h, pose)` | 棒人間（`stand` `walk` `hand` `sit`） | 名前のない人。背は 56〜200px（話す枚の主役は 140px 以上）。線の太さは背に合わせて自動で決まる |
 | `crowd(x, y, w, h, n, fig)` | 棒人間の群れ | 人数で量を見せる |
 | `avatar(cx, cy, r)` | 名前のある人の丸枠 | 中を人物の線画に差し替える |
 | `real_slot(x, y, w, h)` | 本物を置く場所（灰の破線の枠） | ロゴ・写真・画面。デッキでは本物の `<img>` に差し替える |
+| `bubble(x, y, w, h, tail='bl')` | しっぽ付きの吹き出し（`bl` `br` `l` `r`、`None` でしっぽなし） | 発言・通知の実物の言葉。1つ・2行まで |
+| `board(x, y, w, h, rows=4)` | 行のある板・紙 | 予定表・集計・一覧など、置いてあるもの |
+| `steps(x, y, n, now)` | 小さな丸の列 | 章の中の現在地（`.st` の中に置く） |
 | `underline` `marker` `circle_mark` `strike` `scribble` `check` | 下線・蛍光ペン・囲み・取り消し線・ぐしゃぐしゃの線・チェック | 章の下線、手描きの強調（1枚に1つ）、済みの印 |
 
 同じ `seed` なら毎回同じ形になる。同じ枚の中で同じ形を並べるときは `seed` を変える（全部同じ揺れだと機械に見える）。
@@ -113,3 +126,33 @@ section .cs { position:absolute; left:96px; top:580px; width:860px; margin:0; fo
 ## まとめ — 8枚目
 
 - 上に `sunk` の帯で「前の考え」を置き、赤鉛筆の取り消し線で消す。下に章を番号の丸・章名・1行の説明・チェックで並べる。
+
+## 順に出す（話す枚）
+
+```html
+<div class="fig">
+  <!-- 1つ目の重ね：最初から見えるもの（出す前の場所を示す破線の枠も、ここに置く） -->
+  <div class="lay"><svg …>…破線の枠（box, stroke=MID, dash）…</svg></div>
+  <!-- 2つ目からの重ね：クリックで1つずつ出る。上に重なって破線の枠を隠す -->
+  <div class="lay fragment"><svg …>…1つ目の箱と絵…</svg><p class="lb" style="…">幹事AI</p></div>
+  <div class="lay fragment"><svg …>…2つ目…</svg><p class="lb" style="…">ノリAI</p></div>
+</div>
+```
+
+- `.lay` は図の領域いっぱい（1728×660）の重ね。座標は `.fig` と同じ。
+- クリックは1枚に4回まで。出し終えた姿だけで意味が通るようにする（書き出しと編集の画面では、出し終えた姿が見える）。
+- 置いておく枚には `.fragment` を使わない。
+
+## 章の中の現在地
+
+```html
+<div class="st"><svg width="524" height="110" viewBox="0 0 524 110">…sketch.steps(…, n=4, now=1)…</svg>
+  <p style="left:0px;top:64px;width:131px;">入る</p><p class="on" style="left:131px;top:64px;width:131px;">Step 1</p>…</div>
+```
+
+- 1つの章が3枚以上続くときだけ、右上に置く。段の名前は4字まで、段は5つまで。いまの段は章の色の丸と太字。
+
+## 置いておく枚
+
+- 図の領域を左右に分け、広い側（幅 1000px 以上）に「やること」を `.lb`（40px）で3行まで、狭い側に時間・問い・小さな目印の絵を1つ。
+- 参加者が読み返す枚なので、説明文は消さずに残す。動かさない。
