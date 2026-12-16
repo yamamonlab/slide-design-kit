@@ -7,6 +7,8 @@
   draw  線を始点から終点へ引く（矢印・下線・囲み・チェック・取り消し線）
   pop   薄い状態から、わずかに大きくなりながら現れる（箱・吹き出し・棒人間・アイコン）
   fade  ふわっと現れる（破線の枠など）
+  out   その拍で消える（地図のカードへ寄るとき、ほかのカードを消して、はみ出しを出さない）。
+        消える時刻はその拍の cam_delay（なければ 0.5 秒）で、ほかの要素の順番には数えない
 文字は、要素が出た直後に現れる。見出しは1文字ずつ打たれ、そのあと下線が引かれる。
 cam=True の場面は、要素が増えるたびにカメラが少し引く（図全体が縮んで中心を合わせ直す）。
 
@@ -95,6 +97,11 @@ def _fade(svg, t0):
     return _pop(svg, t0, 0.3)
 
 
+def _out(svg, t0, dur=0.3):
+    """消える：t0 秒まで見えていて、そこから dur 秒で消える。止まった姿では見えない。"""
+    return f'<g opacity="0"><animate attributeName="opacity" values="1;1;0" {_hold(t0, dur)}/>{svg}</g>'
+
+
 SVG_STYLE = ''
 
 
@@ -140,6 +147,8 @@ class Scene:
             for i in self._visible(k):
                 if i['until'] is not None:
                     continue
+                if i['anim'] == 'out':
+                    continue
                 if i['bb']:
                     bbs.append(i['bb'])
                 bbs += [l.bb() for l in i['labels'] if l.bb()]
@@ -158,10 +167,15 @@ class Scene:
         body, labels = '', []
         new = [i for i in self._visible(k) if i['step'] == k]
         total = sum({'draw': 0.4, 'pop': 0.14, 'fade': 0.08}.get(i['anim'], 0) for i in new)
+        t_out = self.cam_delay.get(k, 0.5)
         squeeze = min(1.0, 1.6 / total) if total else 1.0
         for i in self._visible(k):
             svg = i['svg']
-            if i['step'] == k and i['anim']:
+            if i['step'] == k and i['anim'] == 'out':
+                svg = _out(svg, t_out) if svg else svg
+                n = max(1, min(MAX_D, round(t_out * 1000 / STEP_MS)))
+                labels += [l.html(f'out d{n}') for l in i['labels']]
+            elif i['step'] == k and i['anim']:
                 if i['anim'] == 'draw':
                     svg, used = _draw(svg, t, first=i['dur'] or 0.36)
                     lt = t + used * 0.8

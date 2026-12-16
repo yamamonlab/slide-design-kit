@@ -137,7 +137,7 @@ section .cv.t28 { animation:ty 924ms steps(28) both; }
 section .cv.t29 { animation:ty 957ms steps(29) both; }
 section .cv.t30 { animation:ty 990ms steps(30) both; }
 /* この資料のカメラ（場面ごと） */
-section.c-map1-2 .cam { transform:translate(914.9px, 75.9px) scale(1.380); }
+section.c-map1-2 .cam { transform:translate(830.7px, 71.5px) scale(1.300); }
 section.c-ch1-1 .cam { transform:translate(-513.2px, -33.7px) scale(1.347); }
 @keyframes cam-ch1-2 { from { transform:translate(-513.2px, -33.7px) scale(1.347); } }
 section.c-ch1-2 .cam { transform:translate(-28.4px, 27.5px) scale(0.917); animation:cam-ch1-2 0.5s 0s both ease-in-out; }
@@ -148,7 +148,7 @@ section.c-ch2-1 .cam { transform:translate(599.3px, 0.0px) scale(1.320); }
 section.c-ch2-2 .cam { transform:translate(80.2px, 15.2px) scale(1.015); animation:cam-ch2-2 0.5s 0s both ease-in-out; }
 section.c-ch2-3 .cam { transform:translate(80.2px, 15.2px) scale(1.015); }
 @keyframes cam-map2 { from { transform:translate(0.0px, 0.0px) scale(1.000); } }
-section.c-map2 .cam { transform:translate(-305.0px, 75.9px) scale(1.380); animation:cam-map2 0.7s 0.9s both ease-in-out; }
+section.c-map2 .cam { transform:translate(-276.9px, 71.5px) scale(1.300); animation:cam-map2 0.7s 1.3s both ease-in-out; }
 section.c-ch4-1 .cam { transform:translate(469.3px, 61.1px) scale(1.222); }
 @keyframes cam-ch4-2 { from { transform:translate(469.3px, 61.1px) scale(1.222); } }
 section.c-ch4-2 .cam { transform:translate(258.3px, 7.4px) scale(1.054); animation:cam-ch4-2 0.5s 0s both ease-in-out; }

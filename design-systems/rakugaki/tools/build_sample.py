@@ -55,27 +55,36 @@ for i, (sx, sy) in enumerate([(1380, 330), (1400, 470), (1390, 620), (1370, 740)
 sc.add(1, '', [p('note l', 96, 1010, 1728, '架空の通販「こもれび堂」を使った例。実在のサービスとは関係ありません')], 'fade')
 
 # ---------- 全体の地図（章の入口ごとに戻る。済みにチェック、次を囲み、そのカードへ寄る） ----------
-CW, CHH, CG = 402, 470, 40
+CW, CHH, CG = 390, 470, 36
+MX = 30   # 左右の余白。端のカードを囲む枠（18px外）が図の左右で切れないように
 
 
 def map_scene(sid, now, msg, first=False):
+    """カードを並べ、済みにチェック、いまの章を赤鉛筆の枠で囲み、そのカードへ寄る。
+    寄るときは、ほかのカードを消す（寄った姿でカードが画面の端で切れないように）。"""
     sc = D.add(Scene(sid, None, '全体の地図', msg, aria='4つの章のカード'))
+    last = 2 if first else 1
     for i, (ch, name, ic) in enumerate(CHAPTERS):
-        x = i * (CW + CG)
+        x = MX + i * (CW + CG)
         tint, deep = S.CH[ch]
         g = S.box(x, 40, CW, CHH, seed=ch * 5, fill=S.SURFACE, wob=2.4)
         g += S.ellipse(x + 66, 106, 32, 32, seed=ch * 7, fill=tint, stroke=deep, sw=4)
         g += S.icon(ic, x + CW / 2 - 70, 300, 140, deep, sw=1.6)
         L = [p('lb', x + 36, 79, 60, str(ch), fs(38)), p('lb l', x + 34, 160, CW - 50, name, fs(40, 1.3))]
-        sc.add(1, g, L, 'pop' if first else None, bb=(x, 40, x + CW, 40 + CHH))
-        if ch < now:
-            sc.add(1, S.check(x + CW - 84, 84, 44, seed=ch, color=deep, sw=6), [], 'draw' if ch == now - 1 else None)
-    last = 2 if first else 1
-    x = (now - 1) * (CW + CG)
-    sc.add(last, S.ellipse(x + CW / 2, 40 + CHH / 2, CW / 2 + 16, CHH / 2 + 18, seed=90 + now, stroke=S.ACCENT, sw=6, passes=1, open_gap=0.1),
-           [], 'draw', dur=0.6)
-    sc.cam_fix[last] = (1.38, x + CW / 2, 40 + CHH / 2)
-    sc.cam_delay[last] = 0.9
+        chk = S.check(x + CW - 84, 84, 44, seed=ch, color=deep, sw=6) if ch < now else ''
+        if ch == now:
+            sc.add(1, g, L, 'pop' if first else None, bb=(x, 40, x + CW, 40 + CHH))
+        elif last == 1:
+            sc.add(1, g, L, 'out')
+            if chk:   # 済みのチェック：描かれてから、カードと一緒に消える
+                sc.add(1, G._out(chk, 1.3), [], 'draw' if ch == now - 1 else None)
+        else:
+            sc.add(1, g, L, 'pop' if first else None, until=last)
+            sc.add(last, g, L, 'out')
+    x = MX + (now - 1) * (CW + CG)
+    sc.add(last, S.box(x - 18, 22, CW + 36, CHH + 36, seed=90 + now, fill='none', stroke=S.ACCENT, sw=6, r=26), [], 'draw', dur=0.6)
+    sc.cam_fix[last] = (1.3, x + CW / 2, 40 + CHH / 2)
+    sc.cam_delay[last] = 0.9 if first else 1.3
     if not first:
         sc.cam_from = 'translate(0.0px, 0.0px) scale(1.000)'
     return sc
