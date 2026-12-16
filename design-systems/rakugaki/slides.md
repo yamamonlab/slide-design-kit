@@ -143,6 +143,37 @@ D.build()      # D.order（スライドの順）、D.files[id]（1枚ずつの H
 
 同じ `seed` なら毎回同じ形になる。同じ枚の中で同じ形を並べるときは `seed` を変える（全部同じ揺れだと機械に見える）。
 
+## 土台の図の型を組む（`tools/figures.py`）
+
+スライド共通の土台の「図とグラフ」の型を、場面（`Scene`）の拍に足す関数。どれも `(sc, …, step=始める拍)` を受け取り、次に使える拍の番号を返すので、続けて別の要素を足せる。見本は `figures/`（`python3 design-systems/rakugaki/tools/build_figures.py` で作り直す）。
+
+```python
+import figures as F
+
+sc = D.add(Scene('stage', 2, '段階の流れ', '数字は箱の中に大きく。<span class="em">速さを決める段</span>を最後に囲む'))
+F.stage_flow(sc, [('見に来た', '1,000', '人'), ('かごに入れた', '200', '人'), ('注文した', '80', '人'), ('届いた', '78', '人')],
+             bottleneck=1, note='ここで8割が離れる', ch=2)          # 4拍＋囲みと注記の1拍＝5枚
+
+sc = D.add(Scene('bars', 3, '棒グラフ', '差は、<span class="em">破線と赤鉛筆の矢印</span>で見せる'))
+F.bars(sc, [('ふだんの日', 120), ('週末', 180), ('セールの日', 960)], compare=(0, 2, 'ふだんの<br>8倍'), unit='件', ch=3)
+```
+
+| 関数 | 土台の型 | 渡すもの |
+|---|---|---|
+| `node(x, y, w, h, kind, ch)` | 箱の意味 | `kind` は `normal` `focus` `ai` `store` `external` `tbd`。SVG を返す（`sc.add` に渡す） |
+| `flow(sc, nodes, kinds={番号: kind}, beat=True)` | 流れ | ラベルか（ラベル, 下の1行）を7つまで |
+| `stage_flow(sc, stages, bottleneck, note)` | 段階の流れ | （名前, 数字, 単位）を5つまで |
+| `bars(sc, items, compare=(元, 先, 文), focus)` | 棒グラフ・差の矢印 | （名前, 値）を6本まで。値は0から |
+| `waterfall(sc, items)` | 滝グラフ | （名前, 値, `in` `out` `net`）を6本まで |
+| `contrast(sc, left, right, pick)` | 対比 | （見出し, 行のリスト）。行は4つまで |
+| `tree(sc, root, children)` | ツリー | （ラベル, 下の語のリスト）を2〜4つ |
+| `tiles(sc, items, focus)` | 数字のタイル | （見る項目, 数字, 1文）を3〜6つ |
+| `kpi(sc, label, number, unit, basis)` | 主要指標 | 数字と、何と比べたか |
+| `callout(sc, step, tx, ty, tw, text, px, py)` | 図の中の注記 | 文の位置と、指す点 |
+
+- 数字を作らない。例には注記で「数字は例」、自分で計算した値には「当資料の計算」と書く（`sc.extra_html` に `.note` で）。
+- 棒・滝の下には注記の行（図の領域の下 50px）を空けてある。
+
 ## 本物の素材を置く（見本の2章・4章）
 
 ```html
