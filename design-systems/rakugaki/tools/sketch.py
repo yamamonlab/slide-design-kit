@@ -18,14 +18,15 @@ SUNK = '#F2F0EB'
 ACCENT = '#C23A22'
 MARKER = '#FBE38E'
 CH = {  # 章の色：面（tint）と、下線・番号の縁（deep）
-    1: ('#FFF1BF', '#C99700'),
-    2: ('#DCF2D6', '#3F9A4A'),
-    3: ('#DCE9FC', '#3F78C9'),
-    4: ('#EBE3FB', '#7D5BC4'),
-    5: ('#FDE1E6', '#CF4F6B'),
-    6: ('#FEE4CF', '#D9772B'),
+    1: ('#FFEC99', '#C99700'),
+    2: ('#B2F2BB', '#3F9A4A'),
+    3: ('#A5D8FF', '#3F78C9'),
+    4: ('#D0BFFF', '#7D5BC4'),
+    5: ('#FFC9C9', '#CF4F6B'),
+    6: ('#FFD8A8', '#D9772B'),
 }
-SW = 4.5  # 線の太さ（スライドの実寸）。投影しても手描きに見える太さ
+SW = 3  # 線の太さ（スライドの実寸）。細く軽い線（Excalidraw の線に近い）
+DEEP_OF = {v[0]: v[1] for v in CH.values()}  # 章の色で塗った箱は、枠も同じ色の濃いほうで描く
 
 
 def _r(seed):
@@ -87,18 +88,19 @@ def _poly_path(pts, close=True):
     return d + (' Z' if close else '')
 
 
-def box(x, y, w, h, seed=1, fill=SURFACE, stroke=INK, sw=SW, r=18, dash=None):
-    """手描きの箱：少しずれた面の上に、2度なぞった角丸の枠。2度目は描き始めを通り越して終える。"""
+def box(x, y, w, h, seed=1, fill=SURFACE, stroke=None, sw=SW, r=18, dash=None, wob=1.0):
+    """手描きの箱：少しずれた面の上に、2度なぞった角丸の枠。2度目は描き始めを通り越して終える。wob を上げると縁の揺れが強くなる（全体の地図のカードは 2.4）。"""
     R = _r(seed)
     out = []
+    stroke = stroke or DEEP_OF.get(fill, INK)
     if fill and fill != 'none':
         fp = _round_rect_pts(x + R.uniform(-5, 5), y + R.uniform(-5, 5), w, h, r, R, 1.4)
         out.append(f'<path d="{_poly_path(fp)}" fill="{fill}" stroke="none"/>')
     da = f' stroke-dasharray="{dash}"' if dash else ''
-    p = _round_rect_pts(x, y, w, h, r, R, 2.2)
+    p = _round_rect_pts(x, y, w, h, r, R, 2.2 * wob)
     out.append(f'<path d="{_poly_path(p)}" fill="none" stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round" stroke-linecap="round"{da}/>')
     if not dash:
-        q = _round_rect_pts(x, y, w, h, r, R, 3.4)
+        q = _round_rect_pts(x, y, w, h, r, R, 3.4 * wob)
         k = R.randint(0, len(q) - 1)
         q = q[k:] + q[:k]
         q = q + [(q[0][0] + R.uniform(-4, 4), q[0][1] + R.uniform(-4, 4)), (q[1][0] + R.uniform(-5, 5), q[1][1] + R.uniform(-5, 5))]
@@ -164,7 +166,7 @@ POSES = ('stand', 'walk', 'hand', 'sit')
 def stick(x, foot, h=120, pose='stand', seed=1, stroke=INK, sw=None):
     """棒人間。x は体の中心、foot は足元の y、h は背の高さ。顔・表情は描かない。線は背に合わせて太くする。"""
     if sw is None:
-        sw = 3 if h < 100 else (3.5 if h < 160 else (SW if h < 260 else SW + 1))
+        sw = 2.5 if h < 100 else (3 if h < 260 else 3.5)
     R = _r(seed)
     s = h / 120
     hr = 13 * s
@@ -263,9 +265,10 @@ def check(x, y, s=28, seed=1, color=INK, sw=4):
 
 # ---- 吹き出し・ボード・章の中の現在地 ----
 
-def bubble(x, y, w, h, seed=1, fill=SURFACE, stroke=INK, sw=SW, tail='bl'):
+def bubble(x, y, w, h, seed=1, fill=SURFACE, stroke=None, sw=SW, tail='bl'):
     """吹き出し：角の丸い箱に、短いしっぽ。tail は bl（左下）・br（右下）・l（左）・r（右）・None。"""
     R = _r(seed)
+    stroke = stroke or DEEP_OF.get(fill, INK)
     out = [box(x, y, w, h, seed=seed, fill=fill, stroke=stroke, sw=sw, r=30)]
     t = {'bl': ((x + 70, y + h), (x + 40, y + h + 44), (x + 120, y + h)),
          'br': ((x + w - 70, y + h), (x + w - 40, y + h + 44), (x + w - 120, y + h)),
@@ -279,9 +282,10 @@ def bubble(x, y, w, h, seed=1, fill=SURFACE, stroke=INK, sw=SW, tail='bl'):
     return ''.join(out)
 
 
-def board(x, y, w, h, seed=1, fill=SURFACE, stroke=INK, sw=SW, rows=3):
+def board(x, y, w, h, seed=1, fill=SURFACE, stroke=None, sw=SW, rows=3):
     """書きかけのボード：箱の中に、長さの違う手描きの行。成果物（まとめ・一覧）を表す。"""
     R = _r(seed)
+    stroke = stroke or DEEP_OF.get(fill, INK)
     out = [box(x, y, w, h, seed=seed, fill=fill, stroke=stroke, sw=sw, r=14)]
     for k in range(rows):
         yy = y + h * (k + 1) / (rows + 1)
@@ -297,6 +301,46 @@ def steps(x, y, n, now, gap=120, r=14, color=INK, fill=MARKER):
         f = fill if i + 1 == now else (MID if i + 1 < now else SURFACE)
         out.append(ellipse(x + gap * i, y, r, r, seed=70 + i, fill=f, stroke=color if i + 1 <= now else MID, sw=3, passes=1))
     return ''.join(out)
+
+
+# ---- 整った線のアイコン（手描きにしない。章の色で、角の丸い 2px 相当の線） ----
+
+ICONS = {  # 24×24 の格子。このキットのために描いた、単純な形だけ
+    'clock': '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+    'chat': '<path d="M4 5h16v11H10l-4 4v-4H4z"/>',
+    'users': '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.4 2.7-6 6-6s6 2.6 6 6"/><circle cx="17.5" cy="9" r="2.4"/><path d="M16.5 14.2c2.6.4 4.5 2.6 4.5 5.8"/>',
+    'calendar': '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',
+    'glass': '<path d="M6 4h12l-1.4 8.2a4.7 4.7 0 0 1-9.2 0z"/><path d="M12 16.5V20M8 20h8"/>',
+    'bulb': '<path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/><path d="M9.5 19h5M10.5 21.5h3"/>',
+    'flag': '<path d="M5 21V4M5 5h13l-2.6 4 2.6 4H5"/>',
+    'share': '<circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="M8.3 10.8l7.4-3.6M8.3 13.2l7.4 3.6"/>',
+    'board': '<rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/>',
+    'mic': '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6"/>',
+    'spark': '<path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/>',
+    'database': '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',
+    'server': '<rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/>',
+    'split': '<path d="M4 12h6M10 12l8-6M10 12l8 6M10 12h8"/><path d="M15 4.5l3 1.5-1.5 3M15 19.5l3-1.5-1.5-3M16 10l2 2-2 2"/>',
+    'steps': '<path d="M3 19h5v-5h5V9h5V4h3"/>',
+    'box': '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',
+    'check': '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',
+    'camera': '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7l1.5-3h5L16 7"/><circle cx="12" cy="13.5" r="3.5"/>',
+    'qr': '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2M20 14v2M14 20h2M18 18h2v2"/>',
+}
+
+
+def icon(name, x, y, size=48, color=INK, sw=2):
+    """整った線のアイコン。左上が (x, y)。色は章の色（deep-n）か墨。意味は必ずラベルの語でも言う。"""
+    s = size / 24
+    return (f'<g transform="translate({x:.1f} {y:.1f}) scale({s:.3f})" fill="none" stroke="{color}" stroke-width="{sw}" '
+            f'stroke-linecap="round" stroke-linejoin="round">{ICONS[name]}</g>')
+
+
+def flow_dot(points, dur=1.6, r=8, color='#3F78C9', begin=0.0):
+    """線の上を流れ続ける小さな点（発表の画面だけ動く。書き出しでは線の始点に止まる）。points は折れ線の点列。"""
+    (x0, y0) = points[0]
+    d = 'M0 0' + ''.join(f' L{x - x0:.1f} {y - y0:.1f}' for x, y in points[1:])
+    return (f'<circle cx="{x0:.1f}" cy="{y0:.1f}" r="{r}" fill="{color}">'
+            f'<animateMotion dur="{dur}s" begin="{begin}s" repeatCount="indefinite" path="{d}"/></circle>')
 
 
 # ---- 本物の素材の枠 ----

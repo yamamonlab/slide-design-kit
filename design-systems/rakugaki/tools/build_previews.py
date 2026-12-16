@@ -10,12 +10,14 @@ COMP = HERE.parent / 'components'
 HEAD = '''<!-- @dsCard group="{group}" height={h} -->
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><title>{name}</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap">
 <style>
+@font-face{{font-family:'Excalifont';src:url(../../fonts/Excalifont-Regular.woff2) format('woff2');}}
+@font-face{{font-family:'Kosefont JP';src:url(../../fonts/KosefontJP-jis.woff2) format('woff2');}}
 html,body{{margin:0;background:var(--ground,#fcfbf8);font-family:var(--font-sans);}}
 .c{{position:relative;width:{w}px;height:{ch}px;margin:12px;}}
 .c svg{{position:absolute;left:0;top:0;}}
-.lb{{position:absolute;margin:0;font-family:var(--font-hand);font-weight:600;font-size:16px;line-height:22px;color:var(--ink);text-align:center;}}
+.lb{{position:absolute;margin:0;font-family:var(--font-hand);font-weight:400;font-size:17px;line-height:22px;color:var(--ink);text-align:center;}}
 .n{{position:absolute;margin:0;font-size:12px;line-height:16px;color:var(--ink-3);text-align:center;}}
 </style></head><body>
 <div class="c">{svg}{labels}</div>
@@ -35,12 +37,12 @@ def write(name, group, w, h, body, labels):
 
 # SketchBox：箱・矢印・章の見出し
 b = S.box(10, 40, 150, 90, seed=1, sw=2) + S.arrow([(170, 85), (230, 85)], seed=2, sw=2, head=10)
-b += S.box(240, 40, 150, 90, seed=3, fill=S.CH[2][0], sw=2) + S.arrow([(400, 85), (460, 85)], seed=4, sw=2, head=10, stroke=S.MID, dash='6 5')
+b += S.box(240, 40, 150, 90, seed=3, fill=S.CH[2][0], sw=2) + S.icon('split', 362, 46, 20, S.CH[2][1]) + S.arrow([(400, 85), (460, 85)], seed=4, sw=2, head=10, stroke=S.MID, dash='6 5')
 b += S.box(470, 40, 150, 90, seed=5, fill='none', stroke=S.MID, sw=1.6, dash='7 6')
 b += S.ellipse(24, 175, 14, 14, seed=6, fill=S.CH[1][0], stroke=S.CH[1][1], sw=2.5) + S.underline(48, 192, 150, color=S.CH[1][1], seed=7, sw=3)
 L = [lb(10, 74, 150, '処理'), lb(240, 74, 150, '章の色の箱'), lb(470, 74, 150, '先の段', 'lb', 'color:var(--ink-3)'),
      lb(10, 166, 30, '1', 'lb', 'font-size:14px'), lb(48, 162, 200, '章の見出し', 'lb', 'text-align:left;font-size:18px'),
-     lb(260, 166, 360, '線は2度なぞる・角も辺も少し揺らす', 'n', 'text-align:left')]
+     lb(260, 166, 360, '細い線を2度なぞる。章の色の箱は、枠も同じ色の濃いほう', 'n', 'text-align:left')]
 write('SketchBox', '図', 640, 210, b, L)
 
 # StickFigure：4姿勢と群れ、似顔の丸枠
@@ -64,21 +66,20 @@ write('RealAsset', '本物', 640, 190, b, L)
 
 # ChapterMap：全体の地図
 b = ''
+ICN = ['users', 'split', 'steps', 'database']
 for i in range(4):
-    x = 10 + i * 155
-    st = ['done', 'done', 'now', 'next'][i]
-    if st == 'done':
-        b += S.box(x, 20, 140, 130, seed=50 + i, fill=S.SUNK, stroke=S.MID, sw=1.8) + S.check(x + 110, 32, 18, seed=i)
-    elif st == 'now':
-        b += S.box(x, 20, 140, 130, seed=50 + i, fill=S.SURFACE, stroke=S.ACCENT, sw=2.5)
-    else:
-        b += S.box(x, 20, 140, 130, seed=50 + i, fill='none', stroke=S.MID, sw=1.6, dash='7 6')
+    x = 14 + i * 155
     tint, deep = S.CH[i + 1]
-    on = st == 'now'
-    b += S.ellipse(x + 24, 44, 12, 12, seed=60 + i, fill=tint if on else S.SUNK, stroke=deep if on else S.MID, sw=2)
-L = [lb(10 + i * 155, 80, 140, t, 'lb', '' if i == 2 else 'color:var(--ink-3)') for i, t in enumerate(['済み', '済み', 'いまここ', 'これから'])]
-L.append(lb(0, 160, 640, '章が6つ以上なら、冒頭と章の切れ目ごとに同じ地図に戻る', 'n'))
-write('ChapterMap', '進み方', 640, 180, b, L)
+    b += S.box(x, 24, 136, 126, seed=50 + i, fill=S.SURFACE, sw=1.8, wob=1.2)
+    b += S.ellipse(x + 22, 46, 12, 12, seed=60 + i, fill=tint, stroke=deep, sw=2)
+    b += S.icon(ICN[i], x + 48, 84, 40, deep, sw=1.6)
+    if i < 2:
+        b += S.check(x + 104, 34, 18, seed=i, color=deep, sw=3)
+b += S.ellipse(14 + 2 * 155 + 68, 87, 78, 74, seed=93, stroke=S.ACCENT, sw=3, passes=1, open_gap=0.1)
+L = [lb(14 + i * 155 + 12, 35, 20, str(i + 1), 'lb', 'font-size:13px') for i in range(4)]
+L += [lb(14 + i * 155, 56, 136, t) for i, t in enumerate(['済み', '済み', 'いまの章', 'これから'])]
+L.append(lb(0, 166, 640, '章の切れ目ごとに同じ地図に戻る。済みにチェック、いまの章を囲んで、そのカードへ寄る', 'n'))
+write('ChapterMap', '進み方', 640, 186, b, L)
 
 # HandMark：手描きの強調
 b = S.marker(10, 40, 130, 14, seed=70) + S.circle_mark(190, 26, 110, 28, seed=71) + S.strike(360, 40, 110, seed=72, sw=3) + S.scribble(520, 18, 100, 44, seed=73, sw=2)
