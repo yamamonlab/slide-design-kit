@@ -1,0 +1,156 @@
+/* らくがき図解スライド：白い紙に、手書きの文字と2度なぞった線。要素は1つずつ描かれて増えていく。人は棒人間、本物（ロゴ・写真・画面）は手描きの箱の中に少しだけ。最小文字24px */
+section {
+  background:#FCFBF8; color:#1F1E1C;
+  font-family:'Excalifont','Kosefont JP','Yomogi',cursive; font-weight:400;
+  padding:64px 96px 0 96px; display:flex; flex-direction:column;
+}
+/* 章の表示とタイトル：番号の丸（章の色）＋手書きの見出し、下に章の色の手描きの線 */
+section .hd { display:flex; flex-direction:row; align-items:center; gap:24px; height:72px; }
+section .no { position:relative; width:72px; height:72px; flex:none; }
+section .no svg { position:absolute; left:0px; top:0px; }
+section .no p { position:absolute; left:0px; top:0px; width:72px; margin:0; text-align:center; font-size:38px; line-height:72px; color:#1F1E1C; }
+section h2 { margin:0; font-size:56px; line-height:72px; font-weight:400; color:#1F1E1C; white-space:nowrap; }
+section .ul { position:absolute; left:192px; top:140px; }
+section .msg { margin:30px 0 0 0; font-size:36px; line-height:50px; color:#1F1E1C; }
+section .em { color:#C23A22; }
+/* 図：本文領域いっぱいの1枚の SVG に、手書きのラベルを重ねる。.cam はカメラ（要素が増えると少し引く） */
+section .fig { position:absolute; left:96px; top:290px; width:1728px; height:660px; }
+section .fig.full { left:0px; top:0px; width:1920px; height:1080px; }
+section .fig svg { position:absolute; left:0px; top:0px; }
+section .lb { position:absolute; margin:0; font-size:40px; line-height:54px; color:#1F1E1C; text-align:center; }
+section .lb.l { text-align:left; }
+section .lb.mute { color:#63605B; }
+section .tx { position:absolute; margin:0; font-size:32px; line-height:46px; color:#3B3936; text-align:center; }
+section .tx.l { text-align:left; }
+/* 注記・出典・足元だけは、整った丸ゴシック（手書きと分けて「ただし書き」だと分からせる） */
+section .note { position:absolute; margin:0; font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif; font-size:24px; line-height:36px; font-weight:500; color:#63605B; text-align:center; }
+section .note.l { text-align:left; }
+section .slot { position:absolute; margin:0; font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif; font-size:24px; line-height:32px; font-weight:500; color:#63605B; text-align:center; }
+section .ft { position:absolute; left:96px; bottom:40px; width:1400px; margin:0; font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif; font-size:24px; line-height:30px; font-weight:500; color:#63605B; }
+section .pg { position:absolute; left:1664px; bottom:40px; width:160px; margin:0; text-align:right; font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif; font-size:24px; line-height:30px; font-weight:500; color:#63605B; }
+/* 表紙 */
+section .ct { position:absolute; left:96px; top:300px; width:900px; margin:0; font-size:92px; line-height:124px; color:#1F1E1C; }
+section .cs { position:absolute; left:96px; top:580px; width:860px; margin:0; font-size:36px; line-height:54px; color:#3B3936; }
+/* 章の中の現在地（右上の小さな丸の列） */
+section .st { position:absolute; left:1300px; top:44px; width:524px; height:110px; }
+section .st svg { position:absolute; left:0px; top:0px; }
+section .st p { position:absolute; margin:0; font-size:26px; line-height:30px; color:#63605B; text-align:center; }
+section .st .on { color:#1F1E1C; }
+/* 動き：その拍で足された文字は .in（ふわっと現れる）。見出しは .cv（紙の色の覆い）が1文字ずつ右へ退いて、打たれて見える。
+   どれも、止まった姿（編集・PDF）は出し終えた姿になる */
+@keyframes fd { from { opacity:0; } }
+@keyframes ty { from { transform:translateX(-100%); } }
+@keyframes go { from { opacity:1; } }
+section .in { animation:fd 0.25s both; }
+section .tyw { position:relative; overflow:hidden; height:72px; }
+section .cv { position:absolute; left:100%; top:0px; width:100%; height:72px; background:#FCFBF8; }
+section .out { opacity:0; animation:go 0.3s both; }
+/* 動き：遅れ（50ms 刻み）と、見出しを1文字ずつ打つ速さ（1秒に30字） */
+section .d1 { animation-delay:50ms; }
+section .d2 { animation-delay:100ms; }
+section .d3 { animation-delay:150ms; }
+section .d4 { animation-delay:200ms; }
+section .d5 { animation-delay:250ms; }
+section .d6 { animation-delay:300ms; }
+section .d7 { animation-delay:350ms; }
+section .d8 { animation-delay:400ms; }
+section .d9 { animation-delay:450ms; }
+section .d10 { animation-delay:500ms; }
+section .d11 { animation-delay:550ms; }
+section .d12 { animation-delay:600ms; }
+section .d13 { animation-delay:650ms; }
+section .d14 { animation-delay:700ms; }
+section .d15 { animation-delay:750ms; }
+section .d16 { animation-delay:800ms; }
+section .d17 { animation-delay:850ms; }
+section .d18 { animation-delay:900ms; }
+section .d19 { animation-delay:950ms; }
+section .d20 { animation-delay:1000ms; }
+section .d21 { animation-delay:1050ms; }
+section .d22 { animation-delay:1100ms; }
+section .d23 { animation-delay:1150ms; }
+section .d24 { animation-delay:1200ms; }
+section .d25 { animation-delay:1250ms; }
+section .d26 { animation-delay:1300ms; }
+section .d27 { animation-delay:1350ms; }
+section .d28 { animation-delay:1400ms; }
+section .d29 { animation-delay:1450ms; }
+section .d30 { animation-delay:1500ms; }
+section .d31 { animation-delay:1550ms; }
+section .d32 { animation-delay:1600ms; }
+section .d33 { animation-delay:1650ms; }
+section .d34 { animation-delay:1700ms; }
+section .d35 { animation-delay:1750ms; }
+section .d36 { animation-delay:1800ms; }
+section .d37 { animation-delay:1850ms; }
+section .d38 { animation-delay:1900ms; }
+section .d39 { animation-delay:1950ms; }
+section .d40 { animation-delay:2000ms; }
+section .d41 { animation-delay:2050ms; }
+section .d42 { animation-delay:2100ms; }
+section .d43 { animation-delay:2150ms; }
+section .d44 { animation-delay:2200ms; }
+section .d45 { animation-delay:2250ms; }
+section .d46 { animation-delay:2300ms; }
+section .d47 { animation-delay:2350ms; }
+section .d48 { animation-delay:2400ms; }
+section .d49 { animation-delay:2450ms; }
+section .d50 { animation-delay:2500ms; }
+section .d51 { animation-delay:2550ms; }
+section .d52 { animation-delay:2600ms; }
+section .d53 { animation-delay:2650ms; }
+section .d54 { animation-delay:2700ms; }
+section .d55 { animation-delay:2750ms; }
+section .d56 { animation-delay:2800ms; }
+section .d57 { animation-delay:2850ms; }
+section .d58 { animation-delay:2900ms; }
+section .d59 { animation-delay:2950ms; }
+section .d60 { animation-delay:3000ms; }
+section .cv.t1 { animation:ty 33ms steps(1) both; }
+section .cv.t2 { animation:ty 66ms steps(2) both; }
+section .cv.t3 { animation:ty 99ms steps(3) both; }
+section .cv.t4 { animation:ty 132ms steps(4) both; }
+section .cv.t5 { animation:ty 165ms steps(5) both; }
+section .cv.t6 { animation:ty 198ms steps(6) both; }
+section .cv.t7 { animation:ty 231ms steps(7) both; }
+section .cv.t8 { animation:ty 264ms steps(8) both; }
+section .cv.t9 { animation:ty 297ms steps(9) both; }
+section .cv.t10 { animation:ty 330ms steps(10) both; }
+section .cv.t11 { animation:ty 363ms steps(11) both; }
+section .cv.t12 { animation:ty 396ms steps(12) both; }
+section .cv.t13 { animation:ty 429ms steps(13) both; }
+section .cv.t14 { animation:ty 462ms steps(14) both; }
+section .cv.t15 { animation:ty 495ms steps(15) both; }
+section .cv.t16 { animation:ty 528ms steps(16) both; }
+section .cv.t17 { animation:ty 561ms steps(17) both; }
+section .cv.t18 { animation:ty 594ms steps(18) both; }
+section .cv.t19 { animation:ty 627ms steps(19) both; }
+section .cv.t20 { animation:ty 660ms steps(20) both; }
+section .cv.t21 { animation:ty 693ms steps(21) both; }
+section .cv.t22 { animation:ty 726ms steps(22) both; }
+section .cv.t23 { animation:ty 759ms steps(23) both; }
+section .cv.t24 { animation:ty 792ms steps(24) both; }
+section .cv.t25 { animation:ty 825ms steps(25) both; }
+section .cv.t26 { animation:ty 858ms steps(26) both; }
+section .cv.t27 { animation:ty 891ms steps(27) both; }
+section .cv.t28 { animation:ty 924ms steps(28) both; }
+section .cv.t29 { animation:ty 957ms steps(29) both; }
+section .cv.t30 { animation:ty 990ms steps(30) both; }
+/* この資料のカメラ（場面ごと） */
+section.c-map1-2 .cam { transform:translate(830.7px, 71.5px) scale(1.300); }
+section.c-ch1-1 .cam { transform:translate(-513.2px, -33.7px) scale(1.347); }
+@keyframes cam-ch1-2 { from { transform:translate(-513.2px, -33.7px) scale(1.347); } }
+section.c-ch1-2 .cam { transform:translate(-28.4px, 27.5px) scale(0.917); animation:cam-ch1-2 0.5s 0s both ease-in-out; }
+@keyframes cam-ch1-3 { from { transform:translate(-28.4px, 27.5px) scale(0.917); } }
+section.c-ch1-3 .cam { transform:translate(-51.3px, 27.5px) scale(0.917); animation:cam-ch1-3 0.5s 0s both ease-in-out; }
+section.c-ch2-1 .cam { transform:translate(599.3px, 0.0px) scale(1.320); }
+@keyframes cam-ch2-2 { from { transform:translate(599.3px, 0.0px) scale(1.320); } }
+section.c-ch2-2 .cam { transform:translate(80.2px, 15.2px) scale(1.015); animation:cam-ch2-2 0.5s 0s both ease-in-out; }
+section.c-ch2-3 .cam { transform:translate(80.2px, 15.2px) scale(1.015); }
+@keyframes cam-map2 { from { transform:translate(0.0px, 0.0px) scale(1.000); } }
+section.c-map2 .cam { transform:translate(-276.9px, 71.5px) scale(1.300); animation:cam-map2 0.7s 1.3s both ease-in-out; }
+section.c-ch4-1 .cam { transform:translate(469.3px, 61.1px) scale(1.222); }
+@keyframes cam-ch4-2 { from { transform:translate(469.3px, 61.1px) scale(1.222); } }
+section.c-ch4-2 .cam { transform:translate(258.3px, 7.4px) scale(1.054); animation:cam-ch4-2 0.5s 0s both ease-in-out; }
+@keyframes cam-ch4-3 { from { transform:translate(258.3px, 7.4px) scale(1.054); } }
+section.c-ch4-3 .cam { transform:translate(21.6px, 6.9px) scale(0.980); animation:cam-ch4-3 0.5s 0s both ease-in-out; }

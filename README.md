@@ -1,6 +1,6 @@
 # slide-design-kit
 
-スライドのデザインシステム6つと、それぞれを使って作った見本のスライド8本、作者が使ってきた見た目7つのコレクションです。AI（Claude）にスライドを作ってもらうときの「見た目の決まり」として使えます。AI を使わない人も、PowerPoint や Googleスライドで色と組み方を真似できます。
+スライドのデザインシステム7つと、それぞれを使って作った見本のスライド9本、作者が使ってきた見た目7つのコレクションです。AI（Claude）にスライドを作ってもらうときの「見た目の決まり」として使えます。AI を使わない人も、PowerPoint や Googleスライドで色と組み方を真似できます。
 
 Biz-Terrace.ai の勉強会で配るために公開しています。
 
@@ -20,17 +20,18 @@ Biz-Terrace.ai の勉強会で配るために公開しています。
 | [パソコンを持ち出すとき](samples/mochidashi/)<br>![](samples/mochidashi/preview.jpg) | [ピクトグラムスライド](design-systems/hyoshiki/) | 社内の手順（架空の会社の例） |
 | [冬の二十四節気](samples/sekki/)<br>![](samples/sekki/preview.jpg) | [和の伝統色スライド](design-systems/washoku/) | 暦・季節の解説 |
 | [冬のうつわ市](samples/utsuwa/)<br>![](samples/utsuwa/preview.jpg) | [和の伝統色スライド](design-systems/washoku/) | 催しの案内・品書き（架空の窯の例） |
+| [注文が集まると、なぜ止まるのか](samples/konzatsu/)<br>![](samples/konzatsu/preview.jpg) | [らくがき図解スライド](design-systems/rakugaki/) | 仕組みを手描きの図と棒人間で順に見せる解説。本物のロゴや写真を、手描きの箱に少しだけ置ける（架空の通販の例） |
 
 ### デザインシステム
 
 | フォルダ | 役割 |
 |---|---|
-| [`design-systems/kiban/`](design-systems/kiban/) | **スライド共通の土台**。どの見た目でも変えない決まり（読みやすさ・文章・1枚の骨格・デッキの型）と、システムの選び方。ほかの5つはこれに従う |
-| [`design-systems/kozu/`](design-systems/kozu/) ほか5つ | 個別の見た目。それぞれ `README.md`（決まり）・`tokens.json` と `tokens.css`（色・文字・余白の値）・`components/`（部品の見本）・`slides.md`（スライドの書き方の見本）を持つ |
+| [`design-systems/kiban/`](design-systems/kiban/) | **スライド共通の土台**。どの見た目でも変えない決まり（読みやすさ・文章・1枚の骨格・デッキの型）と、システムの選び方。ほかの6つはこれに従う |
+| [`design-systems/kozu/`](design-systems/kozu/) ほか6つ | 個別の見た目。それぞれ `README.md`（決まり）・`tokens.json` と `tokens.css`（色・文字・余白の値）・`components/`（部品の見本）・`slides.md`（スライドの書き方の見本）を持つ |
 
 ### コレクション（`collection/`）
 
-作者が Claude で作り、勉強会や催しで使ってきた見た目です。見本の文言・名前・数字はすべて架空か「例」で、実際の催しのデッキは入れていません。使い方は上の6つと同じです（URL の `design-systems/kozu` を `collection/<フォルダ名>` に置き換える）。
+作者が Claude で作り、勉強会や催しで使ってきた見た目です。見本の文言・名前・数字はすべて架空か「例」で、実際の催しのデッキは入れていません。使い方は上の7つと同じです（URL の `design-systems/kozu` を `collection/<フォルダ名>` に置き換える）。
 
 | フォルダ | 名前 | 向いている資料 |
 |---|---|---|
@@ -47,7 +48,7 @@ Biz-Terrace.ai の勉強会で配るために公開しています。
 ダウンロードは要りません。このページを見ながら進めます。
 
 1. [見本](#見本のスライド)を見て、作りたい資料に近いものを1つ選ぶ。
-2. **Claude を使うとき**：Claude の新しいチャットに、次の形で送る。`kozu` は選んだデザインシステムのフォルダ名に置き換える（`yohaku`・`mitsuzu`・`hyoshiki`・`washoku`）。
+2. **Claude を使うとき**：Claude の新しいチャットに、次の形で送る。`kozu` は選んだデザインシステムのフォルダ名に置き換える（`yohaku`・`mitsuzu`・`hyoshiki`・`washoku`・`rakugaki`）。
 
    ```text
    次のデザインシステムを読んで、その決まりどおりに、下の素材から日本語のスライドを5枚作ってください。
@@ -78,7 +79,7 @@ Biz-Terrace.ai の勉強会で配るために公開しています。
 
 - `scripts/check-private.py`：公開してはいけない中身（メール・電話・非公開のリンク・手元のパス・`.private-words.txt` の語）を探す。見つかれば止まる。
 - `scripts/build-tokens-css.py`：`tokens.json` から `tokens.css` を作る（Python 3 の標準ライブラリだけで動く）。`tokens.json` を変えたら作り直し、`python3 scripts/build-tokens-css.py --check design-systems/* collection/*` で全システムの一致を確かめる。
-- `scripts/build-readme-base.py`：スライド共通の土台（`kiban`）の決まりを、5つの見た目の README に写す。「目的ごとの構成の型」は `kiban/types.md` と `scripts/readme-base.json` から作る。「どの見た目でも守る決まり」は見た目ごとに手で読み替えた節で、その見た目の見本（`slides.md`）とぶつかる決まりは写していない。どの版の土台（`kiban/README.md` の「変えない決まり」）から書いたかを記録している。`kiban` を直したら `python3 scripts/build-readme-base.py --check design-systems/*` を回し、ずれた README を作り直すか書き直す。作った節は各 README の「やらないこと」の直後に置く。`kiban/types.md` の項目のうち写さないものは、`readme-base.json` の `dropped` に理由を書く（知らない項目が増えると止まる）。区切りの重複・置き場所の違い・設定にない見た目のフォルダ・README のないフォルダ・フォルダのない設定・早見表に増えた型・設定で2か所に書いた型・型の節の書式外の行も、`--check` が止めて知らせる。
+- `scripts/build-readme-base.py`：スライド共通の土台（`kiban`）の決まりを、6つの見た目の README に写す。「目的ごとの構成の型」は `kiban/types.md` と `scripts/readme-base.json` から作る。「どの見た目でも守る決まり」は見た目ごとに手で読み替えた節で、その見た目の見本（`slides.md`）とぶつかる決まりは写していない。どの版の土台（`kiban/README.md` の「変えない決まり」）から書いたかを記録している。`kiban` を直したら `python3 scripts/build-readme-base.py --check design-systems/*` を回し、ずれた README を作り直すか書き直す。作った節は各 README の「やらないこと」の直後に置く。`kiban/types.md` の項目のうち写さないものは、`readme-base.json` の `dropped` に理由を書く（知らない項目が増えると止まる）。区切りの重複・置き場所の違い・設定にない見た目のフォルダ・README のないフォルダ・フォルダのない設定・早見表に増えた型・設定で2か所に書いた型・型の節の書式外の行も、`--check` が止めて知らせる。
 
 ## 公開のしかた（型は公開、中身は非公開）
 
