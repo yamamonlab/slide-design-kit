@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 非公開の中身
+        shell: bash
+        run: python3 scripts/check-private.py
+      - name: tokens.css の一致
+        shell: bash
+        run: python3 scripts/build-tokens-css.py --check design-systems/* collection/*
+      - name: README に写した土台
+        shell: bash
+        run: python3 scripts/build-readme-base.py --check design-systems/*
