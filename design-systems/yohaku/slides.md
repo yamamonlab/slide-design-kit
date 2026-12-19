@@ -1,6 +1,8 @@
-# Slides 形式で写して使う見本
+# 写して使う見本（HTML）
 
-一言スライドのデッキは、Slides の format つきのデッキで組む。スライドは `position:absolute` で置く。左端は 160px、小見出しは上 112px、出典は上 944px。位置は inline の `style` で決める。値はすべて hex の直書き（Slides の中では `var()` を使えない）。
+見本は普通の HTML（正本）で書いている。どのエージェントでも、[`../kiban/html.md`](../kiban/html.md) の形（`deck.json`・`deck.css`・`slides/*.html`）で書き、`node scripts/render-deck.mjs` で PNG に書き出して確かめる。Claude の Slides で使うときは `node scripts/to-claude-slides.mjs` で変える。Slides の中で直接書くときは、`deck.css` を `project/deck.css` に置き、写真などのパスの先頭に `project/` を付ける。値を hex で直書きしているのは、Slides の中では `var()` を使えないため（普通の HTML でも直書きのまま写す）。
+
+一言スライドのデッキは、共有の `deck.css` とクラスで組む。スライドは `position:absolute` で置く。左端は 160px、小見出しは上 112px、出典は上 944px。位置は inline の `style` で決める。値はすべて hex の直書き（Slides の中では `var()` を使えない）。
 
 見本の実物：[空き家は、900万戸。](../../samples/akiya/)（12枚の登壇LT）。各見本の見出しに、そのデッキの何枚目かを書く。組み立ての順番は `README.md` の表を見る。
 
@@ -18,7 +20,7 @@
 ```html
 <section id="cover">
 <p class="tag" style="width:800px;">ライトニングトーク｜5分</p>
-<img class="pic" src="project/photos/house.jpg" alt="写真の説明" style="left:1040px;top:112px;width:720px;height:788px;">
+<img class="pic" src="photos/house.jpg" alt="写真の説明" style="left:1040px;top:112px;width:720px;height:788px;">
 <p class="cap" style="left:1040px;top:912px;width:720px;">写真：何の写真か（撮影者、利用条件）</p>
 <h1 class="ttl">空き家は、<br>900万戸。</h1>
 <p class="src" style="width:820px;">発表の場・日付<br>数字の出典</p>
@@ -88,7 +90,7 @@
 
 ```html
 <section id="shashin1">
-<img class="pic" src="project/photos/tabuse.jpg" alt="写真の説明" style="left:160px;top:100px;width:1600px;height:620px;">
+<img class="pic" src="photos/tabuse.jpg" alt="写真の説明" style="left:160px;top:100px;width:1600px;height:620px;">
 <p class="line2" style="left:160px;top:752px;width:1600px;">数字の向こうに、1軒ずつの家がある。</p>
 <p class="cap" style="left:160px;top:872px;width:1400px;">何の写真か（撮影年月）　写真：撮影者「題名」<br>掲載元、利用条件。加工の有無</p>
 <p class="pg">6 / 12</p>
@@ -190,7 +192,7 @@ SVG で軸（2px）と、細い縦線と点。強調する2点だけ ink・太�
 
 ```html
 <section id="owari">
-<img class="pic" src="project/photos/stairs.jpg" alt="写真の説明" style="left:160px;top:112px;width:760px;height:788px;">
+<img class="pic" src="photos/stairs.jpg" alt="写真の説明" style="left:160px;top:112px;width:760px;height:788px;">
 <p class="cap" style="left:160px;top:912px;width:760px;">写真：何の写真か（撮影者、利用条件）</p>
 <p class="tag" style="left:1040px;width:720px;">おわりに</p>
 <p class="last" style="left:1040px;top:230px;width:720px;">親の家を、どうするか。<br>この冬、家族で一度<br>話してみませんか。</p>
@@ -210,7 +212,7 @@ SVG で軸（2px）と、細い縦線と点。強調する2点だけ ink・太�
 
 ## deck.css
 
-デッキの `project/deck.css` にそのまま置く。書体は `deck.json` の `faces` に Noto Sans JP（200・300・400）を書く。
+デッキの `deck.css` にそのまま置く。書体は `deck.json` の `faces` に Noto Sans JP（200・300・400）を書く。
 
 ```css
 /* 一言スライド：白い紙に細い文字。1枚で1つだけ言う。空き＝線だけの四角、全体＝淡い灰の面。本文は28px以上、24pxは出典と足元だけ */

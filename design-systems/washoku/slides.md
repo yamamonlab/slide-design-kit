@@ -1,6 +1,8 @@
-# Slides 形式で写して使う見本
+# 写して使う見本（HTML）
 
-和の伝統色スライドのデッキは、`deck.json` の `faces` に Noto Serif JP（見出し）と Noto Sans JP（本文）の2つを書く。下の `deck.css` を `project/deck.css` にそのまま置き、1枚ずつ `<section id="…">` の断片で書く。値はすべて hex の直書き（Slides の中では `var()` を使えない）。
+見本は普通の HTML（正本）で書いている。どのエージェントでも、[`../kiban/html.md`](../kiban/html.md) の形（`deck.json`・`deck.css`・`slides/*.html`）で書き、`node scripts/render-deck.mjs` で PNG に書き出して確かめる。Claude の Slides で使うときは `node scripts/to-claude-slides.mjs` で変える。Slides の中で直接書くときは、`deck.css` を `project/deck.css` に置き、写真などのパスの先頭に `project/` を付ける。値を hex で直書きしているのは、Slides の中では `var()` を使えないため（普通の HTML でも直書きのまま写す）。
+
+和の伝統色スライドのデッキは、`deck.json` の `faces` に Noto Serif JP（見出し）と Noto Sans JP（本文）の2つを書く。下の `deck.css` をデッキの `deck.css` にそのまま置き、1枚ずつ `<section id="…">` の断片で書く。値はすべて hex の直書き（Slides の中では `var()` を使えない）。
 
 見本の実物：[冬のうつわ市](../../samples/utsuwa/)（催しの案内・架空）、[冬の二十四節気](../../samples/sekki/)（暦の解説）。各見本の後ろに、どのデッキの何枚目かを書く。位置はすべて 1920×1080 の中の px。左右の余白は 160px、本文の図は top 318〜960 に置く。
 

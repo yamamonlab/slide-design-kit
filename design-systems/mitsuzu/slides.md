@@ -1,6 +1,8 @@
-# Slides 形式で写して使う見本
+# 写して使う見本（HTML）
 
-データ図解スライドは、図を SVG（文字なし）で描き、文字は HTML で上に重ねる。値はすべて hex を直書き（Slides の中では `var()` を使えない）。Claude の Slides 以外（普通のブラウザ、ほかのエージェント）で作るときは、先に [`../kiban/html.md`](../kiban/html.md) の土台を読む。この形式は位置をすべて `position:absolute` で決めるので、土台の CSS がないとスライドの高さが 0 になり何も出ない。見本の実物は [電気は、何でつくられているか](../../samples/denki/)。各見出しの後ろに、そのデッキの何枚目かを書く。
+見本は普通の HTML（正本）で書いている。どのエージェントでも、[`../kiban/html.md`](../kiban/html.md) の形（`deck.json`・`deck.css`・`slides/*.html`）で書き、`node scripts/render-deck.mjs` で PNG に書き出して確かめる。Claude の Slides で使うときは `node scripts/to-claude-slides.mjs` で変える。Slides の中で直接書くときは、`deck.css` を `project/deck.css` に置き、写真などのパスの先頭に `project/` を付ける。値を hex で直書きしているのは、Slides の中では `var()` を使えないため（普通の HTML でも直書きのまま写す）。
+
+データ図解スライドは、図を SVG（文字なし）で描き、文字は HTML で上に重ねる。値はすべて hex を直書き。位置をすべて `position:absolute` で決めるので、`html.md` の土台の CSS がないとスライドの高さが 0 になり何も出ない。見本の実物は [電気は、何でつくられているか](../../samples/denki/)。各見出しの後ろに、そのデッキの何枚目かを書く。
 
 ## 1枚の骨組み
 

@@ -1,6 +1,8 @@
-# Slides 形式で写して使う見本
+# 写して使う見本（HTML）
 
-構成図スライドのデッキは、Slides の `format` つきのデッキ（共有の `project/deck.css` とクラス）で組む。下の「deck.css」をそのままデッキの `project/deck.css` に置き、各スライドは見本のマークアップを写して中身を入れ替える。値はすべて `tokens.json` の hex（Slides の中では `var()` を使えないため直書き）。Claude の Slides 以外（普通のブラウザ、ほかのエージェント）で作るときは、先に [`../kiban/html.md`](../kiban/html.md) の土台を読む（`section` の大きさを決める数行の CSS と、`x-icon` の置き換え）。
+見本は普通の HTML（正本）で書いている。どのエージェントでも、[`../kiban/html.md`](../kiban/html.md) の形（`deck.json`・`deck.css`・`slides/*.html`）で書き、`node scripts/render-deck.mjs` で PNG に書き出して確かめる。Claude の Slides で使うときは `node scripts/to-claude-slides.mjs` で変える。Slides の中で直接書くときは、`deck.css` を `project/deck.css` に置き、写真などのパスの先頭に `project/` を付ける。値を hex で直書きしているのは、Slides の中では `var()` を使えないため（普通の HTML でも直書きのまま写す）。
+
+構成図スライドのデッキは、共有の `deck.css` とクラスで組む。下の「deck.css」をそのままデッキの `deck.css` に置き、各スライドは見本のマークアップを写して中身を入れ替える。値はすべて `tokens.json` の hex。
 
 値が食い違ったら、このファイルの CSS とマークアップ（見本デッキと同じもの）を正とする。README・`tokens.json` は考え方と既定の値で、見本で調整した寸法はここに書く。
 
@@ -37,12 +39,12 @@
 <p class="ph">見出し</p>
 <p class="pt">本文を2〜3行</p>
 <div class="sp"></div>
-<div class="chip"><x-icon name="Clock" class="ico"></x-icon><p class="cx">このパネルから残るもの</p></div>
+<div class="chip"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><p class="cx">このパネルから残るもの</p></div>
 </div>
 <div class="colc" style="justify-content:center;"><svg aria-label="次へ" width="56" height="28" viewBox="0 0 56 28"><line x1="2" y1="14" x2="50" y2="14" stroke="#2A2A2A" stroke-width="3"/><polyline points="40,5 51,14 40,23" fill="none" stroke="#2A2A2A" stroke-width="3"/></svg></div>
 <!-- パネル2、矢印、パネル3 -->
 </div>
-<div class="pnl ask"><x-icon name="CheckCircle" class="ico" style="color:#A8245A;width:40px;height:40px;"></x-icon><p class="pt" style="font-weight:700;color:#1A1A1A;">お願い：…</p></div>
+<div class="pnl ask"><svg class="ico" style="color:#A8245A;width:40px;height:40px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/></svg><p class="pt" style="font-weight:700;color:#1A1A1A;">お願い：…</p></div>
 ```
 
 ## 提案の資料で使う形 — 見本：[備品の貸し出しを、予約表に移す](../../samples/kashidashi/)
@@ -59,7 +61,7 @@
 
 パネルは 上から 札か見出し → **主役（`mid`）** → 下端の帯。主役を `<div class="mid">` で包むと、見出しと帯のあいだの高さを使い切り、中身が縦の中央に来る。パネルの中ほどが空かない。工程ボックスを幅いっぱいに積むときは `mid l`。
 
-主役には、絵（`pic`）＋見出し（`ph`）＋説明2行（`pt`）か、工程ボックスの積み重ねか、数字を置く。絵は下の11個から選び、マークアップをそのまま写す（線の太さと大きさをそろえるため、自分で描き足さない。合う絵がなければ絵なしでよい）。小さく使うときは `class="pic s"`。`x-icon` は使える名前が決まっていないので、絵はこの `pic` を使う。
+主役には、絵（`pic`）＋見出し（`ph`）＋説明2行（`pt`）か、工程ボックスの積み重ねか、数字を置く。絵は下の11個から選び、マークアップをそのまま写す（線の太さと大きさをそろえるため、自分で描き足さない。合う絵がなければ絵なしでよい）。小さく使うときは `class="pic s"`。小さなアイコン（`ico`）は、見本にある6つの線の SVG（時計・人・星・探す・確認の丸・確認。`kiban/html.md` の表）だけを使う。
 
 ```html
 <!-- 人 -->
@@ -198,7 +200,7 @@
 ## 会話のイメージ図（人とAI → 成果物）— 見本デッキになし
 
 ```html
-<div class="msg"><div class="av"><x-icon name="Users" class="ico"></x-icon></div><div class="bub"><p class="bt">人の発言</p></div></div>
+<div class="msg"><div class="av"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.8"/><path d="M17 14c2.7 0 4.5 2 4.5 5"/></svg></div><div class="bub"><p class="bt">人の発言</p></div></div>
 <div class="msg"><div class="av ai"><p class="avt">AI</p></div><div class="bub ai"><p class="bt">役割名：AIの発言</p></div></div>
 <p class="cap" style="align-self:flex-start;">会話はあくまでイメージ</p>
 ```
@@ -226,7 +228,7 @@
 
 ```html
 <div class="spec">
-<div class="sc"><div class="sk"><x-icon name="Clock" class="ico"></x-icon><p class="skt">日時</p></div><p class="sv">値を2行まで</p></div>
+<div class="sc"><div class="sk"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><p class="skt">日時</p></div><p class="sv">値を2行まで</p></div>
 </div>
 ```
 

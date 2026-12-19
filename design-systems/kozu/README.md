@@ -98,7 +98,7 @@
 ## 絵とアイコン
 
 - 絵は `slides.md` の `pic`（線の絵 11個）を写して使う。パネルの主役や手順の行に、必ず語と組で置く。自分で描き足さない。
-- Slides の `x-icon` は、使える名前が決まっていない。使うなら見本にある `Clock` `Users` `Star` `Search` `CheckCircle` `Check` だけにし、出なくても成り立つように書く。普通の HTML では `x-icon` は何も出ないので、`../kiban/html.md` の置き換え表で SVG にする。
+- 小さなアイコン（`ico`）は、`slides.md` にある線の SVG（時計・人・星・探す・確認の丸・確認）だけを使う。Claude の Slides の `x-icon` は普通の HTML では出ないので使わない（古いデッキの `x-icon` は `scripts/render-deck.mjs` が同じ SVG に置き換える）。
 - 絵文字・塗りのアイコン・ロボットの絵は使わない。
 
 ## 選ばれる条件と得意技

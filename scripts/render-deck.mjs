@@ -1,82 +1,62 @@
 #!/usr/bin/env node
-// Slides 形式のデッキ（deck.json・deck.css・slides/*.html）を、普通のブラウザで開ける1つの HTML と、1枚ずつの PNG にする。
-// Claude 以外のエージェント・人が、このキットの見本と同じ見た目で書き出すための道具。
+// 正本のデッキ（deck.json・deck.css・slides/*.html）を、普通のブラウザで開ける1つの HTML と、1枚ずつの PNG にし、
+// 決まりを機械で確かめて点数を出す。どのエージェント・人も、これで書き出して確かめる。決まりは design-systems/kiban/html.md。
 //
 // 使い方:
-//   node scripts/render-deck.mjs <デッキのフォルダ> [出力フォルダ] [--html-only]
+//   node scripts/render-deck.mjs <デッキのフォルダ> [出力フォルダ] [--html-only] [--strict] [--system <名前>]
 //   例: node scripts/render-deck.mjs samples/osusume/source /tmp/osusume
 //
 // 出力:
-//   <出力>/deck.html   … 全スライドを縦に並べた1つの HTML（ブラウザで開ける・印刷で PDF にできる）
-//   <出力>/NN-<id>.png … 1920×1080 の PNG（--html-only のときは作らない）
+//   <出力>/deck.html    … 全スライドを縦に並べた1つの HTML（ブラウザで開ける・印刷で PDF にできる）
+//   <出力>/NN-<id>.png  … 1920×1080 の PNG
+//   <出力>/report.json  … 確かめた結果と点数（scripts/eval が集める）
 //
-// PNG には Playwright（Chromium）が要る。無ければ deck.html だけを作って止まる。
-// 決まりは design-systems/kiban/html.md。
+// --strict      … 必ず守る項目（大きさ・24px 未満の文字・スライドの外の文字・書体）に1つでも外れがあれば終了コード 1
+// --system 名前 … 色がそのシステムの値の中かを確かめる（既定は deck.json の designSystems から読む）
+// PNG と確かめには Playwright（Chromium）が要る。無ければ deck.html だけを作って止まる。
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
-import { join, resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { join, resolve, dirname } from 'node:path';
 import { createRequire } from 'node:module';
+import { pathToFileURL, fileURLToPath } from 'node:url';
+import { readDeck, iconize, unproject } from './lib/deck.mjs';
 
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
-const htmlOnly = args.includes('--html-only');
-const pos = args.filter((a) => !a.startsWith('--'));
+const flag = (n) => args.includes(n);
+const opt = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : undefined; };
+const htmlOnly = flag('--html-only');
+const strict = flag('--strict');
+const pos = args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--system');
 if (pos.length < 1) {
-  console.error('使い方: node scripts/render-deck.mjs <デッキのフォルダ> [出力フォルダ] [--html-only]');
+  console.error('使い方: node scripts/render-deck.mjs <デッキのフォルダ> [出力フォルダ] [--html-only] [--strict] [--system <名前>]');
   process.exit(2);
 }
 const src = resolve(pos[0]);
 const out = resolve(pos[1] || join(src, '..', 'render'));
 
-const deckPath = join(src, 'deck.json');
-const deck = existsSync(deckPath) ? JSON.parse(readFileSync(deckPath, 'utf8')) : {};
-const cssPath = ['deck.css', 'project/deck.css'].map((p) => join(src, p)).find(existsSync);
-if (!cssPath) {
-  console.error(`deck.css が見つからない: ${src}`);
-  process.exit(1);
-}
-const css = readFileSync(cssPath, 'utf8').replace(/(["'(])project\//g, '$1');
-
-let order = Array.isArray(deck.order) ? deck.order : null;
-if (!order) {
-  const { readdirSync } = await import('node:fs');
-  order = readdirSync(join(src, 'slides')).filter((f) => f.endsWith('.html')).sort().map((f) => f.replace(/\.html$/, ''));
-}
-// Slides 形式の "project/..." はデッキのフォルダの中を指す。普通のブラウザ向けに、デッキのフォルダからの相対に直す
-const unproject = (t) => t.replace(/(["'(])project\//g, '$1');
-// Slides 形式の x-icon は普通のブラウザでは何も出ない。見本で使う6つを、同じ大きさの線の SVG に置き換える（kiban/html.md の表と同じ）
-const ICONS = {
-  Clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-  Users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.8"/><path d="M17 14c2.7 0 4.5 2 4.5 5"/>',
-  Star: '<path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.2L12 17.4 6.4 20.3l1.1-6.2L3 9.7l6.2-.9z"/>',
-  Search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>',
-  CheckCircle: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/>',
-  Check: '<path d="M4.5 12.5l5 5L19.5 7"/>',
-};
-const iconize = (t) => t.replace(/<x-icon\b([^>]*)><\/x-icon>/g, (m, attrs) => {
-  const name = (attrs.match(/name="([^"]+)"/) || [])[1];
-  const body = ICONS[name];
-  if (!body) return m;
-  const rest = attrs.replace(/\s*name="[^"]*"/, '');
-  return `<svg${rest} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
-});
-const slides = order.map((id) => ({ id, html: iconize(unproject(readFileSync(join(src, 'slides', `${id}.html`), 'utf8'))) }));
+const { deck, css: rawCss, slides: rawSlides } = readDeck(src);
+// 古い Slides 形式のデッキ（project/ のパス・x-icon）も読めるように直す
+const css = unproject(rawCss);
+const slides = rawSlides.map((s) => ({ id: s.id, html: iconize(unproject(s.html)) }));
 
 const DEFAULT_FONT = 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap';
-const fonts = Object.values(deck.faces || {}).map((f) => f.href).filter((h) => typeof h === 'string' && h.startsWith('https://'));
-if (fonts.length === 0) fonts.push(DEFAULT_FONT);
+const faces = Object.values(deck.faces || {});
+const fonts = faces.map((f) => f.href).filter((h) => typeof h === 'string' && h.startsWith('https://'));
+if (fonts.length === 0 && !faces.some((f) => f.src)) fonts.push(DEFAULT_FONT);
 // 手元の書体ファイル（faces の src）は @font-face にする。パスはデッキのフォルダからの相対
-const localFaces = Object.values(deck.faces || {})
+const localFaces = faces
   .filter((f) => typeof f.src === 'string' && typeof f.family === 'string' && !/^[a-z]+:/i.test(f.src))
   .map((f) => `@font-face{font-family:'${f.family.replace(/'/g, '')}';src:url('${f.src.replace(/'/g, '')}');font-display:block;}`)
   .join('\n');
+const families = faces.map((f) => f.family).filter(Boolean);
+if (families.length === 0) families.push('Noto Sans JP');
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
-// Slides 形式が暗黙に与えている土台（kiban/html.md の「土台の CSS」と同じ）
+// Claude の Slides が裏で用意している土台（kiban/html.md の「土台の CSS」と同じ）
 const BASE = `html,body{margin:0;padding:0;}
 body{background:#6B6B6B;}
 section{width:1920px;height:1080px;box-sizing:border-box;position:relative;overflow:hidden;margin:0 auto 40px;}
-section *{box-sizing:border-box;}
 @media print{@page{size:1920px 1080px;margin:0;}body{background:none;}section{margin:0;break-after:page;}}`;
 
 const page = `<!doctype html>
@@ -104,42 +84,189 @@ let chromium;
 try {
   chromium = createRequire(import.meta.url)('playwright').chromium;
 } catch {
-  console.error('playwright が無いので PNG は作らない（deck.html はできている）。');
+  console.error('playwright が無いので PNG と確かめは行わない（deck.html はできている）。');
   process.exit(0);
 }
+
+// ── 色の値：使ってよい色（システムの tokens.json と slides.md に出てくる hex）──
+const hexes = (t) => new Set((t.match(/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b/g) || []).map(normHex));
+function normHex(h) {
+  h = h.toLowerCase();
+  return h.length === 4 ? '#' + [...h.slice(1)].map((c) => c + c).join('') : h;
+}
+const systemName = opt('--system') || (deck.designSystems || [])[0]?.namespace;
+let allowed = null;
+if (systemName) {
+  const dir = ['design-systems', 'collection'].map((d) => join(ROOT, d, systemName)).find(existsSync);
+  if (dir) {
+    allowed = new Set(['#ffffff', '#000000']);
+    for (const f of ['tokens.json', 'slides.md', 'README.md']) {
+      if (existsSync(join(dir, f))) for (const h of hexes(readFileSync(join(dir, f), 'utf8'))) allowed.add(h);
+    }
+  }
+}
+
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
 const p = await ctx.newPage();
 await p.goto('file://' + join(out, 'deck.html'));
 await p.evaluate(() => document.fonts.ready);
 await p.waitForTimeout(500);
-const problems = [];
+
+const fontsOk = await p.evaluate((fams) => fams.map((f) => ({ family: f, loaded: document.fonts.check(`16px "${f}"`) && [...document.fonts].some((ff) => ff.family.replace(/"/g, '') === f && ff.status === 'loaded') })), families);
+
+const report = { deck: deck.title || src, system: systemName || null, slides: [], fonts: fontsOk };
 for (const [i, s] of slides.entries()) {
   const el = p.locator('section').nth(i);
   const box = await el.boundingBox();
-  if (!box || Math.round(box.width) !== 1920 || Math.round(box.height) !== 1080) {
-    problems.push(`${s.id}: 大きさが ${box ? `${box.width}×${box.height}` : 'なし'}`);
-  }
-  // スライドの外（1920×1080 の外）へ出た文字を探す
-  const over = await el.evaluate((sec) => {
+  const name = `${String(i + 1).padStart(2, '0')}-${s.id}.png`;
+  const shot = await el.screenshot({ path: join(out, name) });
+  const r = await el.evaluate(async (sec, b64) => {
     const o = sec.getBoundingClientRect();
-    const r = [];
-    for (const n of sec.querySelectorAll('p,h1,h2,h3,li')) {
-      const b = n.getBoundingClientRect();
-      if (b.width === 0 || b.height === 0) continue;
-      if (b.left < o.left - 1 || b.top < o.top - 1 || b.right > o.right + 1 || b.bottom > o.bottom + 1) {
-        r.push((n.textContent || '').trim().slice(0, 20));
+    // 画面の画素（背景の色を測る）
+    const img = new Image();
+    img.src = 'data:image/png;base64,' + b64;
+    await img.decode();
+    const cv = document.createElement('canvas');
+    cv.width = img.width; cv.height = img.height;
+    const g = cv.getContext('2d', { willReadFrequently: true });
+    g.drawImage(img, 0, 0);
+    const lum = (c) => {
+      const f = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+      return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]);
+    };
+    const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+    const parse = (s) => (s.match(/[\d.]+/g) || []).map(Number);
+    // 文字を直に持つ要素
+    const texts = [];
+    const walker = document.createTreeWalker(sec, NodeFilter.SHOW_TEXT);
+    const seen = new Set();
+    while (walker.nextNode()) {
+      const n = walker.currentNode;
+      if (!n.textContent.trim()) continue;
+      const e = n.parentElement;
+      if (!e || seen.has(e)) continue;
+      seen.add(e);
+      const cs = getComputedStyle(e);
+      if (cs.visibility === 'hidden' || cs.display === 'none' || Number(cs.opacity) === 0) continue;
+      const range = document.createRange();
+      range.selectNodeContents(e);
+      const rects = [...range.getClientRects()].filter((q) => q.width > 0 && q.height > 0);
+      if (!rects.length) continue;
+      const rb = rects.reduce((a, q) => ({ l: Math.min(a.l, q.left), t: Math.min(a.t, q.top), r: Math.max(a.r, q.right), b: Math.max(a.b, q.bottom) }), { l: 1e9, t: 1e9, r: -1e9, b: -1e9 });
+      // 字面の箱：行の箱は書体の上下の余白を含むので、各行の中心から文字の大きさの 0.9 倍だけを取る（重なりの判定に使う）
+      const fsz = parseFloat(cs.fontSize);
+      const glyph = rects.map((q) => { const m = (q.top + q.bottom) / 2, hh = Math.min(q.height, fsz * 0.9) / 2; return { l: q.left, r: q.right, t: m - hh, b: m + hh }; });
+      // カメラ（transform で寄せ・引きする図）の中の文字は、スライドの端で切れるのが意図どおりなので、外に出たかを見ない
+      let moved = false;
+      for (let a = e; a && a !== sec; a = a.parentElement) if (getComputedStyle(a).transform !== 'none') { moved = true; break; }
+      texts.push({ e, cs, rb, glyph, moved, text: e.textContent.trim().slice(0, 24) });
+    }
+    const small = [], outside = [], lowContrast = [], overlaps = [];
+    for (const t of texts) {
+      const size = parseFloat(t.cs.fontSize);
+      // SVG の中の文字は viewBox で縮むので、画面上の高さで測る
+      const svgText = t.e instanceof SVGElement;
+      const px = svgText ? (t.rb.b - t.rb.t) / 1.2 : size;
+      if (px < 23.5) small.push(`${t.text}（${Math.round(px)}px）`);
+      if (!t.moved && (t.rb.l < o.left - 1 || t.rb.t < o.top - 1 || t.rb.r > o.right + 1 || t.rb.b > o.bottom + 1)) outside.push(t.text);
+      // 背景：文字の箱の中で、文字の色から遠い画素のうち一番多い色
+      const fg = parse(svgText ? t.cs.fill : t.cs.color);
+      if (fg.length >= 3) {
+        const x0 = Math.max(0, Math.floor(t.rb.l - o.left)), y0 = Math.max(0, Math.floor(t.rb.t - o.top));
+        const x1 = Math.min(cv.width, Math.ceil(t.rb.r - o.left)), y1 = Math.min(cv.height, Math.ceil(t.rb.b - o.top));
+        if (x1 > x0 && y1 > y0) {
+          const d = g.getImageData(x0, y0, x1 - x0, y1 - y0).data;
+          const count = new Map();
+          for (let k = 0; k < d.length; k += 16) {
+            const c = [d[k], d[k + 1], d[k + 2]];
+            if (Math.abs(c[0] - fg[0]) + Math.abs(c[1] - fg[1]) + Math.abs(c[2] - fg[2]) < 60) continue;
+            const key = c.map((v) => v >> 3).join(',');
+            count.set(key, (count.get(key) || 0) + 1);
+          }
+          let best = null, bn = 0;
+          for (const [k, v] of count) if (v > bn) { best = k; bn = v; }
+          if (best) {
+            const bg = best.split(',').map((v) => Number(v) * 8 + 4);
+            const cr = ratio(fg, bg);
+            const bold = Number(t.cs.fontWeight) >= 700;
+            const need = (px >= 24 && bold) || px >= 32 ? 3 : 4.5;
+            if (cr < need - 0.05) lowContrast.push(`${t.text}（${cr.toFixed(2)}:1、要 ${need}:1）`);
+          }
+        }
       }
     }
-    return r.slice(0, 5);
-  });
-  if (over.length) problems.push(`${s.id}: スライドの外に出た文字 ${over.map((t) => `「${t}」`).join(' ')}`);
-  const name = `${String(i + 1).padStart(2, '0')}-${s.id}.png`;
-  await el.screenshot({ path: join(out, name) });
+    // 文字どうしの重なり（同じ要素の親子は除く）
+    for (let a = 0; a < texts.length; a++) {
+      for (let b = a + 1; b < texts.length; b++) {
+        const A = texts[a], B = texts[b];
+        if (A.e.contains(B.e) || B.e.contains(A.e)) continue;
+        let hit = false;
+        for (const x of A.glyph) for (const y of B.glyph) {
+          const w = Math.min(x.r, y.r) - Math.max(x.l, y.l);
+          const h = Math.min(x.b, y.b) - Math.max(x.t, y.t);
+          if (w > 4 && h > 4) hit = true;
+        }
+        if (hit) overlaps.push(`「${A.text}」と「${B.text}」`);
+      }
+    }
+    // 使っている色（CSS の値として出てくる色）
+    const used = new Set();
+    for (const e of sec.querySelectorAll('*')) {
+      const cs = getComputedStyle(e);
+      for (const prop of ['color', 'backgroundColor', 'borderTopColor', 'borderBottomColor', 'borderLeftColor', 'borderRightColor', 'fill', 'stroke']) {
+        const v = cs[prop];
+        if (!v || v === 'none' || /rgba\([^)]*,\s*0\)/.test(v) || v === 'transparent') continue;
+        if (prop.startsWith('border') && parseFloat(cs[prop.replace('Color', 'Width')]) === 0) continue;
+        const c = parse(v);
+        if (c.length >= 3) used.add('#' + c.slice(0, 3).map((x) => Math.round(x).toString(16).padStart(2, '0')).join(''));
+      }
+    }
+    const textCount = texts.length;
+    return { small, outside, lowContrast, overlaps, used: [...used], textCount };
+  }, shot.toString('base64'));
+  const size = box ? `${Math.round(box.width)}×${Math.round(box.height)}` : 'なし';
+  const offPalette = allowed ? r.used.filter((c) => !allowed.has(c)) : [];
+  report.slides.push({ id: s.id, png: name, size, sizeOk: size === '1920×1080', ...r, offPalette, used: undefined });
 }
 await browser.close();
+
+// ── 点数：項目ごとに、守れた枚の割合 ──
+const n = report.slides.length || 1;
+const share = (f) => Math.round((report.slides.filter(f).length / n) * 100);
+report.score = {
+  大きさ: share((s) => s.sizeOk),
+  文字24px以上: share((s) => s.small.length === 0),
+  スライドの中: share((s) => s.outside.length === 0),
+  コントラスト: share((s) => s.lowContrast.length === 0),
+  重なりなし: share((s) => s.overlaps.length === 0),
+  システムの色: allowed ? share((s) => s.offPalette.length === 0) : null,
+  書体: report.fonts.every((f) => f.loaded) ? 100 : 0,
+};
+const vals = Object.values(report.score).filter((v) => v !== null);
+report.score.合計 = Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
+writeFileSync(join(out, 'report.json'), JSON.stringify(report, null, 2) + '\n');
+
 console.log(`PNG: ${slides.length}枚 → ${out}`);
-if (problems.length) {
+console.log('点数（守れた枚の割合 %）: ' + Object.entries(report.score).map(([k, v]) => `${k} ${v ?? '—'}`).join('・'));
+const lines = [];
+for (const s of report.slides) {
+  if (!s.sizeOk) lines.push(`${s.id}: 大きさが ${s.size}`);
+  if (s.small.length) lines.push(`${s.id}: 24px 未満の文字 ${s.small.slice(0, 4).join(' ')}`);
+  if (s.outside.length) lines.push(`${s.id}: スライドの外に出た文字 ${s.outside.slice(0, 4).map((t) => `「${t}」`).join(' ')}`);
+  if (s.lowContrast.length) lines.push(`${s.id}: コントラスト不足 ${s.lowContrast.slice(0, 4).join(' ')}`);
+  if (s.overlaps.length) lines.push(`${s.id}: 文字の重なり ${s.overlaps.slice(0, 3).join(' ')}`);
+  if (s.offPalette.length) lines.push(`${s.id}: システムにない色 ${s.offPalette.slice(0, 6).join(' ')}`);
+}
+for (const f of report.fonts) if (!f.loaded) lines.push(`書体が読み込まれていない: ${f.family}`);
+if (lines.length) {
   console.log('確かめること:');
-  for (const m of problems) console.log(`- ${m}`);
+  for (const m of lines) console.log(`- ${m}`);
+}
+if (strict) {
+  const hard = report.slides.some((s) => !s.sizeOk || s.small.length || s.outside.length) || report.fonts.some((f) => !f.loaded);
+  if (hard) {
+    console.error('--strict: 必ず守る項目に外れがある');
+    process.exit(1);
+  }
 }

@@ -1,4 +1,6 @@
-# Slides 形式で写して使う見本
+# 写して使う見本（HTML）
+
+見本は普通の HTML（正本）で書いている。どのエージェントでも、[`../kiban/html.md`](../kiban/html.md) の形（`deck.json`・`deck.css`・`slides/*.html`）で書き、`node scripts/render-deck.mjs` で PNG に書き出して確かめる。Claude の Slides で使うときは `node scripts/to-claude-slides.mjs` で変える。Slides の中で直接書くときは、`deck.css` を `project/deck.css` に置き、写真などのパスの先頭に `project/` を付ける。値を hex で直書きしているのは、Slides の中では `var()` を使えないため（普通の HTML でも直書きのまま写す）。
 
 この文書と `README.md` の2つで、ピクトグラムスライドのデッキを作れる。`deck.css`（下にある）をそのまま置き、1枚ずつ `<section id="…">…</section>` を書く。値はすべて hex の直書き（Slides の中では `var()` を使えない）。JavaScript は使わない。
 

@@ -66,9 +66,8 @@ for k in D.order:
     (OUT / 'slides' / f'{k}.html').write_text(D.files[k], encoding='utf-8')
 (OUT / 'deck.css').write_text((HERE / 'deck.css').read_text(encoding='utf-8') + '/* この資料のカメラ（場面ごと） */\n' + D.css, encoding='utf-8')
 deck = {
-    'v': 5, 'createdOnFiles': {'v': 1, 'at': '2026-12-16T05:00:00Z'}, 'lists': 'css',
-    'format': {'v': 1, 'shared': ['project/deck.css']},
-    'title': '図解の型の見本（らくがき図解スライド）', 'cover': D.order[0], 'order': D.order,
+    # 正本は普通の HTML のデッキ。Claude の Slides 形式へは scripts/to-claude-slides.mjs で変える（kiban/html.md）
+    'title': '図解の型の見本（らくがき図解スライド）', 'created': '2026-12-16T05:00:00Z', 'cover': D.order[0], 'order': D.order,
     'sections': {'s1': {'description': '箱の意味と、図の型', 'start': D.order[0]}},
     'faces': {
         'excalifont': {'family': 'Excalifont', 'src': '../../fonts/Excalifont-Regular.woff2'},

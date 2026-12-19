@@ -1,6 +1,19 @@
-# 普通の HTML で作る（Claude の Slides 以外）
+# 普通の HTML で作る（正本の形）
 
-このキットの `slides.md` と見本デッキは、Claude の Slides 形式で書いている。Slides 形式は、スライドの大きさや共有の CSS を裏で用意してくれる。ほかのエージェント（Codex など）や、普通のブラウザで作るときは、その分をこのページのとおりに自分で用意する。用意すれば、`slides.md` の CSS とマークアップをそのまま写して、見本と同じ見た目になる。
+このキットのデッキの**正本は普通の HTML** で書く。どのエージェント（Claude・Codex・Gemini など）でも、人でも、同じ形で書き、同じスクリプトで書き出して確かめる。Claude の Slides で使うときだけ、正本から Slides 形式に変える（下の「正本と Claude の Slides 形式」）。
+
+## 正本と Claude の Slides 形式
+
+| | 正本（普通の HTML） | Claude の Slides 形式 |
+|---|---|---|
+| フォルダ | `deck.json`・`deck.css`・`slides/<id>.html`・写真など | 同じ |
+| `deck.json` | `title`・`created`・`cover`・`order`・`sections`・`faces`・`designSystems` | 先頭に `v`・`createdOnFiles`・`lists`・`format` が付く |
+| 写真などのパス | デッキのフォルダからの相対（`photos/a.jpg`） | `project/photos/a.jpg` |
+| 小さなアイコン | 線の SVG（下の表） | 同じ（`x-icon` は使わない） |
+| 土台の CSS | 自分で置く（`render-deck.mjs` が足す） | Slides が裏で用意する |
+| 変え方 | — | `node scripts/to-claude-slides.mjs <正本> <出力>` |
+
+見本（`samples/*/source/`）は正本の形。`to-claude-slides.mjs` で変えると、Slides 形式のときと同じ `deck.json`・スライドに戻ることを確かめてある。
 
 ## いちばん早い道：見本と同じ形のフォルダを作って、スクリプトで書き出す
 
@@ -8,10 +21,10 @@
 
 ```text
 my-deck/
-  deck.json        … スライドの順番と書体（見本の deck.json を写し、title・order・faces を直す）
+  deck.json        … スライドの順番と書体（見本の deck.json を写し、title・created・order・faces を直す）
   deck.css         … 選んだシステムの slides.md の「deck.css」をそのまま
   slides/<id>.html … 1枚ずつ。<section id="<id>"> … </section> だけを書く
-  photos/…         … 写真があれば。スライドからは "project/photos/…" で指す
+  photos/…         … 写真があれば。スライドからは "photos/…" で指す
 ```
 
 ```bash
@@ -22,7 +35,8 @@ node scripts/render-deck.mjs my-deck out/ --html-only # PNG を作らず HTML �
 - PNG には Node.js と Playwright（Chromium）が要る。無ければ `deck.html` だけを作る。
 - `deck.html` はブラウザで開ける。印刷（PDF に保存）すると1枚1ページになる。
 - 書き出したら、PNG を1枚ずつ目で見る。スクリプトは、大きさが 1920×1080 でない枚と、スライドの外に出た文字を知らせる。
-- 見本デッキで動作を確かめた：`node scripts/render-deck.mjs samples/osusume/source /tmp/osusume` で、`preview.jpg` と同じ見た目になる。
+- 見本デッキで動作を確かめた：見本9本を書き出して `preview.jpg`（Claude の Slides で描いたもの）と縮小画像で比べると、画素の差は平均 5/255 以下（らくがき図解は一覧の組み方が違うので除く）。
+- スクリプトは、書き出しのあとに決まりを機械で確かめ、点数と `report.json` を出す（下の「書き出したあとに確かめること」）。
 
 ## 土台の CSS（Slides 形式が裏で用意しているもの）
 
@@ -31,9 +45,10 @@ node scripts/render-deck.mjs my-deck out/ --html-only # PNG を作らず HTML �
 ```css
 html, body { margin:0; padding:0; }
 section { width:1920px; height:1080px; box-sizing:border-box; position:relative; overflow:hidden; }
-section * { box-sizing:border-box; }
 @media print { @page { size:1920px 1080px; margin:0; } section { break-after:page; } }
 ```
+
+`section` だけを `border-box` にする（余白を含めて 1920×1080）。**中の要素の `box-sizing` は変えない**（Slides と同じ `content-box`）。`* { box-sizing:border-box }` を足すと、`padding` のある箱の文字の幅が狭くなり、見本と違う位置で折り返す（データ図解スライドの注記が数字に重なる）。
 
 これがないと、次のように崩れる（Codex で確かめた値）。
 
@@ -74,9 +89,9 @@ section * { box-sizing:border-box; }
 
 PNG に書き出す前に、書体の読み込みを待つ（Playwright なら `await page.evaluate(() => document.fonts.ready)`）。待たないと、代わりの書体で文字の幅が変わり、折り返しがずれる。
 
-## Slides 形式だけのものと、普通の HTML での読み替え
+## Slides 形式で書いたデッキを正本にするとき（読み替え）
 
-| Slides 形式 | 普通の HTML では |
+| Slides 形式 | 正本（普通の HTML）では |
 |---|---|
 | `deck.json` の `format.shared: ["project/deck.css"]` | `deck.css` を `<style>` か `<link>` で読む。`deck.json` はブラウザは読まない（`render-deck.mjs` は順番と書体だけ読む） |
 | `project/…` で始まるパス（写真など） | デッキのフォルダからの相対パスにする（`project/photos/a.jpg` → `photos/a.jpg`） |
@@ -86,7 +101,7 @@ PNG に書き出す前に、書体の読み込みを待つ（Playwright なら `
 
 ### `x-icon` の置き換え
 
-見本で使っている6つだけ。線の太さ 2、`currentColor`、24×24 の枠で描く。大きさと色は、元の `x-icon` に付いていた `class="ico"` と `style` をそのまま `<svg>` に移す。
+構成図スライドの見本で使う6つだけ。正本のスライドには、この SVG を直接書く。線の太さ 2、`currentColor`、24×24 の枠で描く。大きさと色は、元の `x-icon` に付いていた `class="ico"` と `style` をそのまま `<svg>` に移す。
 
 | 名前 | 置き換える SVG の中身（`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">` の中） |
 |---|---|
@@ -101,11 +116,19 @@ PNG に書き出す前に、書体の読み込みを待つ（Playwright なら `
 
 ## 書き出したあとに確かめること
 
-- PNG が全枚 1920×1080。
-- いちばん小さい文字が 24px 以上（ブラウザの開発者ツールか、`getComputedStyle(el).fontSize` で）。
-- 文字切れ・重なり・スライドの外に出た文字がない（PNG を1枚ずつ見る）。
-- 書体が読み込まれている（「ゴシック」の代わりの書体になっていない）。
-- そのあと [`docs/チェックリスト.md`](../../docs/チェックリスト.md) を通す。
+`render-deck.mjs` が機械で確かめ、項目ごとに「守れた枚の割合」を点数にして、`report.json` に書く。
+
+| 項目 | 確かめ方 | `--strict` で止めるか |
+|---|---|---|
+| 大きさ | 全枚 1920×1080 | 止める |
+| 文字24px以上 | 字の大きさ（SVG の中の文字は画面上の高さ） | 止める |
+| スライドの中 | 文字がスライドの外に出ていない（`transform` で寄せ・引きする図の中は除く） | 止める |
+| 書体 | `deck.json` の書体が読み込まれている | 止める |
+| コントラスト | 文字の色と、描いた画面の文字の後ろの色。24px 以上の太字と 32px 以上は 3:1、ほかは 4.5:1 | 知らせるだけ |
+| 重なりなし | 文字どうしの字面が重なっていない | 知らせるだけ |
+| システムの色 | 使った色が、そのシステムの `tokens.json`・`slides.md`・`README.md` に出てくる色の中にある | 知らせるだけ |
+
+機械で見られないもの（話の筋、1枚1メッセージ、図の選び方、出典の正しさ）は、PNG を1枚ずつ見て [`docs/チェックリスト.md`](../../docs/チェックリスト.md) で確かめる。エージェントごとの点数の測り方は [`eval/README.md`](../../eval/README.md)。
 
 ## 決まりが食い違ったとき
 

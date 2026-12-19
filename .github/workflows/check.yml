@@ -1,0 +1,34 @@
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: トークンの CSS が tokens.json と一致する
+        run: python3 scripts/build-tokens-css.py --check design-systems/* collection/*
+      - name: 各 README の写しが土台と一致する
+        run: python3 scripts/build-readme-base.py --check design-systems/*
+      - name: 公開してはいけない中身がない
+        run: python3 scripts/check-private.py
+      - name: Playwright を入れる
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: 見本が正本の形で、Slides 形式と往復でき、書き出しで外れがない
+        run: node scripts/check-samples.mjs
