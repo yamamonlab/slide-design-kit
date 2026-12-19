@@ -60,6 +60,16 @@ Biz-Terrace.ai の勉強会で配るために公開しています。
    ```
 
 3. **PowerPoint・Googleスライドで作るとき**：選んだデザインシステムのフォルダの `tokens.css` をこのページで開き、色と文字の大きさを写す。
+4. **Codex など、ほかのコーディングエージェントで作るとき**：このリポジトリを手元に置き、次の形で頼む。HTML と PNG ができる。
+
+   ```text
+   design-systems/kiban/html.md と、design-systems/kozu/README.md・slides.md を読み、その決まりどおりに、下の素材から日本語のスライドを5枚作ってください。
+   samples/osusume/source と同じ形のフォルダ（deck.json・deck.css・slides/*.html）に書き、
+   node scripts/render-deck.mjs <そのフォルダ> <出力先> で PNG に書き出して、1枚ずつ見て直してください。
+
+   【素材】
+   〈ここに材料を貼る〉
+   ```
 
 詳しい手順は [`docs/はじめての人へ.md`](docs/はじめての人へ.md) にあります。
 
@@ -77,6 +87,7 @@ Biz-Terrace.ai の勉強会で配るために公開しています。
 
 ## 開発者向け
 
+- `scripts/render-deck.mjs`：見本と同じ形のデッキ（`deck.json`・`deck.css`・`slides/*.html`）を、普通のブラウザで開ける1つの HTML と 1920×1080 の PNG にする（Node.js と Playwright）。Claude の Slides 形式が裏で用意する土台の CSS・書体・`project/` のパス・`x-icon` を補う。決まりは `design-systems/kiban/html.md`。`node scripts/render-deck.mjs samples/osusume/source /tmp/osusume` で試せる。
 - `scripts/check-private.py`：公開してはいけない中身（メール・電話・非公開のリンク・手元のパス・`.private-words.txt` の語）を探す。見つかれば止まる。
 - `scripts/build-tokens-css.py`：`tokens.json` から `tokens.css` を作る（Python 3 の標準ライブラリだけで動く）。`tokens.json` を変えたら作り直し、`python3 scripts/build-tokens-css.py --check design-systems/* collection/*` で全システムの一致を確かめる。
 - `scripts/build-readme-base.py`：スライド共通の土台（`kiban`）の決まりを、6つの見た目の README に写す。「目的ごとの構成の型」は `kiban/types.md` と `scripts/readme-base.json` から作る。「どの見た目でも守る決まり」は見た目ごとに手で読み替えた節で、その見た目の見本（`slides.md`）とぶつかる決まりは写していない。どの版の土台（`kiban/README.md` の「変えない決まり」）から書いたかを記録している。`kiban` を直したら `python3 scripts/build-readme-base.py --check design-systems/*` を回し、ずれた README を作り直すか書き直す。作った節は各 README の「やらないこと」の直後に置く。`kiban/types.md` の項目のうち写さないものは、`readme-base.json` の `dropped` に理由を書く（知らない項目が増えると止まる）。区切りの重複・置き場所の違い・設定にない見た目のフォルダ・README のないフォルダ・フォルダのない設定・早見表に増えた型・設定で2か所に書いた型・型の節の書式外の行も、`--check` が止めて知らせる。
