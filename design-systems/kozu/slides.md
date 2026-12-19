@@ -1,13 +1,17 @@
-# Slides 形式で写して使う見本
+# 写して使う見本（HTML）
 
-構成図スライドのデッキは、Slides の `format` つきのデッキ（共有の `project/deck.css` とクラス）で組む。下の「deck.css」をそのままデッキの `project/deck.css` に置き、各スライドは見本のマークアップを写して中身を入れ替える。値はすべて `tokens.json` の hex（Slides の中では `var()` を使えないため直書き）。
+見本は普通の HTML（正本）で書いている。どのエージェントでも、[`../kiban/html.md`](../kiban/html.md) の形（`deck.json`・`deck.css`・`slides/*.html`）で書き、`node scripts/render-deck.mjs` で PNG に書き出して確かめる。Claude の Slides で使うときは `node scripts/to-claude-slides.mjs` で変える。Slides の中で直接書くときは、`deck.css` を `project/deck.css` に置き、写真などのパスの先頭に `project/` を付ける。値を hex で直書きしているのは、Slides の中では `var()` を使えないため（普通の HTML でも直書きのまま写す）。
+
+構成図スライドのデッキは、共有の `deck.css` とクラスで組む。下の「deck.css」をそのままデッキの `deck.css` に置き、各スライドは見本のマークアップを写して中身を入れ替える。値はすべて `tokens.json` の hex。
+
+値が食い違ったら、このファイルの CSS とマークアップ（見本デッキと同じもの）を正とする。README・`tokens.json` は考え方と既定の値で、見本で調整した寸法はここに書く。
 
 見本の実物：[おすすめ欄は、どう決まるか](../../samples/osusume/)（解説・勉強会型）。下の各見本の後ろに、そのデッキの何枚目かを書く。見本デッキにない形は「見本デッキになし」と書く。
 
 ## 寸法
 
 - キャンバス 1920×1080、余白 左右 96px・上 64px、本文領域の幅 1728px。
-- タイトル（48px）＋リード文（34px・太字・1行、50字まで）で上から約 230px。図の領域は高さ約 750px（下 96px は足元のために空ける）。
+- タイトル（48px）＋リード文（34px・太字・1行、50字まで）で上から約 230px。図の領域は高さ約 750px。`.main` の `padding-bottom:112px` で、図の下端は上から 968px になる（`tokens.json` の `margin-bottom` 96px に、足元の文字との間の 16px を足した値。足元の文字は下から 40px）。
 - 3パネル＋矢印2本：パネル幅 512px（512×3＋56×2＋20×4＝1728）。
 - 時間の帯：1分＝1728÷（全体の分数）px。120分なら 14.4px（15分＝216px）。
 - 文字は折り返し位置を選べない（和文は文字の途中で折れる）。行の長さは 文字数×文字サイズ が箱の内幅に収まるように書く。
@@ -35,12 +39,12 @@
 <p class="ph">見出し</p>
 <p class="pt">本文を2〜3行</p>
 <div class="sp"></div>
-<div class="chip"><x-icon name="Clock" class="ico"></x-icon><p class="cx">このパネルから残るもの</p></div>
+<div class="chip"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><p class="cx">このパネルから残るもの</p></div>
 </div>
 <div class="colc" style="justify-content:center;"><svg aria-label="次へ" width="56" height="28" viewBox="0 0 56 28"><line x1="2" y1="14" x2="50" y2="14" stroke="#2A2A2A" stroke-width="3"/><polyline points="40,5 51,14 40,23" fill="none" stroke="#2A2A2A" stroke-width="3"/></svg></div>
 <!-- パネル2、矢印、パネル3 -->
 </div>
-<div class="pnl ask"><x-icon name="CheckCircle" class="ico" style="color:#A8245A;width:40px;height:40px;"></x-icon><p class="pt" style="font-weight:700;color:#1A1A1A;">お願い：…</p></div>
+<div class="pnl ask"><svg class="ico" style="color:#A8245A;width:40px;height:40px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/></svg><p class="pt" style="font-weight:700;color:#1A1A1A;">お願い：…</p></div>
 ```
 
 ## 提案の資料で使う形 — 見本：[備品の貸し出しを、予約表に移す](../../samples/kashidashi/)
@@ -49,13 +53,15 @@
 
 ### 大きい段（`lg`）
 
-1枚の箱（パネル・工程ボックス・行）が6つ以下なら、`<section id="…" class="lg">` にする。文字が1段大きくなる（本文 32px、補足 28px）。5〜10枚の提案や報告は、ほとんどの枚がこれに当たる。箱が7つ以上の細かい図（構成図、段の地図）だけ、`lg` を付けない。
+1枚の箱が6つ以下なら、`<section id="…" class="lg">` にする。文字が1段大きくなる（本文 32px、補足 28px）。5〜10枚の提案や報告は、ほとんどの枚がこれに当たる。箱が7つ以上の細かい図（構成図、段の地図）だけ、`lg` を付けない。
+
+箱の数え方：枠か地の色で囲まれ、文字を持つものを、入れ子も含めてすべて数える。パネル、パネルの中の工程ボックス、下端の成果物の帯、吹き出し、論点の行、行の中の結論の箱、表の見出しの行（`rhd`）がそれぞれ1つ。矢印・線・絵は数えない。例：見本の「読むときに注意したい点」（10枚目）は 見出しの行1＋論点の行3＋結論の箱3＝7 なので `lg` を付けない。3枚のパネルだけの枚は3つなので付ける。
 
 ### 主役を縦の中央に（`mid`）と、絵（`pic`）
 
 パネルは 上から 札か見出し → **主役（`mid`）** → 下端の帯。主役を `<div class="mid">` で包むと、見出しと帯のあいだの高さを使い切り、中身が縦の中央に来る。パネルの中ほどが空かない。工程ボックスを幅いっぱいに積むときは `mid l`。
 
-主役には、絵（`pic`）＋見出し（`ph`）＋説明2行（`pt`）か、工程ボックスの積み重ねか、数字を置く。絵は下の11個から選び、マークアップをそのまま写す（線の太さと大きさをそろえるため、自分で描き足さない。合う絵がなければ絵なしでよい）。小さく使うときは `class="pic s"`。`x-icon` は使える名前が決まっていないので、絵はこの `pic` を使う。
+主役には、絵（`pic`）＋見出し（`ph`）＋説明2行（`pt`）か、工程ボックスの積み重ねか、数字を置く。絵は下の11個から選び、マークアップをそのまま写す（線の太さと大きさをそろえるため、自分で描き足さない。合う絵がなければ絵なしでよい）。小さく使うときは `class="pic s"`。小さなアイコン（`ico`）は、見本にある6つの線の SVG（時計・人・星・探す・確認の丸・確認。`kiban/html.md` の表）だけを使う。
 
 ```html
 <!-- 人 -->
@@ -181,6 +187,8 @@
 
 ## 分岐（1つの考え → 3〜4つに分かれる）— 5枚目
 
+線はパネルの数だけ下ろす。パネルの中心の x は、3枚なら 281・864・1447、4枚なら 208・645・1083・1520（パネル幅 417、間 20）。4枚の横線は `M208 32 H1520`。
+
 ```html
 <div class="main" style="gap:0;">
 <div class="colc"><p class="num" style="font-size:36px;line-height:52px;padding:10px 48px;border-radius:16px;">中心の考え</p></div>
@@ -192,7 +200,7 @@
 ## 会話のイメージ図（人とAI → 成果物）— 見本デッキになし
 
 ```html
-<div class="msg"><div class="av"><x-icon name="Users" class="ico"></x-icon></div><div class="bub"><p class="bt">人の発言</p></div></div>
+<div class="msg"><div class="av"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.8"/><path d="M17 14c2.7 0 4.5 2 4.5 5"/></svg></div><div class="bub"><p class="bt">人の発言</p></div></div>
 <div class="msg"><div class="av ai"><p class="avt">AI</p></div><div class="bub ai"><p class="bt">役割名：AIの発言</p></div></div>
 <p class="cap" style="align-self:flex-start;">会話はあくまでイメージ</p>
 ```
@@ -220,7 +228,7 @@
 
 ```html
 <div class="spec">
-<div class="sc"><div class="sk"><x-icon name="Clock" class="ico"></x-icon><p class="skt">日時</p></div><p class="sv">値を2行まで</p></div>
+<div class="sc"><div class="sk"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><p class="skt">日時</p></div><p class="sv">値を2行まで</p></div>
 </div>
 ```
 

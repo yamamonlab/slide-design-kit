@@ -1,0 +1,16 @@
+{
+  "name": "slide-design-kit",
+  "private": true,
+  "description": "スライドのデザインシステムと見本。どのエージェントでも、普通の HTML で書いて同じ見た目に書き出す。",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "render": "node scripts/render-deck.mjs",
+    "to-claude": "node scripts/to-claude-slides.mjs",
+    "check": "python3 scripts/build-tokens-css.py --check design-systems/* collection/* && python3 scripts/build-readme-base.py --check design-systems/* && python3 scripts/check-private.py && node scripts/check-samples.mjs",
+    "eval": "bash eval/run.sh"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0"
+  }
+}

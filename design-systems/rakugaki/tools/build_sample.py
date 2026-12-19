@@ -191,9 +191,8 @@ for k in D.order:
 f = D.first_of
 FONTS = '../../../design-systems/rakugaki/fonts/'
 deck = {
-    'v': 5, 'createdOnFiles': {'v': 1, 'at': '2026-12-16T02:00:00Z'}, 'lists': 'css',
-    'format': {'v': 1, 'shared': ['project/deck.css']},
-    'title': f'{DECK}（架空の通販の例）', 'cover': 'cover', 'order': D.order,
+    # 正本は普通の HTML のデッキ。Claude の Slides 形式へは scripts/to-claude-slides.mjs で変える（kiban/html.md）
+    'title': f'{DECK}（架空の通販の例）', 'created': '2026-12-16T02:00:00Z', 'cover': 'cover', 'order': D.order,
     'sections': {'s1': {'description': '表紙と全体の地図', 'start': 'cover'},
                  's2': {'description': '1章・2章', 'start': f['ch1']},
                  's3': {'description': '3章・4章とまとめ', 'start': f['map2']}},

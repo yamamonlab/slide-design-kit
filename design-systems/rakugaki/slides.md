@@ -1,6 +1,8 @@
-# Slides 形式で写して使う見本
+# 写して使う見本（HTML）
 
-らくがき図解スライドのデッキは、Slides の `format` つきのデッキ（共有の `project/deck.css` とクラス）で組む。値はすべて `tokens.json` の hex（Slides の中では `var()` を使えないため直書き）。
+見本は普通の HTML（正本）で書いている。どのエージェントでも、[`../kiban/html.md`](../kiban/html.md) の形（`deck.json`・`deck.css`・`slides/*.html`）で書き、`node scripts/render-deck.mjs` で PNG に書き出して確かめる。Claude の Slides で使うときは `node scripts/to-claude-slides.mjs` で変える。Slides の中で直接書くときは、`deck.css` を `project/deck.css` に置き、写真などのパスの先頭に `project/` を付ける。値を hex で直書きしているのは、Slides の中では `var()` を使えないため（普通の HTML でも直書きのまま写す）。
+
+らくがき図解スライドのデッキは、共有の `deck.css` とクラスで組む。値はすべて `tokens.json` の hex。
 
 デッキは手で1枚ずつ書かず、スクリプトで作る。`tools/sketch.py` が手描きの形を、`tools/stage.py` が「1拍＝1枚」の並びと動きを作る。見本デッキ全体は `tools/build_sample.py` が作っている（`python3 design-systems/rakugaki/tools/build_sample.py`）。新しいデッキは、このスクリプトを写して中身を入れ替えるのがいちばん早い。
 
@@ -115,7 +117,7 @@ D.build()      # D.order（スライドの順）、D.files[id]（1枚ずつの H
 - `cam=True` の場面は、見えている要素の範囲（`bb` と文字の位置）に合わせて、図全体を拡大・縮小する。SVG だけの要素には `bb=(x0, y0, x1, y1)` を渡す。`zoom_max` は寄りの上限、`pad` は周りの空き。
 - `sc.cam_fix[拍] = (倍率, 中心x, 中心y)` で、その拍のカメラを決め打ちにできる（地図のカードへ寄る）。`sc.cam_delay[拍]` は動き出すまでの秒数。
 - `sc.bare = True` は、見出しと足元のない全面の図（表紙）。`sc.extra_html` は、カメラの外に置く注記。`progress=(名前の列, いまの番号)` で、右上に章の中の現在地。
-- 書き出しは `build_sample.py` の末尾を写す（`deck.css` ＋ `D.css` を `project/deck.css` に、`D.files` を `project/slides/` に）。
+- 書き出しは `build_sample.py` の末尾を写す（`deck.css` ＋ `D.css` を `deck.css` に、`D.files` を `slides/` に）。
 
 ### 動きの仕組み（直すときに読む）
 
